@@ -77,22 +77,28 @@ export function advanceWalk(module,pos,walk,dt){
  if(walk?.status!=='walking')return {pos,walk,delta:{x:0,z:0}};
  const target=nodes(module).find(s=>s.id===walk.targetId);
  if(!target||module.id!==walk.moduleId)return {pos,walk:{...walk,status:'cancelled'},delta:{x:0,z:0}};
- const path=[...walk.path];while(path.length&&dist(pos,path[0])<.025)path.shift();
- if(!path.length&&isApproach(module,pos,target))return {pos,walk:{...walk,status:'arrived',path:[]},delta:{x:0,z:0}};
+ const path=[...walk.path];while(path.length>1&&dist(pos,path[0])<.025)path.shift();
+ // The final stand-off waypoint is not disposable on distance alone. A
+ // frame may stop within the waypoint tolerance but outside the actual
+ // interaction radius (especially at a finer frame interval).
+ if((!path.length||path.length===1&&dist(pos,path[0])<.025)&&isApproach(module,pos,target))return {pos,walk:{...walk,status:'arrived',path:[]},delta:{x:0,z:0}};
  const waypoint=path[0],frame=Math.max(0,Math.min(.075,dt)),limit=frame*WALK_SPEED;
- if(!waypoint||!clearSegment(module,pos,waypoint)){
+ if(!waypoint||dist(pos,waypoint)===0||!clearSegment(module,pos,waypoint)){
   const fresh=walk.attempts<1?createWalk(module,pos,walk.targetId):{status:'blocked',targetId:walk.targetId};
   return {pos,walk:{...fresh,attempts:walk.attempts+1},delta:{x:0,z:0}};
  }
  const d=dist(pos,waypoint);if(limit===0)return {pos,walk:{...walk,path},delta:{x:0,z:0}};
  const mag=Math.min(1,d/limit),delta={x:(waypoint.x-pos.x)/d*mag,z:(waypoint.z-pos.z)/d*mag};
  const next=moduleMove(module,pos,delta,frame,WALK_SPEED);
+ // A small remaining step can legitimately complete arrival; check the
+ // actual predicate before treating sub-millimetre movement as a stall.
+ if(path.length===1&&dist(next,waypoint)<.025&&isApproach(module,next,target))return {pos:next,walk:{...walk,status:'arrived',path:[]},delta};
  if(dist(pos,next)<.001||dist(next,waypoint)>=d){
   const fresh=walk.attempts<1?createWalk(module,pos,walk.targetId):{status:'blocked',targetId:walk.targetId};
   return {pos:next,walk:{...fresh,attempts:walk.attempts+1},delta};
  }
  // Only finish at the chosen stand-off waypoint, not by clipping an
  // interaction radius while walking past a different object.
- if(dist(next,waypoint)<.025){path.shift();if(!path.length&&isApproach(module,next,target))return {pos:next,walk:{...walk,status:'arrived',path:[]},delta};}
+ if(path.length>1&&dist(next,waypoint)<.025)path.shift();
  return {pos:next,walk:{...walk,path},delta};
 }

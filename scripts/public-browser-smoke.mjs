@@ -16,6 +16,11 @@ let base;
 const server=createServer(async(req,res)=>{try{const u=new URL(req.url??'/',base),method=req.method??'GET';requests.push({path:u.pathname,method});const r=await worker.fetch(new Request(u,{method,headers:Object.fromEntries(Object.entries(req.headers).filter(([,v])=>typeof v==='string'))}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));}catch{res.writeHead(500);res.end('local fixture failed');}});await new Promise((r,j)=>{server.once('error',j);server.listen(0,'127.0.0.1',r)});base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader']});
 const context=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'no-preference'});
+// Hosted software WebGL must not spend its initial frames drawing medium
+// shadows before the first input. Seed only the supported graphics preference
+// on a fresh loopback context, never navigation, progress or gameplay state.
+if(!args.length)await context.addInitScript(()=>localStorage.setItem('kepler-observatory:graphics-v1',JSON.stringify({version:1,shadow:'off',fps:false})));
+
 await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==base||!known.has(u.pathname)||!['GET','HEAD'].includes(route.request().method())){unexpected.push({origin:u.origin,path:u.pathname,method:route.request().method()});await route.abort();return;}await route.continue();});
 await context.routeWebSocket('**/*',ws=>{unexpected.push({kind:'websocket'});ws.close();});context.on('serviceworker',()=>unexpected.push({kind:'serviceworker'}));
 const page=await context.newPage();page.on('pageerror',e=>errors.push(String(e)));page.on('websocket',()=>unexpected.push({kind:'websocket-event'}));
@@ -49,12 +54,17 @@ async function saveFrame(name,method='viewport'){
  const a=await snap(),bytes=await readFile(p);assert.ok(bytes.length>1000);assert.equal(bytes.readUInt32BE(0),0x89504e47);captures.push({name,method,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20),before:{module:b.module,cap:b.cap,deck:b.deck,position:[b.x,b.z],cameraPosition:b.cameraPosition,cameraQuaternion:b.cameraQuaternion,cameraFov:b.cameraFov,orbitTime:b.orbitTime,travel:b.travel,graphics:b.graphics,visibleRemote:b.distantFurnishings.visible},after:{module:a.module,travel:a.travel,cameraPosition:a.cameraPosition,cameraQuaternion:a.cameraQuaternion}});console.log('ACTUAL_CAPTURE',name,bytes.length,b.module,b.travel?.stage??'room',b.travel?.gRatio??'');
 }
 try{
- await page.goto(base+'/');await waitReady();await assertRoom('observatory');
- // Default current build opens offline chat from the genuine smartphone control.
- await page.locator('#relay-open').click();await page.getByText('Communications are disabled in this standalone demo.',{exact:true}).waitFor({state:'visible'});assert.equal(await page.locator('#relay-send').isEnabled(),false);assert.equal(await page.locator('#relay-thread-link').isVisible(),false);await page.locator('#relay-close').click();
- await settings({quality:'low'});
+ await page.goto(base+'/');await waitReady();const initial=await assertRoom('observatory');if(!args.length){assert.equal(initial.graphics.preferences.shadow,'off');assert.equal(initial.graphics.effective.enabled,false);}
+ // A real hit test distinguishes input occlusion from a renderer/automation
+ // stall. Keep the actual browser click (never force or dispatchEvent).
+ const chatButton=page.locator('#relay-open');const startupHit=await chatButton.evaluate(el=>{
+  const b=el.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {within:el.contains(hit),hit:hit?.id??'',width:b.width,height:b.height};
+ });assert.ok(startupHit.within,'startup smartphone control is occluded');console.log('PUBLIC_STARTUP_HIT_TEST',JSON.stringify({quality:initial.graphics.preferences.shadow,...startupHit}));
+ // The current build opens offline chat from the genuine smartphone control.
+ await chatButton.click();await page.getByText('Communications are disabled in this standalone demo.',{exact:true}).waitFor({state:'visible'});assert.equal(await page.locator('#relay-send').isEnabled(),false);assert.equal(await page.locator('#relay-thread-link').isVisible(),false);await page.locator('#relay-close').click();
+ if(args.length)await settings({quality:'low'});
  if(args.length){await saveFrame('observatory','canvas');await page.locator('#skylight-button').click();await wait(()=>{const s=window.keplerSnapshot();return s.skylight&&!s.transitioning;});await saveFrame('skylight','canvas');await page.getByRole('button',{name:'Return to deck',exact:true}).click();await wait(()=>{const s=window.keplerSnapshot();return !s.skylight&&!s.transitioning;});}
- await settings({quality:'off'});
+ if(args.length)await settings({quality:'off'});
  // Natural local travel to first hub; capture a real physical docked cabin if requested.
  await enter('Crew habitat hatch');await wait(()=>window.keplerSnapshot().travel?.stage==='walk-in');if(args.length)await saveFrame('boarding','viewport');await assertRoom('habitat');
  if(args.length)await saveFrame('crew-habitat','canvas');

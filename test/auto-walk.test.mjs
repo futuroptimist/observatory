@@ -6,12 +6,12 @@ import {planWalk,createWalk,advanceWalk,clearSegment,isApproach,WALK_SPEED} from
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const fixture=obstacles=>({id:'fixture',bounds:{kind:'box',hx:4,hz:4},obstacles,stations:[{id:'dest',title:'Destination',x:3,z:0,reach:.8}],portals:[]});
 const block={kind:'box',x:0,z:0,hx:.75,hz:1.0};
-function finish(module,start,targetId){
+function finish(module,start,targetId,dt=.05){
  let pos={...start},walk=createWalk(module,pos,targetId),steps=0;
  assert.notEqual(walk.status,'blocked',module.id+'/'+targetId);
  while(walk.status==='walking'&&steps++<2500){
-  const result=advanceWalk(module,pos,walk,.05);
-  assert.ok(distance(pos,result.pos)<=.05*WALK_SPEED+1e-6);
+  const result=advanceWalk(module,pos,walk,dt);
+  assert.ok(distance(pos,result.pos)<=dt*WALK_SPEED+1e-6);
   assert.ok(moduleLegal(module,result.pos.x,result.pos.z));
   assert.ok(clearSegment(module,pos,result.pos));
   pos=result.pos;walk=result.walk;
@@ -29,6 +29,16 @@ test('all actual station and portal destinations are reachable by collision-inte
    const {pos}=finish(module,module.spawn,target.id);assert.ok(isApproach(module,pos,target));
   }
  }
+});
+test('actual Habitat arrival retains the final waypoint until the tether approach is valid at common frame rates',()=>{
+ const module=MODULES.habitat,start={x:1.8,z:-3.7},target=module.portals.find(p=>p.id==='hab-tether');
+ for(const dt of [.008,.016,.02,.033,.05,.075]){
+  const {pos,walk}=finish(module,start,target.id,dt);assert.ok(isApproach(module,pos,target));assert.equal(walk.attempts,0,`unexpected replan at dt=${dt}`);
+ }
+});
+test('zero-distance invalid final waypoint replans safely rather than dividing by zero',()=>{
+ const module=MODULES.habitat,start={x:1.8,z:-3.7},targetId='hab-tether';
+ const walk={...createWalk(module,start,targetId),path:[start]};const r=advanceWalk(module,start,walk,.016);assert.equal(r.walk.status,'walking');assert.equal(r.walk.attempts,1);assert.deepEqual(r.pos,start);assert.deepEqual(r.delta,{x:0,z:0});
 });
 test('A* routes around a physical obstruction with no diagonal corner cutting or path teleport',()=>{
  const module=fixture([block]),start={x:-3,z:0},target=module.stations[0];
