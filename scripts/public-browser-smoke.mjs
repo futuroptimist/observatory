@@ -1,0 +1,80 @@
+// Local-only, fresh unauthenticated browser qualification of the exact public Worker.
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createHash} from 'node:crypto';
+import {mkdir,readFile,writeFile,readdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import worker from '../dist/server/index.js';
+const root=resolve(import.meta.dirname,'..');
+const args=process.argv.slice(2);assert.ok(args.length===0||args.length===2&&args[0]==='--capture','Usage: npm run test:browser -- [--capture PATH]');
+const out=resolve(args[1]??'.build/browser-smoke');await mkdir(out,{recursive:true});
+const requests=[],unexpected=[],errors=[],captures=[];
+const src=(await readdir(resolve(root,'src'))).map(f=>'/'+f);
+const known=new Set(['/',...src,'/assets/observatory.glb','/assets/crab.glb','/assets/promenade-board-tv.glb', ...['orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/expansion/'+n+'.glb'),...['observatory','orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/distant/'+n+'.glb'),...['build/three.module.min.js','build/three.core.min.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/utils/BufferGeometryUtils.js','LICENSE','stats.js/Stats.js','stats.js/LICENSE'].map(n=>'/vendor/'+n),'/api/relay/config']);
+let base;
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url??'/',base),method=req.method??'GET';requests.push({path:u.pathname,method});const r=await worker.fetch(new Request(u,{method,headers:Object.fromEntries(Object.entries(req.headers).filter(([,v])=>typeof v==='string'))}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));}catch{res.writeHead(500);res.end('local fixture failed');}});await new Promise((r,j)=>{server.once('error',j);server.listen(0,'127.0.0.1',r)});base='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader']});
+const context=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'no-preference'});
+await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==base||!known.has(u.pathname)||!['GET','HEAD'].includes(route.request().method())){unexpected.push({origin:u.origin,path:u.pathname,method:route.request().method()});await route.abort();return;}await route.continue();});
+await context.routeWebSocket('**/*',ws=>{unexpected.push({kind:'websocket'});ws.close();});context.on('serviceworker',()=>unexpected.push({kind:'serviceworker'}));
+const page=await context.newPage();page.on('pageerror',e=>errors.push(String(e)));page.on('websocket',()=>unexpected.push({kind:'websocket-event'}));
+const snap=()=>page.evaluate(()=>window.keplerSnapshot());
+const wait=(predicate,arg,timeout=120000)=>page.waitForFunction(predicate,arg,{timeout,polling:'raf'});
+async function waitReady(){await wait(()=>window.keplerSnapshot?.().ready===true);}
+async function assertRoom(id){await wait(id=>{let s=window.keplerSnapshot();return s.module===id&&!s.travel},id);const s=await snap();assert.equal(s.module,id);assert.equal(s.visited.length,0);assert.equal(s.distantFurnishings.count,10);assert.ok(!s.distantFurnishings.visible.includes(id));return s;}
+async function settings({quality,cinematic}={}){await page.locator('#help-button').click();if(quality)await page.locator('#shadow-quality').selectOption(quality);if(typeof cinematic==='boolean')await page.locator('#travel-enabled').setChecked(cinematic);await page.locator('#help-close').click();}
+async function walk(name){await page.getByRole('button',{name:'Walk to '+name,exact:true}).click();await wait(name=>window.keplerSnapshot().walkStatus.includes('Arrived at '+name),name,120000);}
+async function enter(name){await walk(name);await page.locator('#visit-button').click();console.log('ACTUAL_ENTER',name);}
+// Actual pointer input, never a camera-state injection. Walk to each authentic prop
+// station, then look across the room toward its bay and raise the camera.
+async function composeInterior(station,targetYaw=0){
+ await walk(station);const b=await snap();const desiredPitch=.95;
+ const yawDelta=Math.atan2(Math.sin(targetYaw-b.yaw),Math.cos(targetYaw-b.yaw));
+ const dx=yawDelta/(b.lookPrefs.x ? .006 : -.006),dy=(desiredPitch-b.pitch)/(b.lookPrefs.y ? .0037 : -.0037);
+ await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(Math.round(640+dx),Math.round(400+dy),{steps:7});await page.mouse.up();
+ await wait(y=>Math.abs(Math.atan2(Math.sin(window.keplerSnapshot().yaw-y),Math.cos(window.keplerSnapshot().yaw-y)))<.035,targetYaw);
+ await wait(()=>Math.abs(window.keplerSnapshot().pitch-.95)<.04);
+ await page.mouse.move(640,400);await page.mouse.wheel(0,450);
+ // Actual camera interpolation must settle before the application captures its frame.
+ await page.waitForTimeout(800);
+}
+
+async function saveFrame(name,method='viewport'){
+ const b=await snap();let p=resolve(out,name+'.png');
+ if(method==='canvas'){
+  // The app's real screenshot feature renders the current scene and downloads PNG without HUD.
+  await page.locator('#help-button').click();await page.locator('#photo-button').click();await page.locator('#photo-download').waitFor({state:'visible',timeout:60000});const pending=page.waitForEvent('download');await page.locator('#photo-download').click();await (await pending).saveAs(p);await page.locator('#help-close').click();await page.locator('#help').waitFor({state:'hidden'});
+ } else await page.screenshot({path:p,animations:'allow'});
+ const a=await snap(),bytes=await readFile(p);assert.ok(bytes.length>1000);assert.equal(bytes.readUInt32BE(0),0x89504e47);captures.push({name,method,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20),before:{module:b.module,cap:b.cap,deck:b.deck,position:[b.x,b.z],cameraPosition:b.cameraPosition,cameraQuaternion:b.cameraQuaternion,cameraFov:b.cameraFov,orbitTime:b.orbitTime,travel:b.travel,graphics:b.graphics,visibleRemote:b.distantFurnishings.visible},after:{module:a.module,travel:a.travel,cameraPosition:a.cameraPosition,cameraQuaternion:a.cameraQuaternion}});console.log('ACTUAL_CAPTURE',name,bytes.length,b.module,b.travel?.stage??'room',b.travel?.gRatio??'');
+}
+try{
+ await page.goto(base+'/');await waitReady();await assertRoom('observatory');
+ // Default current build opens offline chat from the genuine smartphone control.
+ await page.locator('#relay-open').click();await page.getByText('Communications are disabled in this standalone demo.',{exact:true}).waitFor({state:'visible'});assert.equal(await page.locator('#relay-send').isEnabled(),false);assert.equal(await page.locator('#relay-thread-link').isVisible(),false);await page.locator('#relay-close').click();
+ await settings({quality:'low'});
+ if(args.length){await saveFrame('observatory','canvas');await page.locator('#skylight-button').click();await wait(()=>{const s=window.keplerSnapshot();return s.skylight&&!s.transitioning;});await saveFrame('skylight','canvas');await page.getByRole('button',{name:'Return to deck',exact:true}).click();await wait(()=>{const s=window.keplerSnapshot();return !s.skylight&&!s.transitioning;});}
+ await settings({quality:'off'});
+ // Natural local travel to first hub; capture a real physical docked cabin if requested.
+ await enter('Crew habitat hatch');await wait(()=>window.keplerSnapshot().travel?.stage==='walk-in');if(args.length)await saveFrame('boarding','viewport');await assertRoom('habitat');
+ if(args.length)await saveFrame('crew-habitat','canvas');
+ await enter('Tether shuttle · Expansion cap');
+ if(args.length){
+  await wait(()=>{const t=window.keplerSnapshot().travel;return t?.kind==='tether'&&t.stage==='travel'&&Math.hypot(...t.cameraPosition.map((v,i)=>v-t.actorPosition[i]))>320;});await saveFrame('two-caps','viewport');
+  await wait(()=>{const t=window.keplerSnapshot().travel;return t?.kind==='tether'&&t.stage==='travel'&&t.gripping&&t.actorCount===1&&t.gRatio<=.12;},undefined,30000);await saveFrame('microgravity','viewport');
+ }
+ await assertRoom('resource-loop');if(args.length){await composeInterior('Water filtration array',-.2);await saveFrame('resource-lab','canvas');}
+ // Continue through the actual geometry via supported instant-travel setting.
+ await settings({cinematic:false});
+ await enter('Lift to Atrium orchard · A');await assertRoom('orchard');if(args.length){await composeInterior('Orchard canopy',-.2);await saveFrame('orchard','canvas');}
+ await enter('Lift to Water and resource lab · B');await assertRoom('resource-loop');
+ await enter('Fabrication hall hatch');await assertRoom('fabrication');if(args.length){await composeInterior('Repair gantry',.15);await saveFrame('fabrication','canvas');}
+ await enter('Water and resource lab hatch');await assertRoom('resource-loop');
+ await enter('Lift to Recreation promenade · A');await assertRoom('promenade');
+ // The physically unfolded five-panel screen and dialog share the fictional static fixture only.
+ await walk('Sample project board TV');await wait(()=>window.keplerSnapshot().boardTV.phase===1);await page.locator('#visit-button').click();await page.getByRole('heading',{name:'Sample tasks'}).waitFor({state:'visible'});assert.match(await page.locator('#board-tv-fresh').innerText(),/Fictional demo tasks/);assert.equal(await page.locator('#board-tv-cards article').count(),3);assert.equal(await page.locator('#board-tv-cards a').count(),0);assert.match(await page.locator('#board-tv-cards').innerText(),/EXAMPLE-001/);await page.locator('#board-tv-close').click();if(args.length)await saveFrame('promenade','canvas');
+ // All remote furniture GLBs are actual safe original props; none contains the dynamic TV or a message surface.
+ for(const id of ['observatory','orchard','fabrication','resource-loop','science-gallery','promenade']){const b=await readFile(resolve(root,'assets/distant/'+id+'.glb'));const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());assert.equal(j.images?.length??0,0);assert.ok(j.nodes.every(n=>!/(?:screen slice|project board|chat transcript)/i.test(n.name??'')));}
+ assert.deepEqual(unexpected,[],'unexpected network/WebSocket/service worker');assert.deepEqual(errors,[],'browser runtime errors');assert.ok(requests.some(r=>r.path==='/api/relay/config'));assert.ok(requests.every(r=>known.has(r.path)&&['GET','HEAD'].includes(r.method)));
+ const report={status:'PASS',freshUnauthenticatedContext:true,serviceWorkersBlocked:true,unexpectedNetworkAttempts:unexpected.length,pageErrors:errors.length,requestedPaths:[...new Set(requests.map(r=>r.path))].sort(),syntheticBoard:true,inertCommunications:true,captures};await writeFile(resolve(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');console.log('PUBLIC_BROWSER_SMOKE_PASS',JSON.stringify({networkPaths:report.requestedPaths.length,captures:captures.length}));
+} catch(error){const state=await snap().catch(()=>null);await writeFile(resolve(out,'failure.json'),JSON.stringify({error:String(error),state,unexpected,errors},null,2)+'\n');console.error('PUBLIC_BROWSER_SMOKE_FAILURE',JSON.stringify({error:String(error),module:state?.module,travel:state?.travel?.stage,skylight:state?.skylight,walkStatus:state?.walkStatus,unexpected,errors}));throw error;} finally {await context.close();await browser.close();await new Promise(r=>server.close(r));}

@@ -1,0 +1,238 @@
+{
+  "blender": "4.3.2",
+  "qualified_original_assets_unchanged": true,
+  "rooms": [
+    {
+      "id": "orchard",
+      "source_sha256": "0f796818fdbb99664e8ec9e60b335a857c432f4591fffa6017e8d946e6ef9e27",
+      "glb_sha256": "d034c47275bb6a8cb09b2471e4aaaf54787bdbf361fecd442405ba985946a2b9",
+      "source_bytes": 204337,
+      "glb_bytes": 759940,
+      "mesh_batches": 12,
+      "materials": 12,
+      "triangles": 11064,
+      "bounds": [
+        [
+          -16.0,
+          -0.30000001192092896,
+          -14.0
+        ],
+        [
+          16.0,
+          4.099999904632568,
+          14.0
+        ]
+      ],
+      "floor_top_area_m2": 896.0,
+      "fixture_triangles": [
+        1699,
+        2802,
+        2250,
+        1010
+      ],
+      "anchors": {
+        "orchard-canopy": [
+          -6.5,
+          0,
+          -2
+        ],
+        "orchard-seed-bank": [
+          6.5,
+          0,
+          -2
+        ],
+        "orchard-harvest": [
+          -6.5,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "id": "fabrication",
+      "source_sha256": "a79c97ebab5bb618b593d5dbdf0dc779b6305cdd99c4ea254cab376310c1fa2e",
+      "glb_sha256": "4efeaae7714624ece7582f9fc12454a4fd15e6934fb224537eb28ca721190620",
+      "source_bytes": 202616,
+      "glb_bytes": 642592,
+      "mesh_batches": 8,
+      "materials": 8,
+      "triangles": 11067,
+      "bounds": [
+        [
+          -16.0,
+          -0.30000001192092896,
+          -14.0
+        ],
+        [
+          16.0,
+          4.099999904632568,
+          14.0
+        ]
+      ],
+      "floor_top_area_m2": 896.0,
+      "fixture_triangles": [
+        1818,
+        963,
+        3081,
+        1821
+      ],
+      "anchors": {
+        "fab-additive": [
+          -6.5,
+          0,
+          -2
+        ],
+        "fab-gantry": [
+          6.5,
+          0,
+          -2
+        ],
+        "fab-sort": [
+          -6.5,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "id": "resource-loop",
+      "source_sha256": "de7b784100de92f697eb6f440801a4f2eee8b217dc404ba6ec169a1bc6241232",
+      "glb_sha256": "04def9eff8289be3a08f2100b83172a9b395426f4c81b3804c072fe6bc345002",
+      "source_bytes": 201305,
+      "glb_bytes": 657752,
+      "mesh_batches": 9,
+      "materials": 9,
+      "triangles": 11224,
+      "bounds": [
+        [
+          -16.0,
+          -0.30000001192092896,
+          -14.0
+        ],
+        [
+          16.0,
+          4.099999904632568,
+          14.0
+        ]
+      ],
+      "floor_top_area_m2": 896.0,
+      "fixture_triangles": [
+        2037,
+        1872,
+        2314,
+        1763
+      ],
+      "anchors": {
+        "resource-water": [
+          -6.5,
+          0,
+          -2
+        ],
+        "resource-air": [
+          6.5,
+          0,
+          -2
+        ],
+        "resource-sample": [
+          -6.5,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "id": "science-gallery",
+      "source_sha256": "5b970c72028cbe9d4abd92d9ef5aa866d62d8479607644ada6615d2b32ad9055",
+      "glb_sha256": "47cf2dec401756324f26bb95108ee77ab822daf13d1ee62c7f60fa4ebe1b0e1c",
+      "source_bytes": 210615,
+      "glb_bytes": 740488,
+      "mesh_batches": 12,
+      "materials": 12,
+      "triangles": 12384,
+      "bounds": [
+        [
+          -16.0,
+          -0.30000001192092896,
+          -14.0
+        ],
+        [
+          16.0,
+          4.099999904632568,
+          14.0
+        ]
+      ],
+      "floor_top_area_m2": 896.0,
+      "fixture_triangles": [
+        2019,
+        2818,
+        1770,
+        2757
+      ],
+      "anchors": {
+        "science-spectrum": [
+          -6.5,
+          0,
+          -2
+        ],
+        "science-moons": [
+          6.5,
+          0,
+          -2
+        ],
+        "science-micro": [
+          -6.5,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "id": "promenade",
+      "source_sha256": "6a67284ed6fd2125e788b08d477547c0eeaed7788aa4aa8b275d770f6323e387",
+      "glb_sha256": "f65e741fe5c3731cb55f59da73fdf51aca0b8b71d860d34906cba0a5dad1bc9c",
+      "source_bytes": 202801,
+      "glb_bytes": 572740,
+      "mesh_batches": 14,
+      "materials": 14,
+      "triangles": 9521,
+      "bounds": [
+        [
+          -16.0,
+          -0.30000001192092896,
+          -14.0
+        ],
+        [
+          16.0,
+          4.099999904632568,
+          14.0
+        ]
+      ],
+      "floor_top_area_m2": 896.0,
+      "fixture_triangles": [
+        1208,
+        1742,
+        1083,
+        1973
+      ],
+      "anchors": {
+        "promenade-window": [
+          -6.5,
+          0,
+          -2
+        ],
+        "promenade-tea": [
+          6.5,
+          0,
+          -2
+        ],
+        "promenade-active": [
+          -6.5,
+          0,
+          9
+        ]
+      }
+    }
+  ],
+  "total_glb_bytes": 3373512,
+  "total_triangles": 55260
+}

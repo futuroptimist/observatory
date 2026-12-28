@@ -1,0 +1,2429 @@
+{
+  "bytes": 539628,
+  "coreSizeM": 0.6,
+  "excluded": [
+    {
+      "name": "001_Deck top floor",
+      "reason": "structural"
+    },
+    {
+      "name": "002_Deck top navy",
+      "reason": "structural"
+    },
+    {
+      "name": "003_Deck top steel",
+      "reason": "structural"
+    },
+    {
+      "name": "004_Deck structural slab",
+      "reason": "structural"
+    },
+    {
+      "name": "005_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "006_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "007_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "008_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "009_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "010_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "011_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "012_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "013_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "014_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "015_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "016_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "017_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "018_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "019_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "020_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "021_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "022_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "023_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "024_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "025_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "026_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "027_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "028_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "029_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "030_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "031_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "032_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "033_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "034_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "035_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "036_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "037_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "038_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "039_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "040_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "041_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "042_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "043_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "044_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "045_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "046_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "047_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "048_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "049_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "050_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "051_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "052_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "053_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "054_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "055_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "056_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "057_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "058_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "059_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "060_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "061_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "062_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "063_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "064_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "065_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "066_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "067_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "068_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "069_Room name header",
+      "reason": "structural"
+    },
+    {
+      "name": "070_Room name",
+      "reason": "structural"
+    },
+    {
+      "name": "098_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "115_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "152_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "215_Placard lettering",
+      "reason": "decorative-label"
+    }
+  ],
+  "glbSha256": "5bffff28d07db9de3d320a7aea6250e910abf7909be2fcf3154e5c5f035b8f98",
+  "materialBatches": 17,
+  "minRemoteSizeM": 0.12,
+  "room": "science-gallery",
+  "selected": [
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.585000038146973,
+        0.8639999628067017,
+        -6.644999980926514
+      ],
+      "min": [
+        -8.785000801086426,
+        0.019199997186660767,
+        -6.84499979019165
+      ],
+      "name": "071_Optical bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.585000038146973,
+        0.8639999628067017,
+        -4.755000114440918
+      ],
+      "min": [
+        -8.785000801086426,
+        0.019199997186660767,
+        -4.954999923706055
+      ],
+      "name": "072_Optical bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.215000152587891,
+        0.8639999628067017,
+        -6.644999980926514
+      ],
+      "min": [
+        -4.414999961853027,
+        0.019199997186660767,
+        -6.84499979019165
+      ],
+      "name": "073_Optical bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.215000152587891,
+        0.8639999628067017,
+        -4.755000114440918
+      ],
+      "min": [
+        -4.414999961853027,
+        0.019199997186660767,
+        -4.954999923706055
+      ],
+      "name": "074_Optical bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.625,
+        1.034999966621399,
+        -4.450000286102295
+      ],
+      "min": [
+        -9.375,
+        0.8849999904632568,
+        -7.150000095367432
+      ],
+      "name": "075_Optical bench top"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.150000095367432,
+        1.3149999380111694,
+        -5.150000095367432
+      ],
+      "min": [
+        -8.850000381469727,
+        1.0449999570846558,
+        -6.650000095367432
+      ],
+      "name": "076_Spectrometer base"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -7.965000152587891,
+        1.5049999952316284,
+        -5.539999961853027
+      ],
+      "min": [
+        -8.53499984741211,
+        1.2949999570846558,
+        -6.260000228881836
+      ],
+      "name": "077_Optical stage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.1899995803833,
+        1.9600000381469727,
+        -5.840000152587891
+      ],
+      "min": [
+        -8.3100004196167,
+        1.4700000286102295,
+        -5.960000038146973
+      ],
+      "name": "078_Optical mount"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -7.994999885559082,
+        2.2250001430511475,
+        -5.861029148101807
+      ],
+      "min": [
+        -8.505000114440918,
+        1.715000033378601,
+        -5.938971042633057
+      ],
+      "name": "079_Optical aperture"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -6.664999961853027,
+        1.5049999952316284,
+        -5.539999961853027
+      ],
+      "min": [
+        -7.234999656677246,
+        1.2949999570846558,
+        -6.260000228881836
+      ],
+      "name": "080_Optical stage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.889999866485596,
+        1.9600000381469727,
+        -5.840000152587891
+      ],
+      "min": [
+        -7.009999752044678,
+        1.4700000286102295,
+        -5.960000038146973
+      ],
+      "name": "081_Optical mount"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -6.694999694824219,
+        2.2250001430511475,
+        -5.861029148101807
+      ],
+      "min": [
+        -7.204999923706055,
+        1.715000033378601,
+        -5.938971042633057
+      ],
+      "name": "082_Optical aperture"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -5.365000247955322,
+        1.5049999952316284,
+        -5.539999961853027
+      ],
+      "min": [
+        -5.934999942779541,
+        1.2949999570846558,
+        -6.260000228881836
+      ],
+      "name": "083_Optical stage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.590000152587891,
+        1.9600000381469727,
+        -5.840000152587891
+      ],
+      "min": [
+        -5.710000038146973,
+        1.4700000286102295,
+        -5.960000038146973
+      ],
+      "name": "084_Optical mount"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -5.394999980926514,
+        2.2250001430511475,
+        -5.861029148101807
+      ],
+      "min": [
+        -5.90500020980835,
+        1.715000033378601,
+        -5.938971042633057
+      ],
+      "name": "085_Optical aperture"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -4.465000152587891,
+        1.5049999952316284,
+        -5.539999961853027
+      ],
+      "min": [
+        -5.034999847412109,
+        1.2949999570846558,
+        -6.260000228881836
+      ],
+      "name": "086_Optical stage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.690000057220459,
+        1.9600000381469727,
+        -5.840000152587891
+      ],
+      "min": [
+        -4.809999942779541,
+        1.4700000286102295,
+        -5.960000038146973
+      ],
+      "name": "087_Optical mount"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.494999885559082,
+        2.2250001430511475,
+        -5.861029148101807
+      ],
+      "min": [
+        -5.005000114440918,
+        1.715000033378601,
+        -5.938971042633057
+      ],
+      "name": "088_Optical aperture"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -7.925000190734863,
+        2.2100000381469727,
+        -5.650000095367432
+      ],
+      "min": [
+        -8.574999809265137,
+        1.7100000381469727,
+        -6.150000095367432
+      ],
+      "name": "089_Source enclosure"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -6.2055511474609375,
+        1.975000023841858,
+        -5.730000019073486
+      ],
+      "min": [
+        -6.7944488525390625,
+        1.665000081062317,
+        -6.240000247955322
+      ],
+      "name": "090_Prism"
+    },
+    {
+      "layer": "Detail",
+      "material": "Instrument display",
+      "max": [
+        -4.53000020980835,
+        2.1700000762939453,
+        -5.660000324249268
+      ],
+      "min": [
+        -4.96999979019165,
+        1.75,
+        -6.139999866485596
+      ],
+      "name": "091_Sensor enclosure"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.125,
+        1.7950000762939453,
+        -4.619999885559082
+      ],
+      "min": [
+        -5.375,
+        1.125,
+        -4.779999732971191
+      ],
+      "name": "092_Display frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        -4.175000190734863,
+        1.7450000047683716,
+        -4.604000091552734
+      ],
+      "min": [
+        -5.324999809265137,
+        1.1750000715255737,
+        -4.621999740600586
+      ],
+      "name": "093_Display glass"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.773000240325928,
+        1.347100019454956,
+        -4.593999862670898
+      ],
+      "min": [
+        -5.25600004196167,
+        1.3220999240875244,
+        -4.604000091552734
+      ],
+      "name": "094_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.773000240325928,
+        1.4725000858306885,
+        -4.593999862670898
+      ],
+      "min": [
+        -5.25600004196167,
+        1.4474999904632568,
+        -4.604000091552734
+      ],
+      "name": "095_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.773000240325928,
+        1.5979000329971313,
+        -4.593999862670898
+      ],
+      "min": [
+        -5.25600004196167,
+        1.5728999376296997,
+        -4.604000091552734
+      ],
+      "name": "096_Display status line"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.5350000858306885,
+        -3.31499981880188
+      ],
+      "min": [
+        -8.899999618530273,
+        1.1050000190734863,
+        -3.4049999713897705
+      ],
+      "name": "097_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.75,
+        0.3799999952316284,
+        -3.4000000953674316
+      ],
+      "min": [
+        4.25,
+        0.0,
+        -7.900000095367432
+      ],
+      "name": "099_Orrery plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        8.680000305175781,
+        0.47999998927116394,
+        -3.4700000286102295
+      ],
+      "min": [
+        4.319999694824219,
+        0.35999998450279236,
+        -7.829999923706055
+      ],
+      "name": "100_Orrery table"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.14900016784668,
+        0.5751147270202637,
+        -5.000999927520752
+      ],
+      "min": [
+        5.85099983215332,
+        0.5248852968215942,
+        -6.299000263214111
+      ],
+      "name": "101_Orbital reference ring"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.669000148773193,
+        0.5751147270202637,
+        -4.480999946594238
+      ],
+      "min": [
+        5.330999851226807,
+        0.5248852968215942,
+        -6.819000244140625
+      ],
+      "name": "102_Orbital reference ring"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.199000358581543,
+        0.5751147270202637,
+        -3.951000213623047
+      ],
+      "min": [
+        4.801000118255615,
+        0.5248852968215942,
+        -7.348999977111816
+      ],
+      "name": "103_Orbital reference ring"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.569000244140625,
+        0.5751147270202637,
+        -3.5810000896453857
+      ],
+      "min": [
+        4.430999755859375,
+        0.5248852968215942,
+        -7.718999862670898
+      ],
+      "name": "104_Orbital reference ring"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        6.619999885559082,
+        1.399999976158142,
+        -5.53000020980835
+      ],
+      "min": [
+        6.380000114440918,
+        0.5,
+        -5.769999980926514
+      ],
+      "name": "105_Exhibit central staff"
+    },
+    {
+      "layer": "Core",
+      "material": "Blue accent",
+      "max": [
+        7.175251007080078,
+        2.359999895095825,
+        -4.940000057220459
+      ],
+      "min": [
+        5.824748992919922,
+        0.9599999785423279,
+        -6.360000133514404
+      ],
+      "name": "106_Planet exhibit central body"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        7.384498596191406,
+        1.059999942779541,
+        -4.854768753051758
+      ],
+      "min": [
+        7.3144989013671875,
+        0.5,
+        -4.924768447875977
+      ],
+      "name": "107_Moon orbit support"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        7.577752590179443,
+        1.4700000286102295,
+        -4.649768829345703
+      ],
+      "min": [
+        7.12124490737915,
+        0.9900000095367432,
+        -5.129768371582031
+      ],
+      "name": "108_Exhibit moon"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        4.866444110870361,
+        1.1799999475479126,
+        -5.545560359954834
+      ],
+      "min": [
+        4.796444416046143,
+        0.5,
+        -5.615560054779053
+      ],
+      "name": "109_Moon orbit support"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        5.135782718658447,
+        1.6700000762939453,
+        -5.260560035705566
+      ],
+      "min": [
+        4.527105808258057,
+        1.0299999713897705,
+        -5.90056037902832
+      ],
+      "name": "110_Exhibit moon"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.490773677825928,
+        1.2999999523162842,
+        -7.417247772216797
+      ],
+      "min": [
+        7.420773983001709,
+        0.5,
+        -7.487247467041016
+      ],
+      "name": "111_Moon orbit support"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        7.636474609375,
+        1.6600000858306885,
+        -7.262247562408447
+      ],
+      "min": [
+        7.275073051452637,
+        1.2799999713897705,
+        -7.642247676849365
+      ],
+      "name": "112_Exhibit moon"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        7.507999897003174,
+        2.6679999828338623,
+        -5.608430862426758
+      ],
+      "min": [
+        5.492000102996826,
+        0.6519999504089355,
+        -5.6915693283081055
+      ],
+      "name": "113_Tilted planetary band"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.2350000143051147,
+        -3.31499981880188
+      ],
+      "min": [
+        4.099999904632568,
+        0.8049999475479126,
+        -3.4049999713897705
+      ],
+      "name": "114_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.565999984741211,
+        0.8639999628067017,
+        4.522500038146973
+      ],
+      "min": [
+        -8.766000747680664,
+        0.019199997186660767,
+        4.322500228881836
+      ],
+      "name": "116_Microscopy workbench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.565999984741211,
+        0.8639999628067017,
+        6.377500057220459
+      ],
+      "min": [
+        -8.766000747680664,
+        0.019199997186660767,
+        6.177500247955322
+      ],
+      "name": "117_Microscopy workbench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.234000205993652,
+        0.8639999628067017,
+        4.522500038146973
+      ],
+      "min": [
+        -4.434000015258789,
+        0.019199997186660767,
+        4.322500228881836
+      ],
+      "name": "118_Microscopy workbench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.234000205993652,
+        0.8639999628067017,
+        6.377500057220459
+      ],
+      "min": [
+        -4.434000015258789,
+        0.019199997186660767,
+        6.177500247955322
+      ],
+      "name": "119_Microscopy workbench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -3.6500000953674316,
+        1.034999966621399,
+        6.675000190734863
+      ],
+      "min": [
+        -9.350000381469727,
+        0.8849999904632568,
+        4.024999618530273
+      ],
+      "name": "120_Microscopy workbench top"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.72499942779541,
+        1.190000057220459,
+        5.460000038146973
+      ],
+      "min": [
+        -8.574999809265137,
+        1.0299999713897705,
+        4.739999771118164
+      ],
+      "name": "121_Microscope stand foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -8.029999732971191,
+        1.7799999713897705,
+        5.460000038146973
+      ],
+      "min": [
+        -8.269999504089355,
+        1.1699998378753662,
+        5.220000267028809
+      ],
+      "name": "122_Microscope upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -7.84999942779541,
+        1.4649999141693115,
+        5.359999656677246
+      ],
+      "min": [
+        -8.449999809265137,
+        1.375,
+        4.840000152587891
+      ],
+      "name": "123_Sample stage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -8.029999732971191,
+        1.995843529701233,
+        5.37130880355835
+      ],
+      "min": [
+        -8.269999504089355,
+        1.6641563177108765,
+        4.938690662384033
+      ],
+      "name": "124_Optical arm"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -7.999999523162842,
+        2.3591902256011963,
+        5.327393054962158
+      ],
+      "min": [
+        -8.299999237060547,
+        1.8308098316192627,
+        4.842607021331787
+      ],
+      "name": "125_Microscope optical tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.069999694824219,
+        1.7050000429153442,
+        5.049999713897705
+      ],
+      "min": [
+        -8.229999542236328,
+        1.475000023841858,
+        4.889999866485596
+      ],
+      "name": "126_Objective barrel"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.074999809265137,
+        1.190000057220459,
+        5.460000038146973
+      ],
+      "min": [
+        -6.925000190734863,
+        1.0299999713897705,
+        4.739999771118164
+      ],
+      "name": "127_Microscope stand foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -6.380000114440918,
+        1.7799999713897705,
+        5.460000038146973
+      ],
+      "min": [
+        -6.619999885559082,
+        1.1699998378753662,
+        5.220000267028809
+      ],
+      "name": "128_Microscope upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -6.199999809265137,
+        1.4649999141693115,
+        5.359999656677246
+      ],
+      "min": [
+        -6.800000190734863,
+        1.375,
+        4.840000152587891
+      ],
+      "name": "129_Sample stage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -6.380000114440918,
+        1.995843529701233,
+        5.37130880355835
+      ],
+      "min": [
+        -6.619999885559082,
+        1.6641563177108765,
+        4.938690662384033
+      ],
+      "name": "130_Optical arm"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -6.349999904632568,
+        2.3591902256011963,
+        5.327393054962158
+      ],
+      "min": [
+        -6.650000095367432,
+        1.8308098316192627,
+        4.842607021331787
+      ],
+      "name": "131_Microscope optical tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.420000076293945,
+        1.7050000429153442,
+        5.049999713897705
+      ],
+      "min": [
+        -6.579999923706055,
+        1.475000023841858,
+        4.889999866485596
+      ],
+      "name": "132_Objective barrel"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.424999713897705,
+        1.190000057220459,
+        5.460000038146973
+      ],
+      "min": [
+        -5.275000095367432,
+        1.0299999713897705,
+        4.739999771118164
+      ],
+      "name": "133_Microscope stand foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -4.730000019073486,
+        1.7799999713897705,
+        5.460000038146973
+      ],
+      "min": [
+        -4.96999979019165,
+        1.1699998378753662,
+        5.220000267028809
+      ],
+      "name": "134_Microscope upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -4.549999713897705,
+        1.4649999141693115,
+        5.359999656677246
+      ],
+      "min": [
+        -5.150000095367432,
+        1.375,
+        4.840000152587891
+      ],
+      "name": "135_Sample stage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -4.730000019073486,
+        1.995843529701233,
+        5.37130880355835
+      ],
+      "min": [
+        -4.96999979019165,
+        1.6641563177108765,
+        4.938690662384033
+      ],
+      "name": "136_Optical arm"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -4.699999809265137,
+        2.3591902256011963,
+        5.327393054962158
+      ],
+      "min": [
+        -5.0,
+        1.8308098316192627,
+        4.842607021331787
+      ],
+      "name": "137_Microscope optical tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.769999980926514,
+        1.7050000429153442,
+        5.049999713897705
+      ],
+      "min": [
+        -4.929999828338623,
+        1.475000023841858,
+        4.889999866485596
+      ],
+      "name": "138_Objective barrel"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.759999752044678,
+        1.149999976158142,
+        6.545000076293945
+      ],
+      "min": [
+        -8.539999961853027,
+        1.0500000715255737,
+        6.055000305175781
+      ],
+      "name": "139_Specimen tray"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.300000190734863,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -8.4399995803833,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "140_Specimen slide"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.079999923706055,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -8.219999313354492,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "141_Specimen slide"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -7.859999656677246,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -8.0,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "142_Specimen slide"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.110000133514404,
+        1.149999976158142,
+        6.545000076293945
+      ],
+      "min": [
+        -6.889999866485596,
+        1.0500000715255737,
+        6.055000305175781
+      ],
+      "name": "143_Specimen tray"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -6.649999618530273,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -6.789999961853027,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "144_Specimen slide"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -6.429999828338623,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -6.570000171661377,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "145_Specimen slide"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -6.210000038146973,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -6.350000381469727,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "146_Specimen slide"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.460000038146973,
+        1.149999976158142,
+        6.545000076293945
+      ],
+      "min": [
+        -5.239999771118164,
+        1.0500000715255737,
+        6.055000305175781
+      ],
+      "name": "147_Specimen tray"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -5.0,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -5.140000343322754,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "148_Specimen slide"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.779999732971191,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -4.920000076293945,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "149_Specimen slide"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.559999942779541,
+        1.1924999952316284,
+        6.445000171661377
+      ],
+      "min": [
+        -4.700000286102295,
+        1.1674998998641968,
+        6.15500020980835
+      ],
+      "name": "150_Specimen slide"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.5350000858306885,
+        7.684999942779541
+      ],
+      "min": [
+        -8.899999618530273,
+        1.1050000190734863,
+        7.59499979019165
+      ],
+      "name": "151_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        3.867499828338623,
+        2.6500000953674316,
+        4.650000095367432
+      ],
+      "min": [
+        3.7274999618530273,
+        0.0,
+        3.6500000953674316
+      ],
+      "name": "153_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.272500038146973,
+        2.6500000953674316,
+        4.650000095367432
+      ],
+      "min": [
+        9.132500648498535,
+        0.0,
+        3.6500000953674316
+      ],
+      "name": "154_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.375,
+        0.25999999046325684,
+        4.630000114440918
+      ],
+      "min": [
+        3.625,
+        0.14000000059604645,
+        3.6700000762939453
+      ],
+      "name": "155_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.375,
+        1.0139999389648438,
+        4.630000114440918
+      ],
+      "min": [
+        3.625,
+        0.8939999938011169,
+        3.6700000762939453
+      ],
+      "name": "156_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.375,
+        1.8619999885559082,
+        4.630000114440918
+      ],
+      "min": [
+        3.625,
+        1.7420001029968262,
+        3.6700000762939453
+      ],
+      "name": "157_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.375,
+        2.609999895095825,
+        4.630000114440918
+      ],
+      "min": [
+        3.625,
+        2.490000009536743,
+        3.6700000762939453
+      ],
+      "name": "158_Shelf deck"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        4.21999979019165,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        3.9800000190734863,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "159_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        4.589999675750732,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        4.349999904632568,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "160_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        4.960000038146973,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        4.720000267028809,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "161_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.329999923706055,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        5.090000152587891,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "162_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        5.699999809265137,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        5.460000038146973,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "163_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        6.069999694824219,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        5.829999923706055,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "164_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.440000057220459,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        6.200000286102295,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "165_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.809999942779541,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        6.570000171661377,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "166_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        7.179999828338623,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        6.940000057220459,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "167_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        7.549999713897705,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        7.309999942779541,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "168_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.920000076293945,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        7.680000305175781,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "169_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.289999961853027,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        8.050000190734863,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "170_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        8.65999984741211,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        8.420000076293945,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "171_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        9.029999732971191,
+        0.6700000166893005,
+        4.449999809265137
+      ],
+      "min": [
+        8.789999961853027,
+        0.32999998331069946,
+        3.9499998092651367
+      ],
+      "name": "172_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        4.21999979019165,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        3.9800000190734863,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "173_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        4.589999675750732,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        4.349999904632568,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "174_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        4.960000038146973,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        4.720000267028809,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "175_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.329999923706055,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        5.090000152587891,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "176_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        5.699999809265137,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        5.460000038146973,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "177_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        6.069999694824219,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        5.829999923706055,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "178_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.440000057220459,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        6.200000286102295,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "179_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.809999942779541,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        6.570000171661377,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "180_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        7.179999828338623,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        6.940000057220459,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "181_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        7.549999713897705,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        7.309999942779541,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "182_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.920000076293945,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        7.680000305175781,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "183_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.289999961853027,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        8.050000190734863,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "184_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        8.65999984741211,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        8.420000076293945,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "185_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        9.029999732971191,
+        1.459999918937683,
+        4.449999809265137
+      ],
+      "min": [
+        8.789999961853027,
+        1.1200000047683716,
+        3.9499998092651367
+      ],
+      "name": "186_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        4.21999979019165,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        3.9800000190734863,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "187_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        4.589999675750732,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        4.349999904632568,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "188_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        4.960000038146973,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        4.720000267028809,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "189_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.329999923706055,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        5.090000152587891,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "190_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        5.699999809265137,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        5.460000038146973,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "191_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        6.069999694824219,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        5.829999923706055,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "192_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.440000057220459,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        6.200000286102295,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "193_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.809999942779541,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        6.570000171661377,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "194_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        7.179999828338623,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        6.940000057220459,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "195_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        7.549999713897705,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        7.309999942779541,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "196_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.920000076293945,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        7.680000305175781,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "197_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.289999961853027,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        8.050000190734863,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "198_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        8.65999984741211,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        8.420000076293945,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "199_Reference volume"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        9.029999732971191,
+        2.3000001907348633,
+        4.449999809265137
+      ],
+      "min": [
+        8.789999961853027,
+        1.9600001573562622,
+        3.9499998092651367
+      ],
+      "name": "200_Reference volume"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.474999904632568,
+        0.5799999833106995,
+        6.675000190734863
+      ],
+      "min": [
+        4.025000095367432,
+        0.0,
+        5.625
+      ],
+      "name": "201_Seat plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.434999942779541,
+        0.7199999690055847,
+        6.644999980926514
+      ],
+      "min": [
+        4.065000057220459,
+        0.5600000023841858,
+        5.65500020980835
+      ],
+      "name": "202_Seat cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.474999904632568,
+        1.2949999570846558,
+        5.815000057220459
+      ],
+      "min": [
+        4.025000095367432,
+        0.7450000047683716,
+        5.644999980926514
+      ],
+      "name": "203_Seat back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.7230000495910645,
+        0.7919999957084656,
+        5.694999694824219
+      ],
+      "min": [
+        7.523000240325928,
+        0.01759999990463257,
+        5.494999885559082
+      ],
+      "name": "204_Reading display leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.7230000495910645,
+        0.7919999957084656,
+        6.464999675750732
+      ],
+      "min": [
+        7.523000240325928,
+        0.01759999990463257,
+        6.264999866485596
+      ],
+      "name": "205_Reading display leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.97700023651123,
+        0.7919999957084656,
+        5.694999694824219
+      ],
+      "min": [
+        8.776999473571777,
+        0.01759999990463257,
+        5.494999885559082
+      ],
+      "name": "206_Reading display leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.97700023651123,
+        0.7919999957084656,
+        6.464999675750732
+      ],
+      "min": [
+        8.776999473571777,
+        0.01759999990463257,
+        6.264999866485596
+      ],
+      "name": "207_Reading display leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        9.074999809265137,
+        0.9549999833106995,
+        6.53000020980835
+      ],
+      "min": [
+        7.425000190734863,
+        0.8050000071525574,
+        5.429999828338623
+      ],
+      "name": "208_Reading display top"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.9299999475479126,
+        5.96999979019165
+      ],
+      "min": [
+        7.599999904632568,
+        1.1299999952316284,
+        5.809999942779541
+      ],
+      "name": "209_Display frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        8.850000381469727,
+        1.8799999952316284,
+        5.986000061035156
+      ],
+      "min": [
+        7.650000095367432,
+        1.1799999475479126,
+        5.968000411987305
+      ],
+      "name": "210_Display glass"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        8.22599983215332,
+        1.3885000944137573,
+        5.996000289916992
+      ],
+      "min": [
+        7.7220001220703125,
+        1.3634999990463257,
+        5.986000061035156
+      ],
+      "name": "211_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        8.22599983215332,
+        1.5425000190734863,
+        5.996000289916992
+      ],
+      "min": [
+        7.7220001220703125,
+        1.5174999237060547,
+        5.986000061035156
+      ],
+      "name": "212_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        8.22599983215332,
+        1.6965000629425049,
+        5.996000289916992
+      ],
+      "min": [
+        7.7220001220703125,
+        1.6714999675750732,
+        5.986000061035156
+      ],
+      "name": "213_Display status line"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.465000033378601,
+        7.684999942779541
+      ],
+      "min": [
+        4.099999904632568,
+        1.034999966621399,
+        7.59499979019165
+      ],
+      "name": "214_Placard backing"
+    }
+  ],
+  "sourceObjects": 215,
+  "sourceSha256": "5b970c72028cbe9d4abd92d9ef5aa866d62d8479607644ada6615d2b32ad9055",
+  "triangles": {
+    "Core": 4644,
+    "Detail": 4136
+  }
+}
