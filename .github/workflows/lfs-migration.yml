@@ -1,0 +1,65 @@
+name: Scoped Observatory LFS migration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          lfs: false
+      - run: python3 -B -m unittest discover -s tests/lfs-migration -v
+      - run: python3 -B -m unittest discover -s tests/outages -v
+
+  transfer:
+    # issue_comment uses the trusted default branch, never PR code.
+    if: >-
+      github.event_name == 'issue_comment' &&
+      github.repository == 'futuroptimist/observatory' &&
+      github.repository_id == '1514630733' &&
+      github.actor_id == '80668851' &&
+      github.actor == 'futuroptimist' &&
+      github.event.sender.id == 80668851 &&
+      github.event.comment.user.id == 80668851 &&
+      github.event.issue.user.id == 80668851 &&
+      github.event.issue.title == 'Observatory LFS migration queue' &&
+      github.event.issue.state == 'open' &&
+      !github.event.issue.pull_request &&
+      (github.event.comment.body == '@observatory-lfs-migrate-v1 proof' ||
+       github.event.comment.body == '@observatory-lfs-migrate-v1 assets')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    concurrency:
+      group: observatory-lfs-migration
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: futuroptimist/observatory
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          lfs: false
+          fetch-depth: 1
+      - name: Verify and transfer only exact preapproved public objects
+        env:
+          OBSERVATORY_LFS_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B .github/workflows/lfs-migration.py

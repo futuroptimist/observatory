@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-28-public-browser-startup-and-walk-arrival",
+  "date": "2026-12-28",
+  "component": "browser-smoke-and-auto-walk",
+  "longForm": "outages/2026-12-28-public-browser-startup-and-walk-arrival.md",
+  "rootCause": "The initial hosted smartphone click timed out after visibility, stability and scrolling succeeded; renderer or automation latency is suspected, not proved. Separately, the final auto-walk waypoint was discarded before the actual approach predicate was satisfied at some frame intervals.",
+  "resolution": "The corrected public source candidate retained the final waypoint until valid arrival and qualified the real CI browser journey with an explicit supported shadows-off preference and actual non-forced hit-tested click. A separate default-medium local startup passed. The corrected hosted run and fresh review were green; the initial source PR remains unmerged for the separate LFS migration.",
+  "references": [
+    "https://github.com/futuroptimist/observatory/pull/1",
+    "https://github.com/futuroptimist/observatory/actions/runs/52236724017",
+    "https://github.com/futuroptimist/observatory/actions/runs/52238831525"
+  ]
+}
