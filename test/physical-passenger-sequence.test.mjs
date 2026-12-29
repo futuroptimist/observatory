@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {readFile} from 'node:fs/promises';import {makeCrabRig} from '../src/crab-rig.js';import {attachCrabPhone} from '../src/monitor-geometry.js';
-import {MODULES} from '../src/station-modules.js';import {makePhysicalHatch} from '../src/physical-hatch.js';import {makePhysicalPassengerSequence,podQuaternion,timeline,timelineSample} from '../src/physical-passenger-sequence.js';
+import {MODULES} from '../src/station-modules.js';import {makePhysicalHatch} from '../src/physical-hatch.js';import {makePhysicalPassengerSequence,podQuaternion,timeline,timelineSample,startPassengerPlayback,samplePassengerPlayback} from '../src/physical-passenger-sequence.js';
 const V=a=>new T.Vector3(...a),Y=new T.Vector3(0,1,0);
 test('continuous real original actor crosses both aligned station and pod apertures, no clone or hiding; camera stable at stage seams',async()=>{
  const bytes=await readFile(new URL('../assets/crab.glb',import.meta.url));const {scene:actor}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
@@ -21,7 +21,15 @@ test('continuous real original actor crosses both aligned station and pod apertu
    assert.ok(pa.distanceTo(b.camera.position)<.002,stage.stage+' camera seam');assert.ok(Math.abs(qa.dot(b.camera.quaternion))>1-1e-5,stage.stage+' orientation seam');assert.ok(aa.distanceTo(V(b.actorPosition))<.002,stage.stage+' actor seam');
   }
  }
- const end=transfer.sample(transfer.duration,1.3);assert.equal(end.complete,true);assert.ok(V(end.actorPosition).distanceTo(V([portal.arrival.x,0,portal.arrival.z]).applyMatrix4(destinationMatrix))<.001);
+ // Repeat through the actual model and route using sparse presentation frames.
+ // The production helper must sample each physical stage, not just emit labels.
+ let clock=startPassengerPlayback(0),now=0,stages=[],end;
+ while(clock.elapsed<transfer.duration){now+=2000;const next=samplePassengerPlayback(transfer,clock,now,1.3,true);clock=next.playback;end=next.sample;
+  if(stages.at(-1)!==end.stage)stages.push(end.stage);
+  assert.equal(end.actorCount,1);assert.equal(actor.visible,true);assert.equal(actor.parent,scene);assert.ok(end.actorPosition.every(Number.isFinite));
+  if(end.stage==='travel')assert.deepEqual(end.doors,{source:0,target:0});
+ }
+ assert.deepEqual(stages,transfer.timeline.stages.map(s=>s.stage));assert.equal(end.complete,true);assert.ok(V(end.actorPosition).distanceTo(V([portal.arrival.x,0,portal.arrival.z]).applyMatrix4(destinationMatrix))<.001);
  }finally{transfer.dispose();}
  assert.equal(actor.parent,scene);assert.equal(actor.visible,true);assert.equal(destGroup.parent,null);
 });

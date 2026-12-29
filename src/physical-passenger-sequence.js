@@ -21,6 +21,28 @@ export function timelineSample(line,elapsed){
  const t=Math.max(0,Math.min(line.duration,Number.isFinite(elapsed)?elapsed:0));
  const stage=line.stages.find(s=>t<s.end)??line.stages.at(-1);return {stage:stage.stage,phase:clamp((t-stage.start)/(stage.end-stage.start)),progress:t/line.duration,complete:t===line.duration};
 }
+// A presentation frame advances only a bounded amount of visible motion.
+// 175 ms is one quarter of the existing shortest (.7 s) pressure stage.
+// Slow rendering dilates playback rather than jumping over a physical stage;
+// discarded wall-time debt is never caught up by unseen samples.
+export const PASSENGER_FRAME_ADVANCE_MS=175;
+export function startPassengerPlayback(now){
+ if(!Number.isFinite(now))throw Error('Passenger playback requires a monotonic clock');
+ return {elapsed:0,lastNow:now};
+}
+export function rebasePassengerPlayback(playback,now){
+ return Number.isFinite(now)?{...playback,lastNow:Math.max(playback.lastNow,now)}:playback;
+}
+export function advancePassengerPlayback(playback,now,duration,visible=true){
+ if(!Number.isFinite(now))return playback;
+ if(!Number.isFinite(duration)||duration<=0||!Number.isFinite(playback.elapsed)||playback.elapsed<0||playback.elapsed>duration||!Number.isFinite(playback.lastNow))throw Error('Invalid passenger playback');
+ const lastNow=Math.max(playback.lastNow,now),gap=lastNow-playback.lastNow;
+ return {elapsed:visible?Math.min(duration,playback.elapsed+Math.min(PASSENGER_FRAME_ADVANCE_MS,gap)):playback.elapsed,lastNow};
+}
+export function samplePassengerPlayback(display,playback,now,aspect,visible=true){
+ const next=advancePassengerPlayback(playback,now,display.duration,visible);
+ return {playback:next,sample:display.sample(next.elapsed,aspect)};
+}
 function makePose(position,aim,up,fov,aspect){
  const c=new T.PerspectiveCamera(fov,aspect,.06,1250);c.position.copy(position);c.up.copy(up);c.lookAt(aim);return {position:c.position.clone(),quaternion:c.quaternion.clone(),fov};
 }
