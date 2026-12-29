@@ -6,10 +6,11 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import worker from '../dist/server/index.js';
+import {assertObservedTravel} from './observed-travel.mjs';
 const root=resolve(import.meta.dirname,'..');
 const args=process.argv.slice(2);assert.ok(args.length===0||args.length===2&&args[0]==='--capture','Usage: npm run test:browser -- [--capture PATH]');
 const out=resolve(args[1]??'.build/browser-smoke');await mkdir(out,{recursive:true});
-const requests=[],unexpected=[],errors=[],captures=[];
+const requests=[],unexpected=[],errors=[],captures=[],physicalJourneys=[];
 const src=(await readdir(resolve(root,'src'))).map(f=>'/'+f);
 const known=new Set(['/',...src,'/assets/observatory.glb','/assets/crab.glb','/assets/promenade-board-tv.glb', ...['orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/expansion/'+n+'.glb'),...['observatory','orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/distant/'+n+'.glb'),...['build/three.module.min.js','build/three.core.min.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/utils/BufferGeometryUtils.js','LICENSE','stats.js/Stats.js','stats.js/LICENSE'].map(n=>'/vendor/'+n),'/api/relay/config']);
 let base;
@@ -31,6 +32,32 @@ async function assertRoom(id){await wait(id=>{let s=window.keplerSnapshot();retu
 async function settings({quality,cinematic}={}){await page.locator('#help-button').click();if(quality)await page.locator('#shadow-quality').selectOption(quality);if(typeof cinematic==='boolean')await page.locator('#travel-enabled').setChecked(cinematic);await page.locator('#help-close').click();}
 async function walk(name){await page.getByRole('button',{name:'Walk to '+name,exact:true}).click();await wait(name=>window.keplerSnapshot().walkStatus.includes('Arrived at '+name),name,120000);}
 async function enter(name){await walk(name);await page.locator('#visit-button').click();console.log('ACTUAL_ENTER',name);}
+// Install before the real hatch action. The existing HUD label is updated in
+// renderTravel together with the real scene/actor snapshot. A MutationObserver
+// collects it after each synchronous presentation callback without racing an
+// external RAF-polling request. It never drives the playhead or mutates app state.
+async function beginObservedTravel(name,route){
+ await walk(name);
+ const source=await snap();assert.equal(source.module,route.source);assert.equal(source.travel,null);assert.equal(source.travelEnabled,true);
+ await page.evaluate(()=>{
+  const stage=document.getElementById('travel-stage'),dialog=document.getElementById('travel-dialog');
+  if(!stage||!dialog||dialog.open||window.keplerSnapshot().travel)throw Error('Observer must start on idle departure');
+  const samples=[];
+  const observer=new MutationObserver(()=>{
+   const s=window.keplerSnapshot();if(s.travel?.stage)samples.push({module:s.module,travel:s.travel,label:stage.textContent,dialogOpen:dialog.open});
+  });
+  observer.observe(stage,{childList:true,characterData:true,subtree:true});
+  window.__publicSmokeReadTravel=()=>{observer.disconnect();delete window.__publicSmokeReadTravel;return samples;};
+ });
+ await page.locator('#visit-button').click();console.log('ACTUAL_ENTER',name);
+}
+async function finishObservedTravel(route){
+ const arrival=await assertRoom(route.target);const samples=await page.evaluate(()=>window.__publicSmokeReadTravel());
+ const receipt={route,sampleCount:samples.length,samples,arrival:{module:arrival.module,travel:arrival.travel}};physicalJourneys.push(receipt);
+ const stages=assertObservedTravel({route,samples,arrival});receipt.stages=stages;console.log('ACTUAL_PHYSICAL_PHASES',JSON.stringify({route,stages,sampleCount:samples.length}));
+ return arrival;
+}
+
 // Actual pointer input, never a camera-state injection. Walk to each authentic prop
 // station, then look across the room toward its bay and raise the camera.
 async function composeInterior(station,targetYaw=0){
@@ -66,14 +93,16 @@ try{
  if(args.length){await saveFrame('observatory','canvas');await page.locator('#skylight-button').click();await wait(()=>{const s=window.keplerSnapshot();return s.skylight&&!s.transitioning;});await saveFrame('skylight','canvas');await page.getByRole('button',{name:'Return to deck',exact:true}).click();await wait(()=>{const s=window.keplerSnapshot();return !s.skylight&&!s.transitioning;});}
  if(args.length)await settings({quality:'off'});
  // Natural local travel to first hub; capture a real physical docked cabin if requested.
- await enter('Crew habitat hatch');await wait(()=>window.keplerSnapshot().travel?.stage==='walk-in');if(args.length)await saveFrame('boarding','viewport');await assertRoom('habitat');
+ const firstRoute={source:'observatory',target:'habitat',kind:'hatch'};
+ await beginObservedTravel('Crew habitat hatch',firstRoute);if(args.length){await wait(()=>window.keplerSnapshot().travel?.stage==='walk-in');await saveFrame('boarding','viewport');}await finishObservedTravel(firstRoute);
  if(args.length)await saveFrame('crew-habitat','canvas');
- await enter('Tether shuttle · Expansion cap');
+ const tetherRoute={source:'habitat',target:'resource-loop',kind:'tether'};
+ await beginObservedTravel('Tether shuttle · Expansion cap',tetherRoute);
  if(args.length){
   await wait(()=>{const t=window.keplerSnapshot().travel;return t?.kind==='tether'&&t.stage==='travel'&&Math.hypot(...t.cameraPosition.map((v,i)=>v-t.actorPosition[i]))>320;});await saveFrame('two-caps','viewport');
   await wait(()=>{const t=window.keplerSnapshot().travel;return t?.kind==='tether'&&t.stage==='travel'&&t.gripping&&t.actorCount===1&&t.gRatio<=.12;},undefined,30000);await saveFrame('microgravity','viewport');
  }
- await assertRoom('resource-loop');if(args.length){await composeInterior('Water filtration array',-.2);await saveFrame('resource-lab','canvas');}
+ await finishObservedTravel(tetherRoute);if(args.length){await composeInterior('Water filtration array',-.2);await saveFrame('resource-lab','canvas');}
  // Continue through the actual geometry via supported instant-travel setting.
  await settings({cinematic:false});
  await enter('Lift to Atrium orchard · A');await assertRoom('orchard');if(args.length){await composeInterior('Orchard canopy',-.2);await saveFrame('orchard','canvas');}
@@ -86,5 +115,5 @@ try{
  // All remote furniture GLBs are actual safe original props; none contains the dynamic TV or a message surface.
  for(const id of ['observatory','orchard','fabrication','resource-loop','science-gallery','promenade']){const b=await readFile(resolve(root,'assets/distant/'+id+'.glb'));const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());assert.equal(j.images?.length??0,0);assert.ok(j.nodes.every(n=>!/(?:screen slice|project board|chat transcript)/i.test(n.name??'')));}
  assert.deepEqual(unexpected,[],'unexpected network/WebSocket/service worker');assert.deepEqual(errors,[],'browser runtime errors');assert.ok(requests.some(r=>r.path==='/api/relay/config'));assert.ok(requests.every(r=>known.has(r.path)&&['GET','HEAD'].includes(r.method)));
- const report={status:'PASS',freshUnauthenticatedContext:true,serviceWorkersBlocked:true,unexpectedNetworkAttempts:unexpected.length,pageErrors:errors.length,requestedPaths:[...new Set(requests.map(r=>r.path))].sort(),syntheticBoard:true,inertCommunications:true,captures};await writeFile(resolve(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');console.log('PUBLIC_BROWSER_SMOKE_PASS',JSON.stringify({networkPaths:report.requestedPaths.length,captures:captures.length}));
-} catch(error){const state=await snap().catch(()=>null);await writeFile(resolve(out,'failure.json'),JSON.stringify({error:String(error),state,unexpected,errors},null,2)+'\n');console.error('PUBLIC_BROWSER_SMOKE_FAILURE',JSON.stringify({error:String(error),module:state?.module,travel:state?.travel?.stage,skylight:state?.skylight,walkStatus:state?.walkStatus,unexpected,errors}));throw error;} finally {await context.close();await browser.close();await new Promise(r=>server.close(r));}
+ const report={status:'PASS',freshUnauthenticatedContext:true,serviceWorkersBlocked:true,unexpectedNetworkAttempts:unexpected.length,pageErrors:errors.length,requestedPaths:[...new Set(requests.map(r=>r.path))].sort(),syntheticBoard:true,inertCommunications:true,physicalJourneys,captures};await writeFile(resolve(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');console.log('PUBLIC_BROWSER_SMOKE_PASS',JSON.stringify({networkPaths:report.requestedPaths.length,captures:captures.length}));
+} catch(error){const state=await snap().catch(()=>null);await writeFile(resolve(out,'failure.json'),JSON.stringify({error:String(error),state,unexpected,errors,physicalJourneys},null,2)+'\n');console.error('PUBLIC_BROWSER_SMOKE_FAILURE',JSON.stringify({error:String(error),module:state?.module,travel:state?.travel?.stage,skylight:state?.skylight,walkStatus:state?.walkStatus,unexpected,errors}));throw error;} finally {await context.close();await browser.close();await new Promise(r=>server.close(r));}

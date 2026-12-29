@@ -9,7 +9,7 @@ import {MODULE_POSES,physicalRoute,routeSample} from './station-physical-layout.
 import {physicalTravelCopy} from './station-cap-topology.js';
 import {makePhysicalStationExterior} from './station-physical-exterior.js';
 import {DISTANT_AUTHORED_IDS,distantAssetPath,makeDistantFurnishings} from './distant-furnishings.js';
-import {makePhysicalPassengerSequence} from './physical-passenger-sequence.js';
+import {makePhysicalPassengerSequence,startPassengerPlayback,rebasePassengerPlayback,samplePassengerPlayback} from './physical-passenger-sequence.js';
 import {setupGraphics} from './graphics-preferences.js';
 import * as THREE from 'three';
 import {neutralState,stepCrab,crabPose} from './crab-animation.js';
@@ -206,7 +206,11 @@ $('scope-zoom').addEventListener('click',()=>{
 $('scope-center').addEventListener('click',()=>{if(skylight)resetView();});
 
 window.addEventListener('blur',clearInputs);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){graphicsUI.suspend();clearInputs();}else {last=performance.now();if(!seasonPreview)void seasonClock.sync();}});
+document.addEventListener('visibilitychange',()=>{
+ const now=performance.now();
+ if(travelCinematic)travelCinematic.playback=rebasePassengerPlayback(travelCinematic.playback,now);
+ if(document.hidden){graphicsUI.suspend();clearInputs();}else {last=now;if(!seasonPreview)void seasonClock.sync();}
+});
 function adjustLook(dx,dy){
   if(Math.hypot(dx,dy)>.001)cancelWalk('Manual camera control');
   const delta=cameraLookDelta(dx,dy,lookPrefs);dx=delta.x;dy=delta.y;
@@ -498,7 +502,7 @@ function startTravel(transfer){
     const sampleRoute=f=>{const s=routeSample(route,f);return {point:new THREE.Vector3(...s.point).applyMatrix4(globalToScene).toArray(),tangent:new THREE.Vector3(...s.tangent).transformDirection(globalToScene).toArray(),up:new THREE.Vector3(...s.up).transformDirection(globalToScene).toArray(),cabinFacing:new THREE.Vector3(...(s.cabinFacing??s.tangent)).transformDirection(globalToScene).toArray(),gRatio:s.gRatio};};
     const display=makePhysicalPassengerSequence({route,source:currentModule,destination:transfer.module,sourceDoor,targetDoor,sourcePosition:{...pos},sourceMatrix:moduleToScene(currentModule.id),destinationMatrix:moduleToScene(transfer.module.id),sampleRoute,scene,gameCamera:camera,avatar,rig:crabRig,floorShadow,lightGroup,guideMesh,destinationGroup,stationExterior});
     orbitalLighting.setModuleExtent(24);
-    travelCinematic={transfer,route,display,start:performance.now(),stage:null};
+    travelCinematic={transfer,route,display,playback:startPassengerPlayback(performance.now()),stage:null};
     dialog=true;clearInputs();jumpRequested=false;lastPrompt=undefined;
     $('prompt').classList.add('hidden');$('game').classList.add('travel-view');
     const copy=physicalTravelCopy(route);
@@ -528,7 +532,8 @@ function renderTravel(now){
   const travel=travelCinematic;if(!travel)return;
   if(reducedMotion.matches){finishTravel();renderWorld();return;}
   try{
-    const s=travel.display.sample(Math.max(0,now-travel.start),camera.aspect);
+    const next=samplePassengerPlayback(travel.display,travel.playback,now,camera.aspect,!document.hidden);
+    travel.playback=next.playback;const s=next.sample;
     if(s.complete){finishTravel();renderWorld();return;}
     $('travel-progress').value=s.progress;
     travel.actorCount=s.actorCount;travel.gRatio=s.gRatio;travel.doors=s.doors;travel.actorPosition=s.actorPosition;travel.stage=s.stage;if(travel.label!==s.label){travel.label=s.label;$('travel-stage').textContent=s.label;}
