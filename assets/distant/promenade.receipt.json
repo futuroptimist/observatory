@@ -1,0 +1,2033 @@
+{
+  "bytes": 355772,
+  "coreSizeM": 0.6,
+  "excluded": [
+    {
+      "name": "001_Deck top floor",
+      "reason": "structural"
+    },
+    {
+      "name": "002_Deck top navy",
+      "reason": "structural"
+    },
+    {
+      "name": "003_Deck top steel",
+      "reason": "structural"
+    },
+    {
+      "name": "004_Deck structural slab",
+      "reason": "structural"
+    },
+    {
+      "name": "005_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "006_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "007_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "008_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "009_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "010_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "011_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "012_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "013_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "014_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "015_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "016_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "017_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "018_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "019_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "020_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "021_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "022_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "023_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "024_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "025_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "026_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "027_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "028_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "029_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "030_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "031_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "032_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "033_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "034_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "035_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "036_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "037_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "038_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "039_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "040_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "041_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "042_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "043_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "044_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "045_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "046_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "047_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "048_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "049_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "050_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "051_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "052_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "053_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "054_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "055_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "056_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "057_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "058_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "059_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "060_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "061_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "062_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "063_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "064_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "065_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "066_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "067_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "068_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "069_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "070_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "071_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "072_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "073_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "074_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "075_Room name header",
+      "reason": "structural"
+    },
+    {
+      "name": "076_Room name",
+      "reason": "structural"
+    },
+    {
+      "name": "101_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "125_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "150_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "193_Placard lettering",
+      "reason": "decorative-label"
+    }
+  ],
+  "glbSha256": "421071dc15c3197ce182b071d3d000e8d638bbc48dcb0e13126f8beb11677e53",
+  "materialBatches": 18,
+  "minRemoteSizeM": 0.12,
+  "room": "promenade",
+  "selected": [
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.979002952575684,
+        0.6200000047683716,
+        -5.555685043334961
+      ],
+      "min": [
+        -9.26099681854248,
+        0.0,
+        -6.764314651489258
+      ],
+      "name": "077_Panorama seat base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -8.00318431854248,
+        0.7699999809265137,
+        -5.579865455627441
+      ],
+      "min": [
+        -9.236815452575684,
+        0.6100000143051147,
+        -6.740134239196777
+      ],
+      "name": "078_Panorama cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -8.10560131072998,
+        1.2949999570846558,
+        -6.381064414978027
+      ],
+      "min": [
+        -9.134398460388184,
+        0.7450000047683716,
+        -6.778935432434082
+      ],
+      "name": "079_Panorama back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.965224266052246,
+        0.6200000047683716,
+        -5.938879013061523
+      ],
+      "min": [
+        -8.154775619506836,
+        0.0,
+        -7.041120529174805
+      ],
+      "name": "080_Panorama seat base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -6.9874749183654785,
+        0.7699999809265137,
+        -5.961129188537598
+      ],
+      "min": [
+        -8.132525444030762,
+        0.6100000143051147,
+        -7.0188703536987305
+      ],
+      "name": "081_Panorama cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -7.044090747833252,
+        1.2949999570846558,
+        -6.769521713256836
+      ],
+      "min": [
+        -8.075909614562988,
+        0.7450000047683716,
+        -7.050477981567383
+      ],
+      "name": "082_Panorama back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.960000038146973,
+        0.6200000047683716,
+        -6.109999656677246
+      ],
+      "min": [
+        -7.039999961853027,
+        0.0,
+        -7.090000152587891
+      ],
+      "name": "083_Panorama seat base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -5.980000019073486,
+        0.7699999809265137,
+        -6.130000114440918
+      ],
+      "min": [
+        -7.019999980926514,
+        0.6100000143051147,
+        -7.069999694824219
+      ],
+      "name": "084_Panorama cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -5.989999771118164,
+        1.2949999570846558,
+        -6.940000057220459
+      ],
+      "min": [
+        -7.010000228881836,
+        0.7450000047683716,
+        -7.099999904632568
+      ],
+      "name": "085_Panorama back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.845224380493164,
+        0.6200000047683716,
+        -5.938879013061523
+      ],
+      "min": [
+        -6.034775733947754,
+        0.0,
+        -7.041120529174805
+      ],
+      "name": "086_Panorama seat base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -4.8674750328063965,
+        0.7699999809265137,
+        -5.961129188537598
+      ],
+      "min": [
+        -6.0125250816345215,
+        0.6100000143051147,
+        -7.0188703536987305
+      ],
+      "name": "087_Panorama cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -4.92409086227417,
+        1.2949999570846558,
+        -6.769521713256836
+      ],
+      "min": [
+        -5.955909252166748,
+        0.7450000047683716,
+        -7.050477981567383
+      ],
+      "name": "088_Panorama back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -3.7390031814575195,
+        0.6200000047683716,
+        -5.555685043334961
+      ],
+      "min": [
+        -5.020997047424316,
+        0.0,
+        -6.764314651489258
+      ],
+      "name": "089_Panorama seat base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -3.763184070587158,
+        0.7699999809265137,
+        -5.579865455627441
+      ],
+      "min": [
+        -4.996816158294678,
+        0.6100000143051147,
+        -6.740134239196777
+      ],
+      "name": "090_Panorama cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -3.8656015396118164,
+        1.2949999570846558,
+        -6.381064414978027
+      ],
+      "min": [
+        -4.8943986892700195,
+        0.7450000047683716,
+        -6.778935432434082
+      ],
+      "name": "091_Panorama back"
+    },
+    {
+      "layer": "Detail",
+      "material": "Warm honey oak",
+      "max": [
+        -8.800000190734863,
+        0.42000001668930054,
+        -4.689999580383301
+      ],
+      "min": [
+        -9.320000648498535,
+        0.12000000476837158,
+        -5.210000038146973
+      ],
+      "name": "092_Pot"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -8.713815689086914,
+        1.0,
+        -4.611999988555908
+      ],
+      "min": [
+        -9.406185150146484,
+        0.2200000286102295,
+        -5.287999629974365
+      ],
+      "name": "093_Foliage"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -8.68744945526123,
+        0.8519999980926514,
+        -4.628833293914795
+      ],
+      "min": [
+        -9.15255069732666,
+        0.22800001502037048,
+        -5.071166515350342
+      ],
+      "name": "094_Leaf cluster"
+    },
+    {
+      "layer": "Detail",
+      "material": "Warm honey oak",
+      "max": [
+        -3.680000066757202,
+        0.42000001668930054,
+        -4.689999580383301
+      ],
+      "min": [
+        -4.199999809265137,
+        0.12000000476837158,
+        -5.210000038146973
+      ],
+      "name": "095_Pot"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -3.5938150882720947,
+        1.0,
+        -4.611999988555908
+      ],
+      "min": [
+        -4.286185264587402,
+        0.2200000286102295,
+        -5.287999629974365
+      ],
+      "name": "096_Foliage"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -3.5674495697021484,
+        0.8519999980926514,
+        -4.628833293914795
+      ],
+      "min": [
+        -4.03255033493042,
+        0.22800001502037048,
+        -5.071166515350342
+      ],
+      "name": "097_Leaf cluster"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.349999904632568,
+        0.5900000333786011,
+        -4.329999923706055
+      ],
+      "min": [
+        -6.650000095367432,
+        0.010000020265579224,
+        -4.630000114440918
+      ],
+      "name": "098_Side table stem"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -5.889999866485596,
+        0.7400000095367432,
+        -3.869999885559082
+      ],
+      "min": [
+        -7.110000133514404,
+        0.6000000238418579,
+        -5.090000152587891
+      ],
+      "name": "099_Side table"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.3550000190734863,
+        -3.31499981880188
+      ],
+      "min": [
+        -8.899999618530273,
+        0.9249999523162842,
+        -3.4049999713897705
+      ],
+      "name": "100_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.920000076293945,
+        0.875,
+        -5.380000114440918
+      ],
+      "min": [
+        6.079999923706055,
+        0.004999995231628418,
+        -6.220000267028809
+      ],
+      "name": "102_Tea table pedestal"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        7.980000019073486,
+        1.0049999952316284,
+        -4.320000171661377
+      ],
+      "min": [
+        5.019999980926514,
+        0.8550000190734863,
+        -7.28000020980835
+      ],
+      "name": "103_Tea table top"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.960000038146973,
+        0.47999998927116394,
+        -5.460000038146973
+      ],
+      "min": [
+        8.279999732971191,
+        0.0,
+        -6.140000343322754
+      ],
+      "name": "104_Tea stool base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        9.010000228881836,
+        0.6349999904632568,
+        -5.410000324249268
+      ],
+      "min": [
+        8.229999542236328,
+        0.48500001430511475,
+        -6.190000057220459
+      ],
+      "name": "105_Tea stool cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.840000152587891,
+        0.47999998927116394,
+        -3.680000066757202
+      ],
+      "min": [
+        6.159999847412109,
+        0.0,
+        -4.360000133514404
+      ],
+      "name": "106_Tea stool base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.889999866485596,
+        0.6349999904632568,
+        -3.630000114440918
+      ],
+      "min": [
+        6.110000133514404,
+        0.48500001430511475,
+        -4.409999847412109
+      ],
+      "name": "107_Tea stool cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.720000267028809,
+        0.47999998927116394,
+        -5.460000038146973
+      ],
+      "min": [
+        4.039999961853027,
+        0.0,
+        -6.140000343322754
+      ],
+      "name": "108_Tea stool base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        4.769999980926514,
+        0.6349999904632568,
+        -5.410000324249268
+      ],
+      "min": [
+        3.9900002479553223,
+        0.48500001430511475,
+        -6.190000057220459
+      ],
+      "name": "109_Tea stool cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.840000152587891,
+        0.47999998927116394,
+        -7.239999771118164
+      ],
+      "min": [
+        6.159999847412109,
+        0.0,
+        -7.920000076293945
+      ],
+      "name": "110_Tea stool base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.889999866485596,
+        0.6349999904632568,
+        -7.190000057220459
+      ],
+      "min": [
+        6.110000133514404,
+        0.48500001430511475,
+        -7.96999979019165
+      ],
+      "name": "111_Tea stool cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        6.823359489440918,
+        1.4800000190734863,
+        -5.490000247955322
+      ],
+      "min": [
+        6.176640510559082,
+        1.0,
+        -6.110000133514404
+      ],
+      "name": "112_Teapot body"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.699999809265137,
+        1.5175000429153442,
+        -5.600000381469727
+      ],
+      "min": [
+        6.300000190734863,
+        1.462499976158142,
+        -6.0
+      ],
+      "name": "113_Teapot lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        7.155737400054932,
+        1.4801898002624512,
+        -5.730000019073486
+      ],
+      "min": [
+        6.764262676239014,
+        1.1698102951049805,
+        -5.87000036239624
+      ],
+      "name": "114_Teapot spout"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.40500020980835,
+        1.475000023841858,
+        -5.761029243469238
+      ],
+      "min": [
+        5.974999904632568,
+        1.0449999570846558,
+        -5.838971138000488
+      ],
+      "name": "115_Teapot handle"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.819999694824219,
+        1.2000000476837158,
+        -5.579999923706055
+      ],
+      "min": [
+        5.579999923706055,
+        1.0,
+        -5.819999694824219
+      ],
+      "name": "116_Tea cup"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        5.899999618530273,
+        1.0295000076293945,
+        -5.5
+      ],
+      "min": [
+        5.5,
+        1.004499912261963,
+        -5.899999618530273
+      ],
+      "name": "117_Tea saucer"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        7.420000076293945,
+        1.2000000476837158,
+        -5.579999923706055
+      ],
+      "min": [
+        7.180000305175781,
+        1.0,
+        -5.819999694824219
+      ],
+      "name": "118_Tea cup"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        7.5,
+        1.0295000076293945,
+        -5.5
+      ],
+      "min": [
+        7.100000381469727,
+        1.004499912261963,
+        -5.899999618530273
+      ],
+      "name": "119_Tea saucer"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.619999885559082,
+        1.2000000476837158,
+        -6.380000114440918
+      ],
+      "min": [
+        6.380000114440918,
+        1.0,
+        -6.619999885559082
+      ],
+      "name": "120_Tea cup"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.699999809265137,
+        1.0295000076293945,
+        -6.300000190734863
+      ],
+      "min": [
+        6.300000190734863,
+        1.004499912261963,
+        -6.699999809265137
+      ],
+      "name": "121_Tea saucer"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.619999885559082,
+        1.2000000476837158,
+        -4.960000038146973
+      ],
+      "min": [
+        6.380000114440918,
+        1.0,
+        -5.199999809265137
+      ],
+      "name": "122_Tea cup"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.699999809265137,
+        1.0295000076293945,
+        -4.880000114440918
+      ],
+      "min": [
+        6.300000190734863,
+        1.004499912261963,
+        -5.279999732971191
+      ],
+      "name": "123_Tea saucer"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.465000033378601,
+        -3.31499981880188
+      ],
+      "min": [
+        4.099999904632568,
+        1.034999966621399,
+        -3.4049999713897705
+      ],
+      "name": "124_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.775000095367432,
+        0.4000000059604645,
+        6.950000286102295
+      ],
+      "min": [
+        -9.324999809265137,
+        0.0,
+        3.6500000953674316
+      ],
+      "name": "126_Exercise treadmill skid"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        -6.990000247955322,
+        0.4750000238418579,
+        6.409999847412109
+      ],
+      "min": [
+        -9.110000610351562,
+        0.38499999046325684,
+        3.7899999618530273
+      ],
+      "name": "127_Treadmill running belt"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -9.069999694824219,
+        1.360809087753296,
+        4.279266357421875
+      ],
+      "min": [
+        -9.229999542236328,
+        0.2391909509897232,
+        3.970733642578125
+      ],
+      "name": "128_Treadmill handles"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -6.869999885559082,
+        1.360809087753296,
+        4.279266357421875
+      ],
+      "min": [
+        -7.029999732971191,
+        0.2391909509897232,
+        3.970733642578125
+      ],
+      "name": "129_Treadmill handles"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -6.9499993324279785,
+        1.4350000619888306,
+        4.284999847412109
+      ],
+      "min": [
+        -9.149999618530273,
+        1.2649999856948853,
+        4.114999771118164
+      ],
+      "name": "130_Treadmill hand bar"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.600000381469727,
+        1.7400000095367432,
+        4.239999771118164
+      ],
+      "min": [
+        -8.5,
+        1.2599999904632568,
+        4.079999923706055
+      ],
+      "name": "131_Display frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        -7.650000095367432,
+        1.690000057220459,
+        4.25600004196167
+      ],
+      "min": [
+        -8.449999809265137,
+        1.309999942779541,
+        4.238000392913818
+      ],
+      "name": "132_Display glass"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.065999984741211,
+        1.4289000034332275,
+        4.266000270843506
+      ],
+      "min": [
+        -8.402000427246094,
+        1.403899908065796,
+        4.25600004196167
+      ],
+      "name": "133_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.065999984741211,
+        1.5125000476837158,
+        4.266000270843506
+      ],
+      "min": [
+        -8.402000427246094,
+        1.4874999523162842,
+        4.25600004196167
+      ],
+      "name": "134_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.065999984741211,
+        1.596100091934204,
+        4.266000270843506
+      ],
+      "min": [
+        -8.402000427246094,
+        1.5710999965667725,
+        4.25600004196167
+      ],
+      "name": "135_Display status line"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -3.690000057220459,
+        0.07500000298023224,
+        6.850000381469727
+      ],
+      "min": [
+        -6.190000057220459,
+        0.004999998956918716,
+        3.950000047683716
+      ],
+      "name": "136_Exercise mat"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.670000076293945,
+        0.2750000059604645,
+        4.35230827331543
+      ],
+      "min": [
+        -6.030000686645508,
+        0.16499999165534973,
+        4.247692108154297
+      ],
+      "name": "137_Hand weight grip"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.025000095367432,
+        0.4000000059604645,
+        4.480000019073486
+      ],
+      "min": [
+        -6.15500020980835,
+        0.03999998793005943,
+        4.12000036239624
+      ],
+      "name": "138_Hand weight plate"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.545000076293945,
+        0.4000000059604645,
+        4.480000019073486
+      ],
+      "min": [
+        -5.675000190734863,
+        0.03999998793005943,
+        4.12000036239624
+      ],
+      "name": "139_Hand weight plate"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.670000076293945,
+        0.2750000059604645,
+        6.552308082580566
+      ],
+      "min": [
+        -6.030000686645508,
+        0.16499999165534973,
+        6.447691917419434
+      ],
+      "name": "140_Hand weight grip"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.025000095367432,
+        0.4000000059604645,
+        6.679999828338623
+      ],
+      "min": [
+        -6.15500020980835,
+        0.03999998793005943,
+        6.320000171661377
+      ],
+      "name": "141_Hand weight plate"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.545000076293945,
+        0.4000000059604645,
+        6.679999828338623
+      ],
+      "min": [
+        -5.675000190734863,
+        0.03999998793005943,
+        6.320000171661377
+      ],
+      "name": "142_Hand weight plate"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9700000286102295,
+        0.2750000059604645,
+        4.35230827331543
+      ],
+      "min": [
+        -4.329999923706055,
+        0.16499999165534973,
+        4.247692108154297
+      ],
+      "name": "143_Hand weight grip"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.324999809265137,
+        0.4000000059604645,
+        4.480000019073486
+      ],
+      "min": [
+        -4.454999923706055,
+        0.03999998793005943,
+        4.12000036239624
+      ],
+      "name": "144_Hand weight plate"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -3.8450000286102295,
+        0.4000000059604645,
+        4.480000019073486
+      ],
+      "min": [
+        -3.9750001430511475,
+        0.03999998793005943,
+        4.12000036239624
+      ],
+      "name": "145_Hand weight plate"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9700000286102295,
+        0.2750000059604645,
+        6.552308082580566
+      ],
+      "min": [
+        -4.329999923706055,
+        0.16499999165534973,
+        6.447691917419434
+      ],
+      "name": "146_Hand weight grip"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.324999809265137,
+        0.4000000059604645,
+        6.679999828338623
+      ],
+      "min": [
+        -4.454999923706055,
+        0.03999998793005943,
+        6.320000171661377
+      ],
+      "name": "147_Hand weight plate"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -3.8450000286102295,
+        0.4000000059604645,
+        6.679999828338623
+      ],
+      "min": [
+        -3.9750001430511475,
+        0.03999998793005943,
+        6.320000171661377
+      ],
+      "name": "148_Hand weight plate"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.3350000381469727,
+        7.684999942779541
+      ],
+      "min": [
+        -8.899999618530273,
+        0.9049999713897705,
+        7.59499979019165
+      ],
+      "name": "149_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.599999904632568,
+        0.5799999833106995,
+        5.300000190734863
+      ],
+      "min": [
+        3.9000000953674316,
+        0.0,
+        4.199999809265137
+      ],
+      "name": "151_Seat plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.559999942779541,
+        0.7199999690055847,
+        5.269999980926514
+      ],
+      "min": [
+        3.940000057220459,
+        0.5600000023841858,
+        4.230000019073486
+      ],
+      "name": "152_Seat cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.599999904632568,
+        1.2949999570846558,
+        4.394999980926514
+      ],
+      "min": [
+        3.9000000953674316,
+        0.7450000047683716,
+        4.224999904632568
+      ],
+      "name": "153_Seat back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.599999904632568,
+        0.5799999833106995,
+        6.670000076293945
+      ],
+      "min": [
+        3.9000000953674316,
+        0.0,
+        5.569999694824219
+      ],
+      "name": "154_Seat plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.559999942779541,
+        0.7199999690055847,
+        6.639999866485596
+      ],
+      "min": [
+        3.940000057220459,
+        0.5600000023841858,
+        5.599999904632568
+      ],
+      "name": "155_Seat cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.599999904632568,
+        1.2949999570846558,
+        5.764999866485596
+      ],
+      "min": [
+        3.9000000953674316,
+        0.7450000047683716,
+        5.59499979019165
+      ],
+      "name": "156_Seat back"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.309500217437744,
+        2.549999952316284,
+        5.160000324249268
+      ],
+      "min": [
+        7.16949987411499,
+        0.0,
+        3.940000057220459
+      ],
+      "name": "157_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.330499649047852,
+        2.549999952316284,
+        5.160000324249268
+      ],
+      "min": [
+        9.190500259399414,
+        0.0,
+        3.940000057220459
+      ],
+      "name": "158_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        0.25999999046325684,
+        5.140000343322754
+      ],
+      "min": [
+        7.175000190734863,
+        0.14000000059604645,
+        3.9600002765655518
+      ],
+      "name": "159_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        0.9779999852180481,
+        5.140000343322754
+      ],
+      "min": [
+        7.175000190734863,
+        0.8579999804496765,
+        3.9600002765655518
+      ],
+      "name": "160_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        1.7939999103546143,
+        5.140000343322754
+      ],
+      "min": [
+        7.175000190734863,
+        1.6740000247955322,
+        3.9600002765655518
+      ],
+      "name": "161_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        2.509999990463257,
+        5.140000343322754
+      ],
+      "min": [
+        7.175000190734863,
+        2.390000104904175,
+        3.9600002765655518
+      ],
+      "name": "162_Shelf deck"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        7.539999961853027,
+        0.6899999976158142,
+        4.845000267028809
+      ],
+      "min": [
+        7.319999694824219,
+        0.32999998331069946,
+        4.295000076293945
+      ],
+      "name": "163_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.860000133514404,
+        0.6899999976158142,
+        4.845000267028809
+      ],
+      "min": [
+        7.639999866485596,
+        0.32999998331069946,
+        4.295000076293945
+      ],
+      "name": "164_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.179999351501465,
+        0.6899999976158142,
+        4.845000267028809
+      ],
+      "min": [
+        7.9599995613098145,
+        0.32999998331069946,
+        4.295000076293945
+      ],
+      "name": "165_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        8.5,
+        0.6899999976158142,
+        4.845000267028809
+      ],
+      "min": [
+        8.280000686645508,
+        0.32999998331069946,
+        4.295000076293945
+      ],
+      "name": "166_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        8.819999694824219,
+        0.6899999976158142,
+        4.845000267028809
+      ],
+      "min": [
+        8.600000381469727,
+        0.32999998331069946,
+        4.295000076293945
+      ],
+      "name": "167_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        9.139999389648438,
+        0.6899999976158142,
+        4.845000267028809
+      ],
+      "min": [
+        8.920000076293945,
+        0.32999998331069946,
+        4.295000076293945
+      ],
+      "name": "168_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        7.539999961853027,
+        1.4600000381469727,
+        4.845000267028809
+      ],
+      "min": [
+        7.319999694824219,
+        1.0999999046325684,
+        4.295000076293945
+      ],
+      "name": "169_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.860000133514404,
+        1.4600000381469727,
+        4.845000267028809
+      ],
+      "min": [
+        7.639999866485596,
+        1.0999999046325684,
+        4.295000076293945
+      ],
+      "name": "170_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.179999351501465,
+        1.4600000381469727,
+        4.845000267028809
+      ],
+      "min": [
+        7.9599995613098145,
+        1.0999999046325684,
+        4.295000076293945
+      ],
+      "name": "171_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        8.5,
+        1.4600000381469727,
+        4.845000267028809
+      ],
+      "min": [
+        8.280000686645508,
+        1.0999999046325684,
+        4.295000076293945
+      ],
+      "name": "172_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        8.819999694824219,
+        1.4600000381469727,
+        4.845000267028809
+      ],
+      "min": [
+        8.600000381469727,
+        1.0999999046325684,
+        4.295000076293945
+      ],
+      "name": "173_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        9.139999389648438,
+        1.4600000381469727,
+        4.845000267028809
+      ],
+      "min": [
+        8.920000076293945,
+        1.0999999046325684,
+        4.295000076293945
+      ],
+      "name": "174_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        7.539999961853027,
+        2.180000066757202,
+        4.845000267028809
+      ],
+      "min": [
+        7.319999694824219,
+        1.8199999332427979,
+        4.295000076293945
+      ],
+      "name": "175_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.860000133514404,
+        2.180000066757202,
+        4.845000267028809
+      ],
+      "min": [
+        7.639999866485596,
+        1.8199999332427979,
+        4.295000076293945
+      ],
+      "name": "176_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.179999351501465,
+        2.180000066757202,
+        4.845000267028809
+      ],
+      "min": [
+        7.9599995613098145,
+        1.8199999332427979,
+        4.295000076293945
+      ],
+      "name": "177_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        8.5,
+        2.180000066757202,
+        4.845000267028809
+      ],
+      "min": [
+        8.280000686645508,
+        1.8199999332427979,
+        4.295000076293945
+      ],
+      "name": "178_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Cinnabar accent",
+      "max": [
+        8.819999694824219,
+        2.180000066757202,
+        4.845000267028809
+      ],
+      "min": [
+        8.600000381469727,
+        1.8199999332427979,
+        4.295000076293945
+      ],
+      "name": "179_Reading books"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        9.139999389648438,
+        2.180000066757202,
+        4.845000267028809
+      ],
+      "min": [
+        8.920000076293945,
+        1.8199999332427979,
+        4.295000076293945
+      ],
+      "name": "180_Reading books"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.260000228881836,
+        0.1599999964237213,
+        6.890000343322754
+      ],
+      "min": [
+        8.579999923706055,
+        0.0,
+        6.210000038146973
+      ],
+      "name": "181_Reading lamp base"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.975000381469727,
+        2.049999952316284,
+        6.605000019073486
+      ],
+      "min": [
+        8.864999771118164,
+        0.14000004529953003,
+        6.49500036239624
+      ],
+      "name": "182_Reading light pole"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        9.260000228881836,
+        2.330000162124634,
+        6.890000343322754
+      ],
+      "min": [
+        8.579999923706055,
+        1.9900001287460327,
+        6.210000038146973
+      ],
+      "name": "183_Reading lamp shade"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.793999671936035,
+        0.5850000381469727,
+        6.822499752044678
+      ],
+      "min": [
+        5.593999862670898,
+        0.01299998164176941,
+        6.622499942779541
+      ],
+      "name": "184_Book table leg"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.793999671936035,
+        0.5850000381469727,
+        7.417500019073486
+      ],
+      "min": [
+        5.593999862670898,
+        0.01299998164176941,
+        7.21750020980835
+      ],
+      "name": "185_Book table leg"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.705999851226807,
+        0.5850000381469727,
+        6.822499752044678
+      ],
+      "min": [
+        6.50600004196167,
+        0.01299998164176941,
+        6.622499942779541
+      ],
+      "name": "186_Book table leg"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.705999851226807,
+        0.5850000381469727,
+        7.417500019073486
+      ],
+      "min": [
+        6.50600004196167,
+        0.01299998164176941,
+        7.21750020980835
+      ],
+      "name": "187_Book table leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        6.75,
+        0.7249999642372131,
+        7.445000171661377
+      ],
+      "min": [
+        5.550000190734863,
+        0.574999988079071,
+        6.59499979019165
+      ],
+      "name": "188_Book table top"
+    },
+    {
+      "layer": "Core",
+      "material": "Cinnabar accent",
+      "max": [
+        6.454999923706055,
+        0.7849999666213989,
+        7.21999979019165
+      ],
+      "min": [
+        5.845000267028809,
+        0.7350000143051147,
+        6.820000171661377
+      ],
+      "name": "189_Books on table"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        6.409999847412109,
+        0.8449999690055847,
+        7.21999979019165
+      ],
+      "min": [
+        5.890000343322754,
+        0.7950000166893005,
+        6.820000171661377
+      ],
+      "name": "190_Books on table"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        6.369999885559082,
+        0.9049999713897705,
+        7.21999979019165
+      ],
+      "min": [
+        5.930000305175781,
+        0.8550000190734863,
+        6.820000171661377
+      ],
+      "name": "191_Books on table"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.5350000858306885,
+        7.684999942779541
+      ],
+      "min": [
+        4.099999904632568,
+        1.1050000190734863,
+        7.59499979019165
+      ],
+      "name": "192_Placard backing"
+    }
+  ],
+  "sourceObjects": 193,
+  "sourceSha256": "6a67284ed6fd2125e788b08d477547c0eeaed7788aa4aa8b275d770f6323e387",
+  "triangles": {
+    "Core": 3004,
+    "Detail": 2624
+  }
+}

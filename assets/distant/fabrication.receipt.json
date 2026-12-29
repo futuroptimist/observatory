@@ -1,0 +1,2551 @@
+{
+  "bytes": 415372,
+  "coreSizeM": 0.6,
+  "excluded": [
+    {
+      "name": "001_Deck top floor",
+      "reason": "structural"
+    },
+    {
+      "name": "002_Deck top navy",
+      "reason": "structural"
+    },
+    {
+      "name": "003_Deck top steel",
+      "reason": "structural"
+    },
+    {
+      "name": "004_Deck structural slab",
+      "reason": "structural"
+    },
+    {
+      "name": "005_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "006_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "007_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "008_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "009_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "010_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "011_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "012_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "013_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "014_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "015_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "016_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "017_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "018_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "019_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "020_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "021_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "022_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "023_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "024_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "025_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "026_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "027_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "028_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "029_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "030_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "031_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "032_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "033_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "034_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "035_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "036_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "037_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "038_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "039_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "040_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "041_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "042_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "043_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "044_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "045_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "046_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "047_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "048_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "049_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "050_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "051_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "052_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "053_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "054_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "055_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "056_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "057_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "058_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "059_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "060_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "061_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "062_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "063_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "064_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "065_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "066_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "067_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "068_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "069_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "070_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "071_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "072_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "073_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "074_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "075_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "076_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "077_Room name header",
+      "reason": "structural"
+    },
+    {
+      "name": "078_Room name",
+      "reason": "structural"
+    },
+    {
+      "name": "107_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "126_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "191_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "229_Placard lettering",
+      "reason": "decorative-label"
+    }
+  ],
+  "glbSha256": "dfa61de1c3a5bfbfcece9d43c8e40da3dc4df6e9dcf1d0aab68822e651d072ea",
+  "materialBatches": 12,
+  "minRemoteSizeM": 0.12,
+  "room": "fabrication",
+  "selected": [
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -3.6500000953674316,
+        0.5199999809265137,
+        -3.500000238418579
+      ],
+      "min": [
+        -9.350000381469727,
+        0.0,
+        -7.600000381469727
+      ],
+      "name": "079_Additive cell skid"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -4.699999809265137,
+        0.8700000047683716,
+        -4.150000095367432
+      ],
+      "min": [
+        -8.300000190734863,
+        0.5700000524520874,
+        -6.950000286102295
+      ],
+      "name": "080_Additive build platform"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -8.899999618530273,
+        3.5199999809265137,
+        -7.200000286102295
+      ],
+      "min": [
+        -9.100000381469727,
+        0.5199999809265137,
+        -7.400000095367432
+      ],
+      "name": "081_Printer frame post"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -8.899999618530273,
+        3.5199999809265137,
+        -3.700000047683716
+      ],
+      "min": [
+        -9.100000381469727,
+        0.5199999809265137,
+        -3.8999998569488525
+      ],
+      "name": "082_Printer frame post"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -8.869999885559082,
+        3.6399998664855957,
+        -3.6750001907348633
+      ],
+      "min": [
+        -9.130000114440918,
+        3.4200000762939453,
+        -7.425000190734863
+      ],
+      "name": "083_Printer longitudinal top rail"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9000000953674316,
+        3.5199999809265137,
+        -7.200000286102295
+      ],
+      "min": [
+        -4.099999904632568,
+        0.5199999809265137,
+        -7.400000095367432
+      ],
+      "name": "084_Printer frame post"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9000000953674316,
+        3.5199999809265137,
+        -3.700000047683716
+      ],
+      "min": [
+        -4.099999904632568,
+        0.5199999809265137,
+        -3.8999998569488525
+      ],
+      "name": "085_Printer frame post"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.869999885559082,
+        3.6399998664855957,
+        -3.6750001907348633
+      ],
+      "min": [
+        -4.130000114440918,
+        3.4200000762939453,
+        -7.425000190734863
+      ],
+      "name": "086_Printer longitudinal top rail"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9749999046325684,
+        3.5,
+        -5.739999771118164
+      ],
+      "min": [
+        -9.024999618530273,
+        3.3000001907348633,
+        -5.960000038146973
+      ],
+      "name": "087_Printer gantry cross beam"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -5.710000038146973,
+        3.3399999141693115,
+        -5.590000152587891
+      ],
+      "min": [
+        -6.189999580383301,
+        2.8999998569488525,
+        -6.109999656677246
+      ],
+      "name": "088_Printer carriage"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.829999923706055,
+        2.919999837875366,
+        -5.730000019073486
+      ],
+      "min": [
+        -6.069999694824219,
+        2.7200000286102295,
+        -5.96999979019165
+      ],
+      "name": "089_Printer nozzle"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.25,
+        1.027500033378601,
+        -5.25
+      ],
+      "min": [
+        -6.649999618530273,
+        0.9725000262260437,
+        -6.449999809265137
+      ],
+      "name": "090_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.287499904632568,
+        1.087499976158142,
+        -5.28249979019165
+      ],
+      "min": [
+        -6.612499713897705,
+        1.03249990940094,
+        -6.417500019073486
+      ],
+      "name": "091_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.324999809265137,
+        1.1475000381469727,
+        -5.315000057220459
+      ],
+      "min": [
+        -6.574999809265137,
+        1.0924999713897705,
+        -6.384999752044678
+      ],
+      "name": "092_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.362499713897705,
+        1.2074999809265137,
+        -5.347499847412109
+      ],
+      "min": [
+        -6.537499904632568,
+        1.1524999141693115,
+        -6.352499961853027
+      ],
+      "name": "093_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.399999618530273,
+        1.2675000429153442,
+        -5.380000114440918
+      ],
+      "min": [
+        -6.5,
+        1.212499976158142,
+        -6.319999694824219
+      ],
+      "name": "094_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.4375,
+        1.3274999856948853,
+        -5.412499904632568
+      ],
+      "min": [
+        -6.462499618530273,
+        1.272499918937683,
+        -6.287499904632568
+      ],
+      "name": "095_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.474999904632568,
+        1.3875000476837158,
+        -5.444999694824219
+      ],
+      "min": [
+        -6.424999713897705,
+        1.3324999809265137,
+        -6.255000114440918
+      ],
+      "name": "096_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.512499809265137,
+        1.4474999904632568,
+        -5.477499961853027
+      ],
+      "min": [
+        -6.387499809265137,
+        1.3924999237060547,
+        -6.222499847412109
+      ],
+      "name": "097_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.549999713897705,
+        1.5075000524520874,
+        -5.509999752044678
+      ],
+      "min": [
+        -6.349999904632568,
+        1.4524999856948853,
+        -6.190000057220459
+      ],
+      "name": "098_Printed stepped prototype"
+    },
+    {
+      "layer": "Core",
+      "material": "Cinnabar accent",
+      "max": [
+        -7.850000381469727,
+        2.3500001430511475,
+        -7.116076469421387
+      ],
+      "min": [
+        -8.850000381469727,
+        1.350000023841858,
+        -7.323923110961914
+      ],
+      "name": "099_Feed spool"
+    },
+    {
+      "layer": "Core",
+      "material": "Cinnabar accent",
+      "max": [
+        -4.150000095367432,
+        2.3500001430511475,
+        -7.116076469421387
+      ],
+      "min": [
+        -5.150000095367432,
+        1.350000023841858,
+        -7.323923110961914
+      ],
+      "name": "100_Feed spool"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.240000247955322,
+        1.8149999380111694,
+        -3.620000123977661
+      ],
+      "min": [
+        -5.059999942779541,
+        1.284999966621399,
+        -3.7799999713897705
+      ],
+      "name": "101_Display frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        -4.289999961853027,
+        1.7649999856948853,
+        -3.6039998531341553
+      ],
+      "min": [
+        -5.010000228881836,
+        1.334999918937683,
+        -3.621999979019165
+      ],
+      "name": "102_Display glass"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.664400100708008,
+        1.467900037765503,
+        -3.5939998626708984
+      ],
+      "min": [
+        -4.966799736022949,
+        1.4428999423980713,
+        -3.6040000915527344
+      ],
+      "name": "103_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.664400100708008,
+        1.5625,
+        -3.5939998626708984
+      ],
+      "min": [
+        -4.966799736022949,
+        1.5374999046325684,
+        -3.6040000915527344
+      ],
+      "name": "104_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.664400100708008,
+        1.6571000814437866,
+        -3.5939998626708984
+      ],
+      "min": [
+        -4.966799736022949,
+        1.632099986076355,
+        -3.6040000915527344
+      ],
+      "name": "105_Display status line"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.3350000381469727,
+        -3.31499981880188
+      ],
+      "min": [
+        -8.899999618530273,
+        0.9049999713897705,
+        -3.4049999713897705
+      ],
+      "name": "106_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.490999698638916,
+        0.8459999561309814,
+        -6.412499904632568
+      ],
+      "min": [
+        4.290999889373779,
+        0.01879999041557312,
+        -6.612499713897705
+      ],
+      "name": "108_Repair surface leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.490999698638916,
+        0.8459999561309814,
+        -4.487500190734863
+      ],
+      "min": [
+        4.290999889373779,
+        0.01879999041557312,
+        -4.6875
+      ],
+      "name": "109_Repair surface leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.709000587463379,
+        0.8459999561309814,
+        -6.412499904632568
+      ],
+      "min": [
+        8.508999824523926,
+        0.01879999041557312,
+        -6.612499713897705
+      ],
+      "name": "110_Repair surface leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.709000587463379,
+        0.8459999561309814,
+        -4.487500190734863
+      ],
+      "min": [
+        8.508999824523926,
+        0.01879999041557312,
+        -4.6875
+      ],
+      "name": "111_Repair surface leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.274999618530273,
+        1.0149999856948853,
+        -4.175000190734863
+      ],
+      "min": [
+        3.7249999046325684,
+        0.8650000095367432,
+        -6.925000190734863
+      ],
+      "name": "112_Repair surface top"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        4.164999961853027,
+        3.445000171661377,
+        -6.840000152587891
+      ],
+      "min": [
+        3.93500018119812,
+        0.8950001001358032,
+        -7.159999847412109
+      ],
+      "name": "113_Gantry support"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.0649995803833,
+        3.445000171661377,
+        -6.840000152587891
+      ],
+      "min": [
+        8.835000038146973,
+        0.8950001001358032,
+        -7.159999847412109
+      ],
+      "name": "114_Gantry support"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        9.0,
+        3.5900001525878906,
+        -6.860000133514404
+      ],
+      "min": [
+        4.0,
+        3.309999942779541,
+        -7.139999866485596
+      ],
+      "name": "115_Gantry rail"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.375,
+        3.320000171661377,
+        -6.760000228881836
+      ],
+      "min": [
+        6.824999809265137,
+        2.940000057220459,
+        -7.239999771118164
+      ],
+      "name": "116_Rail carriage"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.179999828338623,
+        3.003202438354492,
+        -5.700954914093018
+      ],
+      "min": [
+        7.019999980926514,
+        1.9067974090576172,
+        -7.049045085906982
+      ],
+      "name": "117_Tool suspension"
+    },
+    {
+      "layer": "Detail",
+      "material": "Steel blue enamel",
+      "max": [
+        7.284999847412109,
+        2.0250000953674316,
+        -5.46999979019165
+      ],
+      "min": [
+        6.914999961853027,
+        1.6549999713897705,
+        -6.03000020980835
+      ],
+      "name": "118_Service tool"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.924999713897705,
+        1.3550000190734863,
+        -5.190000057220459
+      ],
+      "min": [
+        4.474999904632568,
+        1.0250000953674316,
+        -6.110000133514404
+      ],
+      "name": "119_Open fixture"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        5.509999752044678,
+        1.565000057220459,
+        -5.340000152587891
+      ],
+      "min": [
+        4.889999866485596,
+        1.3350000381469727,
+        -5.960000038146973
+      ],
+      "name": "120_Fixture spindle"
+    },
+    {
+      "layer": "Core",
+      "material": "Cinnabar accent",
+      "max": [
+        4.860000133514404,
+        1.4100000858306885,
+        -4.349999904632568
+      ],
+      "min": [
+        4.139999866485596,
+        1.0299999713897705,
+        -5.049999713897705
+      ],
+      "name": "121_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        4.615200042724609,
+        1.3029999732971191,
+        -4.305500030517578
+      ],
+      "min": [
+        4.384799957275391,
+        1.2130000591278076,
+        -4.350500106811523
+      ],
+      "name": "122_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Cinnabar accent",
+      "max": [
+        8.559999465942383,
+        1.4100000858306885,
+        -4.349999904632568
+      ],
+      "min": [
+        7.839999675750732,
+        1.0299999713897705,
+        -5.049999713897705
+      ],
+      "name": "123_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        8.315199851989746,
+        1.3029999732971191,
+        -4.305500030517578
+      ],
+      "min": [
+        8.084799766540527,
+        1.2130000591278076,
+        -4.350500106811523
+      ],
+      "name": "124_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.5350000858306885,
+        -3.31499981880188
+      ],
+      "min": [
+        4.099999904632568,
+        1.1050000190734863,
+        -3.4049999713897705
+      ],
+      "name": "125_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.527999877929688,
+        0.8639999628067017,
+        4.977499961853027
+      ],
+      "min": [
+        -8.72800064086914,
+        0.019199997186660767,
+        4.777500152587891
+      ],
+      "name": "127_Sorting bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.527999877929688,
+        0.8639999628067017,
+        6.622499942779541
+      ],
+      "min": [
+        -8.72800064086914,
+        0.019199997186660767,
+        6.422500133514404
+      ],
+      "name": "128_Sorting bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.272000312805176,
+        0.8639999628067017,
+        4.977499961853027
+      ],
+      "min": [
+        -4.4720001220703125,
+        0.019199997186660767,
+        4.777500152587891
+      ],
+      "name": "129_Sorting bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.272000312805176,
+        0.8639999628067017,
+        6.622499942779541
+      ],
+      "min": [
+        -4.4720001220703125,
+        0.019199997186660767,
+        6.422500133514404
+      ],
+      "name": "130_Sorting bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.700000047683716,
+        1.034999966621399,
+        6.875
+      ],
+      "min": [
+        -9.300000190734863,
+        0.8849999904632568,
+        4.524999618530273
+      ],
+      "name": "131_Sorting bench top"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -9.085500717163086,
+        2.450000047683716,
+        4.244999885559082
+      ],
+      "min": [
+        -9.225500106811523,
+        0.0,
+        3.494999885559082
+      ],
+      "name": "132_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.7745001316070557,
+        2.450000047683716,
+        4.244999885559082
+      ],
+      "min": [
+        -3.9144999980926514,
+        0.0,
+        3.494999885559082
+      ],
+      "name": "133_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.674999952316284,
+        0.25999999046325684,
+        4.224999904632568
+      ],
+      "min": [
+        -9.324999809265137,
+        0.14000000059604645,
+        3.5149998664855957
+      ],
+      "name": "134_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.674999952316284,
+        0.9420000314712524,
+        4.224999904632568
+      ],
+      "min": [
+        -9.324999809265137,
+        0.8220000267028809,
+        3.5149998664855957
+      ],
+      "name": "135_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.674999952316284,
+        1.7259999513626099,
+        4.224999904632568
+      ],
+      "min": [
+        -9.324999809265137,
+        1.6060000658035278,
+        3.5149998664855957
+      ],
+      "name": "136_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.674999952316284,
+        2.4099998474121094,
+        4.224999904632568
+      ],
+      "min": [
+        -9.324999809265137,
+        2.2899999618530273,
+        3.5149998664855957
+      ],
+      "name": "137_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.260000228881836,
+        0.7599999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -8.940000534057617,
+        0.3999999761581421,
+        3.5849997997283936
+      ],
+      "name": "138_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.49120044708252,
+        0.6610000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -8.708800315856934,
+        0.5709999799728394,
+        4.1545000076293945
+      ],
+      "name": "139_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -7.429999828338623,
+        0.7599999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -8.109999656677246,
+        0.3999999761581421,
+        3.5849997997283936
+      ],
+      "name": "140_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -7.661200046539307,
+        0.6610000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -7.878799915313721,
+        0.5709999799728394,
+        4.1545000076293945
+      ],
+      "name": "141_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -6.589999675750732,
+        0.7599999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -7.269999980926514,
+        0.3999999761581421,
+        3.5849997997283936
+      ],
+      "name": "142_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.821199893951416,
+        0.6610000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -7.03879976272583,
+        0.5709999799728394,
+        4.1545000076293945
+      ],
+      "name": "143_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.730000019073486,
+        0.7599999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -6.410000324249268,
+        0.3999999761581421,
+        3.5849997997283936
+      ],
+      "name": "144_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.96120023727417,
+        0.6610000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -6.178800106048584,
+        0.5709999799728394,
+        4.1545000076293945
+      ],
+      "name": "145_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -4.889999866485596,
+        0.7599999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -5.570000171661377,
+        0.3999999761581421,
+        3.5849997997283936
+      ],
+      "name": "146_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.121200084686279,
+        0.6610000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -5.338799953460693,
+        0.5709999799728394,
+        4.1545000076293945
+      ],
+      "name": "147_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -4.059999942779541,
+        0.7599999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -4.740000247955322,
+        0.3999999761581421,
+        3.5849997997283936
+      ],
+      "name": "148_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.291200160980225,
+        0.6610000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -4.508800029754639,
+        0.5709999799728394,
+        4.1545000076293945
+      ],
+      "name": "149_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -8.260000228881836,
+        1.5099999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -8.940000534057617,
+        1.1500000953674316,
+        3.5849997997283936
+      ],
+      "name": "150_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.49120044708252,
+        1.4110000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -8.708800315856934,
+        1.321000099182129,
+        4.1545000076293945
+      ],
+      "name": "151_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -7.429999828338623,
+        1.5099999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -8.109999656677246,
+        1.1500000953674316,
+        3.5849997997283936
+      ],
+      "name": "152_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -7.661200046539307,
+        1.4110000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -7.878799915313721,
+        1.321000099182129,
+        4.1545000076293945
+      ],
+      "name": "153_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.589999675750732,
+        1.5099999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -7.269999980926514,
+        1.1500000953674316,
+        3.5849997997283936
+      ],
+      "name": "154_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.821199893951416,
+        1.4110000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -7.03879976272583,
+        1.321000099182129,
+        4.1545000076293945
+      ],
+      "name": "155_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -5.730000019073486,
+        1.5099999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -6.410000324249268,
+        1.1500000953674316,
+        3.5849997997283936
+      ],
+      "name": "156_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.96120023727417,
+        1.4110000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -6.178800106048584,
+        1.321000099182129,
+        4.1545000076293945
+      ],
+      "name": "157_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -4.889999866485596,
+        1.5099999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -5.570000171661377,
+        1.1500000953674316,
+        3.5849997997283936
+      ],
+      "name": "158_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.121200084686279,
+        1.4110000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -5.338799953460693,
+        1.321000099182129,
+        4.1545000076293945
+      ],
+      "name": "159_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.059999942779541,
+        1.5099999904632568,
+        4.154999732971191
+      ],
+      "min": [
+        -4.740000247955322,
+        1.1500000953674316,
+        3.5849997997283936
+      ],
+      "name": "160_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.291200160980225,
+        1.4110000133514404,
+        4.19950008392334
+      ],
+      "min": [
+        -4.508800029754639,
+        1.321000099182129,
+        4.1545000076293945
+      ],
+      "name": "161_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -8.260000228881836,
+        2.2799999713897705,
+        4.154999732971191
+      ],
+      "min": [
+        -8.940000534057617,
+        1.9199998378753662,
+        3.5849997997283936
+      ],
+      "name": "162_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.49120044708252,
+        2.180999994277954,
+        4.19950008392334
+      ],
+      "min": [
+        -8.708800315856934,
+        2.0909998416900635,
+        4.1545000076293945
+      ],
+      "name": "163_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.429999828338623,
+        2.2799999713897705,
+        4.154999732971191
+      ],
+      "min": [
+        -8.109999656677246,
+        1.9199998378753662,
+        3.5849997997283936
+      ],
+      "name": "164_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -7.661200046539307,
+        2.180999994277954,
+        4.19950008392334
+      ],
+      "min": [
+        -7.878799915313721,
+        2.0909998416900635,
+        4.1545000076293945
+      ],
+      "name": "165_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -6.589999675750732,
+        2.2799999713897705,
+        4.154999732971191
+      ],
+      "min": [
+        -7.269999980926514,
+        1.9199998378753662,
+        3.5849997997283936
+      ],
+      "name": "166_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.821199893951416,
+        2.180999994277954,
+        4.19950008392334
+      ],
+      "min": [
+        -7.03879976272583,
+        2.0909998416900635,
+        4.1545000076293945
+      ],
+      "name": "167_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -5.730000019073486,
+        2.2799999713897705,
+        4.154999732971191
+      ],
+      "min": [
+        -6.410000324249268,
+        1.9199998378753662,
+        3.5849997997283936
+      ],
+      "name": "168_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.96120023727417,
+        2.180999994277954,
+        4.19950008392334
+      ],
+      "min": [
+        -6.178800106048584,
+        2.0909998416900635,
+        4.1545000076293945
+      ],
+      "name": "169_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.889999866485596,
+        2.2799999713897705,
+        4.154999732971191
+      ],
+      "min": [
+        -5.570000171661377,
+        1.9199998378753662,
+        3.5849997997283936
+      ],
+      "name": "170_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.121200084686279,
+        2.180999994277954,
+        4.19950008392334
+      ],
+      "min": [
+        -5.338799953460693,
+        2.0909998416900635,
+        4.1545000076293945
+      ],
+      "name": "171_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -4.059999942779541,
+        2.2799999713897705,
+        4.154999732971191
+      ],
+      "min": [
+        -4.740000247955322,
+        1.9199998378753662,
+        3.5849997997283936
+      ],
+      "name": "172_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.291200160980225,
+        2.180999994277954,
+        4.19950008392334
+      ],
+      "min": [
+        -4.508800029754639,
+        2.0909998416900635,
+        4.1545000076293945
+      ],
+      "name": "173_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.729999542236328,
+        1.3700000047683716,
+        6.275000095367432
+      ],
+      "min": [
+        -8.569999694824219,
+        1.040000081062317,
+        5.224999904632568
+      ],
+      "name": "174_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.015599250793457,
+        1.2829999923706055,
+        6.319499969482422
+      ],
+      "min": [
+        -8.28439998626709,
+        1.193000078201294,
+        6.274499893188477
+      ],
+      "name": "175_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.200000762939453,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -8.5,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "176_Sorted spare rings"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -7.799999713897705,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -8.09999942779541,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "177_Sorted spare rings"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.730000019073486,
+        1.3700000047683716,
+        6.275000095367432
+      ],
+      "min": [
+        -7.570000171661377,
+        1.040000081062317,
+        5.224999904632568
+      ],
+      "name": "178_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -7.015600204467773,
+        1.2829999923706055,
+        6.319499969482422
+      ],
+      "min": [
+        -7.28439998626709,
+        1.193000078201294,
+        6.274499893188477
+      ],
+      "name": "179_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -7.199999809265137,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -7.5,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "180_Sorted spare rings"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.799999713897705,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -7.099999904632568,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "181_Sorted spare rings"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.630000114440918,
+        1.3700000047683716,
+        6.275000095367432
+      ],
+      "min": [
+        -6.470000267028809,
+        1.040000081062317,
+        5.224999904632568
+      ],
+      "name": "182_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.915600299835205,
+        1.2829999923706055,
+        6.319499969482422
+      ],
+      "min": [
+        -6.1844000816345215,
+        1.193000078201294,
+        6.274499893188477
+      ],
+      "name": "183_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.099999904632568,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -6.400000095367432,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "184_Sorted spare rings"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.699999809265137,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -6.0,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "185_Sorted spare rings"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.579999923706055,
+        1.3700000047683716,
+        6.275000095367432
+      ],
+      "min": [
+        -5.420000076293945,
+        1.040000081062317,
+        5.224999904632568
+      ],
+      "name": "186_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.865600109100342,
+        1.2829999923706055,
+        6.319499969482422
+      ],
+      "min": [
+        -5.134399890899658,
+        1.193000078201294,
+        6.274499893188477
+      ],
+      "name": "187_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.049999713897705,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -5.349999904632568,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "188_Sorted spare rings"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.650000095367432,
+        1.4850000143051147,
+        5.900000095367432
+      ],
+      "min": [
+        -4.950000286102295,
+        1.3950001001358032,
+        5.599999904632568
+      ],
+      "name": "189_Sorted spare rings"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.5350000858306885,
+        7.684999942779541
+      ],
+      "min": [
+        -8.899999618530273,
+        1.1050000190734863,
+        7.59499979019165
+      ],
+      "name": "190_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        3.8910000324249268,
+        2.9000000953674316,
+        5.125
+      ],
+      "min": [
+        3.751000165939331,
+        0.0,
+        3.375
+      ],
+      "name": "192_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.24899959564209,
+        2.9000000953674316,
+        5.125
+      ],
+      "min": [
+        9.109000205993652,
+        0.0,
+        3.375
+      ],
+      "name": "193_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.350000381469727,
+        0.25999999046325684,
+        5.105000019073486
+      ],
+      "min": [
+        3.6500000953674316,
+        0.14000000059604645,
+        3.3949999809265137
+      ],
+      "name": "194_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.350000381469727,
+        1.1039999723434448,
+        5.105000019073486
+      ],
+      "min": [
+        3.6500000953674316,
+        0.984000027179718,
+        3.3949999809265137
+      ],
+      "name": "195_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.350000381469727,
+        2.0320000648498535,
+        5.105000019073486
+      ],
+      "min": [
+        3.6500000953674316,
+        1.912000060081482,
+        3.3949999809265137
+      ],
+      "name": "196_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.350000381469727,
+        2.859999895095825,
+        5.105000019073486
+      ],
+      "min": [
+        3.6500000953674316,
+        2.740000009536743,
+        3.3949999809265137
+      ],
+      "name": "197_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.409999847412109,
+        0.9399999976158142,
+        4.84499979019165
+      ],
+      "min": [
+        3.890000104904175,
+        0.3199999928474426,
+        3.5949997901916504
+      ],
+      "name": "198_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        4.893199920654297,
+        0.7369999885559082,
+        4.889500141143799
+      ],
+      "min": [
+        4.406800270080566,
+        0.6469999551773071,
+        4.8445000648498535
+      ],
+      "name": "199_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        7.260000228881836,
+        0.9399999976158142,
+        4.84499979019165
+      ],
+      "min": [
+        5.739999771118164,
+        0.3199999928474426,
+        3.5949997901916504
+      ],
+      "name": "200_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.743199825286865,
+        0.7369999885559082,
+        4.889500141143799
+      ],
+      "min": [
+        6.256800174713135,
+        0.6469999551773071,
+        4.8445000648498535
+      ],
+      "name": "201_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.110000610351562,
+        0.9399999976158142,
+        4.84499979019165
+      ],
+      "min": [
+        7.590000152587891,
+        0.3199999928474426,
+        3.5949997901916504
+      ],
+      "name": "202_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        8.59320068359375,
+        0.7369999885559082,
+        4.889500141143799
+      ],
+      "min": [
+        8.106800079345703,
+        0.6469999551773071,
+        4.8445000648498535
+      ],
+      "name": "203_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        5.409999847412109,
+        1.9800000190734863,
+        4.84499979019165
+      ],
+      "min": [
+        3.890000104904175,
+        1.3599998950958252,
+        3.5949997901916504
+      ],
+      "name": "204_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        4.893199920654297,
+        1.7769999504089355,
+        4.889500141143799
+      ],
+      "min": [
+        4.406800270080566,
+        1.687000036239624,
+        4.8445000648498535
+      ],
+      "name": "205_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.260000228881836,
+        1.9800000190734863,
+        4.84499979019165
+      ],
+      "min": [
+        5.739999771118164,
+        1.3599998950958252,
+        3.5949997901916504
+      ],
+      "name": "206_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.743199825286865,
+        1.7769999504089355,
+        4.889500141143799
+      ],
+      "min": [
+        6.256800174713135,
+        1.687000036239624,
+        4.8445000648498535
+      ],
+      "name": "207_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.110000610351562,
+        1.9800000190734863,
+        4.84499979019165
+      ],
+      "min": [
+        7.590000152587891,
+        1.3599998950958252,
+        3.5949997901916504
+      ],
+      "name": "208_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        8.59320068359375,
+        1.7769999504089355,
+        4.889500141143799
+      ],
+      "min": [
+        8.106800079345703,
+        1.687000036239624,
+        4.8445000648498535
+      ],
+      "name": "209_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.409999847412109,
+        2.919999837875366,
+        4.84499979019165
+      ],
+      "min": [
+        3.890000104904175,
+        2.299999952316284,
+        3.5949997901916504
+      ],
+      "name": "210_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        4.893199920654297,
+        2.7170000076293945,
+        4.889500141143799
+      ],
+      "min": [
+        4.406800270080566,
+        2.626999855041504,
+        4.8445000648498535
+      ],
+      "name": "211_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        7.260000228881836,
+        2.919999837875366,
+        4.84499979019165
+      ],
+      "min": [
+        5.739999771118164,
+        2.299999952316284,
+        3.5949997901916504
+      ],
+      "name": "212_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.743199825286865,
+        2.7170000076293945,
+        4.889500141143799
+      ],
+      "min": [
+        6.256800174713135,
+        2.626999855041504,
+        4.8445000648498535
+      ],
+      "name": "213_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.110000610351562,
+        2.919999837875366,
+        4.84499979019165
+      ],
+      "min": [
+        7.590000152587891,
+        2.299999952316284,
+        3.5949997901916504
+      ],
+      "name": "214_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        8.59320068359375,
+        2.7170000076293945,
+        4.889500141143799
+      ],
+      "min": [
+        8.106800079345703,
+        2.626999855041504,
+        4.8445000648498535
+      ],
+      "name": "215_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.25,
+        0.46000000834465027,
+        7.299999713897705
+      ],
+      "min": [
+        3.75,
+        0.0,
+        5.940000057220459
+      ],
+      "name": "216_Spare side panel skid"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.184999942779541,
+        0.5799999833106995,
+        7.194999694824219
+      ],
+      "min": [
+        3.815000057220459,
+        0.4599999785423279,
+        6.045000076293945
+      ],
+      "name": "217_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.184999942779541,
+        0.7400000095367432,
+        7.194999694824219
+      ],
+      "min": [
+        3.815000057220459,
+        0.6200000047683716,
+        6.045000076293945
+      ],
+      "name": "218_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.184999942779541,
+        0.8999999761581421,
+        7.194999694824219
+      ],
+      "min": [
+        3.815000057220459,
+        0.7799999713897705,
+        6.045000076293945
+      ],
+      "name": "219_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.25,
+        0.46000000834465027,
+        7.299999713897705
+      ],
+      "min": [
+        5.75,
+        0.0,
+        5.940000057220459
+      ],
+      "name": "220_Spare side panel skid"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.184999942779541,
+        0.5799999833106995,
+        7.194999694824219
+      ],
+      "min": [
+        5.815000057220459,
+        0.4599999785423279,
+        6.045000076293945
+      ],
+      "name": "221_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.184999942779541,
+        0.7400000095367432,
+        7.194999694824219
+      ],
+      "min": [
+        5.815000057220459,
+        0.6200000047683716,
+        6.045000076293945
+      ],
+      "name": "222_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.184999942779541,
+        0.8999999761581421,
+        7.194999694824219
+      ],
+      "min": [
+        5.815000057220459,
+        0.7799999713897705,
+        6.045000076293945
+      ],
+      "name": "223_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.25,
+        0.46000000834465027,
+        7.299999713897705
+      ],
+      "min": [
+        7.75,
+        0.0,
+        5.940000057220459
+      ],
+      "name": "224_Spare side panel skid"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.1850004196167,
+        0.5799999833106995,
+        7.194999694824219
+      ],
+      "min": [
+        7.815000057220459,
+        0.4599999785423279,
+        6.045000076293945
+      ],
+      "name": "225_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.1850004196167,
+        0.7400000095367432,
+        7.194999694824219
+      ],
+      "min": [
+        7.815000057220459,
+        0.6200000047683716,
+        6.045000076293945
+      ],
+      "name": "226_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.1850004196167,
+        0.8999999761581421,
+        7.194999694824219
+      ],
+      "min": [
+        7.815000057220459,
+        0.7799999713897705,
+        6.045000076293945
+      ],
+      "name": "227_Replacement machine panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.5149999856948853,
+        7.684999942779541
+      ],
+      "min": [
+        4.099999904632568,
+        1.084999918937683,
+        7.59499979019165
+      ],
+      "name": "228_Placard backing"
+    }
+  ],
+  "sourceObjects": 229,
+  "sourceSha256": "a79c97ebab5bb618b593d5dbdf0dc779b6305cdd99c4ea254cab376310c1fa2e",
+  "triangles": {
+    "Core": 4860,
+    "Detail": 2144
+  }
+}
