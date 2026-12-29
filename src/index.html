@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b2a">
+<meta name="description" content="An exploratory low-poly orbital observatory. Take Kepler the crab on a quiet nightshift.">
+<title>Kepler | Orbital Observatory</title>
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/examples/jsm/","stats.js":"./vendor/stats.js/Stats.js"}}</script>
+</head>
+<body>
+<main id="game" aria-label="Kepler Orbital Observatory">
+  <canvas id="world" tabindex="0" aria-label="Interactive 3D observatory. WASD to move, arrows or drag to look, F to interact."></canvas>
+  <div id="celestial-labels" class="celestial-labels hidden" aria-hidden="true"></div>
+  <div id="fps-overlay" class="fps-overlay" hidden></div>
+  <div class="hud">
+    <header class="topbar">
+      <div class="brand" data-hud-panel="heading">
+        <div class="badge" aria-hidden="true">✷</div>
+        <div><p class="overline" id="deck-name">CAP 1 · DECK A</p><h1>Kepler’s observatory</h1><p class="sub" id="module-name">Orbital observatory</p><p id="season-label" class="season-label" data-season="normal" role="status">Standard station</p></div>
+      </div>
+      <div class="utility">
+        <div class="mode" id="mode" data-hud-panel="mode" aria-live="polite"><span id="mode-dot" class="mode-dot"></span><span id="mode-label">Mouse + keyboard</span></div>
+        <button id="relay-open" type="button" aria-haspopup="dialog" aria-label="Open smartphone chat" title="Kepler’s smartphone">Chat</button><button id="skylight-button" type="button" aria-pressed="false">Skylight</button><button id="hud-toggle" type="button" aria-pressed="false" aria-label="Hide optional HUD panels">Hide HUD</button><button id="help-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="help">Settings <span aria-hidden="true">⚙</span></button>
+      </div>
+    </header>
+    <section class="mission" data-hud-panel="explore" aria-label="Station visit progress">
+      <div class="hud-panel-title"><p class="overline">EXPLORE THIS MODULE</p><button class="hud-dismiss" type="button" data-hud-dismiss="explore" aria-label="Hide Explore panel" title="Hide Explore panel">×</button></div><button type="button" id="guide-toggle" aria-pressed="false">Guide to next</button><p id="guide-status" role="status"></p>
+      <div class="missions" id="mission-list">
+        <div><span class="mark" data-id="telescope">○</span>Telescope</div>
+        <div><span class="mark" data-id="desk">○</span>Nightshift desk</div>
+        <div><span class="mark" data-id="tycho">○</span>Tycho’s lounge</div>
+        <div><span class="mark" data-id="changelog-monitor">○</span>Changelog monitor</div>
+        <div><span class="mark" data-id="chat-monitor">○</span>Communications monitor</div>
+      </div>
+      <p id="mission-status" role="status">0 / 28 station stops logged</p><p id="walk-status" role="status"></p><button id="stop-walk" type="button" class="hidden">Stop walking</button><div id="module-connections" aria-label="Available connections"></div><span id="module-arrival" class="sr-only" role="status"></span>
+    </section>
+    <section id="orbit-controls" class="orbit-controls" data-hud-panel="orbit" aria-label="Physical Solar System model">
+      <div class="hud-panel-title"><p class="overline">PHYSICAL SATURN ORBIT</p><button class="hud-dismiss" type="button" data-hud-dismiss="orbit" aria-label="Hide physical orbit panel" title="Hide physical orbit panel">×</button></div>
+      <p><strong>155,000 km</strong> from Saturn’s center · 18° inclination · <span id="orbit-period"></span></p>
+      <p id="orbit-time">J2000 + 0.000 days</p>
+      <label for="orbit-rate">Orbit time</label>
+      <select id="orbit-rate"><option value="0">Pause</option><option value="1" selected>1×</option><option value="600">600×</option><option value="3600">3,600×</option></select>
+      <button type="button" id="orbit-reset">Reset epoch</button> <button type="button" id="sky-label-toggle" aria-pressed="false">Labels</button>
+      <details><summary>Model &amp; moons</summary><p>Eight moons: Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Hyperion and Iapetus. True angular sizes; small moons may be subpixel. Labels identify visible body centers, not enlarged objects. An opaque obstruction or overlapping label suppresses a callout. Ring geometry is scaled consistently; colors and background stars are illustrative.</p><p>JPL J2000 mean-element, two-body approximation; not live positions or a safe flight plan. Time advances separately from the 400 m habitat’s real-time spin; Reduced Motion pauses both. Simulation ends at +80 days.</p><p><a href="https://ssd.jpl.nasa.gov/sats/elem/" target="_blank" rel="noopener">Moon elements</a> · <a href="https://ssd.jpl.nasa.gov/sats/phys_par/sep.html" target="_blank" rel="noopener">Physical data</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" target="_blank" rel="noopener">Rings</a></p></details>
+    </section>
+    <div class="minimap" data-hud-panel="map" aria-label="Map showing your current position">
+      <div class="hud-panel-title"><p class="overline">LOCAL MAP</p><button class="hud-dismiss" type="button" data-hud-dismiss="map" aria-label="Hide local map" title="Hide local map">×</button></div>
+      <svg viewBox="0 0 110 110" role="img" aria-label="Current module floor plan and points of interest">
+        <circle id="map-floor-circle" cx="55" cy="55" r="46" class="map-floor"/><rect id="map-floor-box" x="13" y="20" width="84" height="70" rx="4" class="map-floor hidden"/><circle cx="55" cy="55" r="33" class="map-ring"/>
+        <text x="55" y="10" text-anchor="middle" class="map-north">N</text>
+        <g id="map-stations"></g>
+        <circle id="map-avatar" cx="55" cy="80" r="4.4" fill="#f57d55" stroke="#fff" stroke-width="1.3"/>
+        <line id="map-heading" x1="55" y1="80" x2="55" y2="72" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <p>ROAM FREELY</p>
+    </div>
+    <div class="bottom-controls">
+      <div class="keys-hint" data-hud-panel="tips"><span>W A S D</span> move · <span>Arrows / Q E / PgUp PgDn / drag</span> orbit · <span>F</span> visit · <span>Space</span> jump</div>
+      <button id="jump-button" type="button">Jump <span aria-hidden="true">↑</span></button><button id="recenter" type="button" aria-label="Reset camera view">Reset view</button>
+    </div>
+    <div id="prompt" class="prompt hidden"><span class="prompt-icon">✦</span><span id="prompt-text">Visit station</span><button type="button" id="visit-button"><span id="visit-label">Visit</span> <span id="hint-key">F</span></button></div>
+    <div class="touch-controls" id="touch-controls">
+      <div role="img" aria-label="Touch movement joystick" id="joystick" class="joystick"><span class="stick" id="stick"></span><span class="stick-caption">MOVE</span></div>
+      <div class="look-tip" data-hud-panel="tips">Drag to look<br>Pinch to zoom</div>
+    </div>
+  </div>
+    <dialog class="help" id="help" aria-labelledby="help-title">
+    <header class="help-header"><div><p class="overline">STATION GUIDE</p><h2 id="help-title">Settings</h2></div><button type="button" id="help-close" aria-label="Close settings">Close <span aria-hidden="true">×</span></button></header>
+    <div class="help-body" id="help-body" tabindex="0" aria-label="Settings and controls">
+      <h3>HUD</h3>
+      <fieldset class="look-settings hud-settings" id="hud-settings"><legend>Optional interface panels</legend>
+        <p class="small">Use Hide HUD for an unobstructed scene, then Show HUD to restore your preferred layout. You can also dismiss a panel using its × button. Movement, Jump, Visit, Reset view, Chat, Skylight and Settings remain available.</p>
+        <p class="small hud-hidden-note" role="status">Optional panels are currently hidden. Show HUD restores the selections below.</p>
+        <label class="touch-setting" for="hud-explore"><input type="checkbox" id="hud-explore"><span><strong>Explore stations</strong><small>Visit progress, Guide to next and station walks.</small></span></label>
+        <label class="touch-setting" for="hud-orbit"><input type="checkbox" id="hud-orbit"><span><strong>Physical Saturn orbit</strong><small>Time, epoch, labels and physical model details.</small></span></label>
+        <label class="touch-setting" for="hud-map"><input type="checkbox" id="hud-map"><span><strong>Local map</strong><small>Current module and station positions.</small></span></label>
+        <label class="touch-setting" for="hud-heading"><input type="checkbox" id="hud-heading"><span><strong>Station title and status</strong><small>Deck, module and seasonal information.</small></span></label>
+        <label class="touch-setting" for="hud-mode"><input type="checkbox" id="hud-mode"><span><strong>Input mode</strong><small>Keyboard, touchscreen or controller status.</small></span></label>
+        <label class="touch-setting" for="hud-tips"><input type="checkbox" id="hud-tips"><span><strong>Control tips</strong><small>Keyboard or touch hints, where applicable.</small></span></label>
+        <button id="hud-reset" type="button">Restore default HUD</button>
+      </fieldset>
+      <h3>Travel</h3>
+      <fieldset class="look-settings"><legend>Module transitions</legend><label class="touch-setting" for="travel-enabled"><input type="checkbox" id="travel-enabled" checked><span><strong>Travel cinematics</strong><small>Walk through the pressure hatch, ride the transit pod, and walk into the connected module without camera cuts. Skip at any time, or disable for instant travel. Reduced Motion always skips.</small></span></label></fieldset>
+      <h3>Graphics</h3>
+      <fieldset class="look-settings graphics-settings"><legend>Scene performance</legend>
+        <label class="graphics-quality" for="shadow-quality"><span><strong>Shadow quality</strong><small>Both Sun and Saturn cast actual shadows every gameplay frame. Higher settings use larger maps; Off disables shadows.</small></span><select id="shadow-quality"><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
+        <p id="shadow-quality-status" class="small graphics-status" role="status">Detecting device capability…</p>
+        <label class="touch-setting" for="show-fps"><input type="checkbox" id="show-fps"><span><strong>Show FPS</strong><small>Actual rendered frames per second. Hidden during static screens or while HUD is hidden.</small></span></label>
+        <p id="fps-status" class="small graphics-status" role="status" hidden>FPS display is unavailable in this browser. Scene rendering is unchanged.</p>
+      </fieldset>
+      <h3>Controls</h3>
+      <p>Select Guide to next for a lit path to an undiscovered station or its hatch, lift or shuttle. Select a station or connection in the Explore list to walk to a safe approach. Manual movement, Escape or Stop walking cancels; interact separately when you arrive. Walk around each room, visit stations and approach a glowing hatch, lift or tether shuttle to travel. Open the two physical monitors in the observatory to browse releases or chat. Connections are marked on the map.</p>
+      <dl>
+        <div><dt>Keyboard</dt><dd>WASD to move · Arrow keys to orbit / look · Q E / Page Up / Down camera aliases · Shift + Plus / Minus to zoom in / out · F to visit/close station info · Space to jump · L for skylight · R to reset view · Escape to skip travel</dd></div>
+        <div><dt>Mouse</dt><dd>Drag the scene to orbit · Wheel to zoom</dd></div>
+        <div><dt>Touch</dt><dd>Thumbstick to move · Drag the scene to orbit · Pinch to zoom · Visit / Jump buttons</dd></div>
+        <div><dt>Gamepad</dt><dd>Left stick to move · Right stick to look · primary button to visit · secondary to reset view · third button to jump · fourth for skylight · primary or secondary to skip a travel cinematic</dd></div>
+      </dl>
+      <fieldset class="look-settings"><legend>Camera direction</legend>
+        <p class="small">Applies to mouse, keyboard, gamepad and touch. Movement and zoom are unchanged.</p>
+        <label class="touch-setting" for="invert-look-x"><input type="checkbox" id="invert-look-x"><span><strong>Invert X axis</strong><small>Reverse horizontal camera look.</small></span></label>
+        <label class="touch-setting" for="invert-look-y"><input type="checkbox" id="invert-look-y"><span><strong>Invert Y axis</strong><small>Reverse vertical camera look.</small></span></label>
+      </fieldset>
+      <button class="photo-button" id="photo-button" type="button">Take snapshot</button><span id="photo-status" class="photo-status" role="status"></span><div id="photo-preview" class="hidden"><img id="photo-image" alt="Current rendered scene snapshot"><a id="photo-download" download="kepler-observatory.png">Download PNG</a></div>
+      <p class="small">Gamepad: connect any standard controller and press a button. This is a fictional, self-contained world; no live project data.</p>
+    </div>
+  </dialog>
+  <dialog class="travel-dialog" id="travel-dialog" aria-labelledby="travel-title">
+    <header class="travel-heading"><p class="overline">KEPLER · TRANSIT SYSTEM</p><h2 id="travel-title">Hatch transit</h2><p id="travel-detail"></p><p id="travel-stage" class="travel-stage" role="status">Approaching · transit cabin</p></header>
+    <section class="travel-footer"><div class="travel-route"><div><span>DEPARTURE</span><strong id="travel-from"></strong></div><div><span>DESTINATION</span><strong id="travel-to"></strong></div></div><progress id="travel-progress" max="1" value="0" aria-label="Travel cinematic progress"></progress><button type="button" id="travel-skip" aria-keyshortcuts="Escape">Skip cinematic <kbd>Esc</kbd></button></section>
+  </dialog>
+  <section class="skylight-info hidden" id="skylight-info" aria-label="Tether inspection">
+      <p class="overline">INWARD VIEW / TETHER SYSTEM</p>
+      <h2>Opposite inhabited cap</h2>
+      <p>400 m between cap reference points · nominal radius 200 m. Five connected rooms occupy each cap, with one guided tether shuttle joining their hubs across the spin axis. Both caps and their furnishings are part of this shared station; the tether stays fixed while the sky turns.</p>
+      <button id="scope-zoom" type="button" aria-pressed="false">Magnify opposite cap</button> <button id="scope-center" type="button">Recenter view</button><p class="numbers">1g nominal · 2.115 rpm · 28.375 s per revolution</p>
+      <p class="sub">Drag / arrows / right stick to look · pinch / wheel / Shift + Plus / Minus / left stick to zoom.<br>R or secondary gamepad button recenters. L, Esc or Return to deck resumes exploration. Reduce Motion skips the transition.</p>
+    </section>
+    <div id="loading" class="loading" role="status"><div class="loading-brand">✷</div><p>Opening the observatory…</p><progress id="progress"></progress><small>Loading locally bundled scene assets.</small></div>
+  <dialog id="visit-dialog" aria-labelledby="visit-title">
+    <div class="dialog-icon" id="dialog-icon">✦</div><p class="overline" id="visit-tag">OBSERVATION</p>
+    <h2 id="visit-title">Welcome</h2><p id="visit-body"></p>
+    <section class="station-action hidden" id="station-action" aria-label="Interactive station console">
+      <div id="station-visual" class="station-visual" aria-hidden="true"></div>
+      <div class="station-data" aria-live="polite"><strong id="station-action-title"></strong><span id="station-action-note"></span></div>
+      <button type="button" id="station-action-button"></button>
+    </section>
+    <p class="visit-result" id="visit-result">Station logged.</p>
+    <button id="close-dialog" type="button" aria-keyshortcuts="F">Keep exploring</button>
+    <p class="station-close-hint">Press <kbd>F</kbd> or <kbd>Esc</kbd> to close</p>
+  </dialog>
+  <dialog id="board-tv-dialog" class="monitor-dialog board-tv-dialog" aria-labelledby="board-tv-title">
+    <header class="monitor-header"><div><p class="overline">RECREATION PROMENADE / FICTIONAL PROJECT BOARD</p><h2 id="board-tv-title">Sample tasks</h2><p id="board-tv-fresh" role="status"></p></div><button id="board-tv-close" type="button">Return to deck</button></header>
+    <nav class="board-tv-pages" aria-label="Project board pages"><button id="board-tv-prev" type="button">Previous</button><span id="board-tv-page"></span><button id="board-tv-next" type="button">Next</button></nav>
+    <section id="board-tv-cards" class="board-tv-cards" aria-label="Fictional sample cards" tabindex="0"></section>
+  </dialog>
+  <dialog id="changelog-dialog" class="monitor-dialog" aria-labelledby="changelog-title">
+    <header class="monitor-header"><div><p class="overline">OBSERVATORY TERMINAL / RELEASE ARCHIVE</p><h2 id="changelog-title">Station changelog</h2><p>Development milestones from the first orbit to this public source edition.</p></div><button id="changelog-close" type="button">Return to deck</button></header>
+    <nav id="release-chips" class="release-chips" aria-label="Jump to release version"></nav>
+    <section id="release-list" class="release-list" aria-label="Release notes" tabindex="0"></section>
+  </dialog>
+  <dialog id="relay-dialog" class="relay-dialog" aria-labelledby="relay-title">
+    <p class="overline">OBSERVATORY TERMINAL / COMMUNICATIONS</p>
+    <h2 id="relay-title">Offline communications</h2>
+    <p class="relay-disclaimer">Communications are an offline demonstration. This standalone source connects to no external service, sends no messages and exposes no private conversations or project operations.</p>
+    <p id="relay-status" class="relay-status" role="status">Offline communications disabled.</p>
+    <div class="relay-conversation-controls">
+      <label for="relay-conversations">Conversations<select id="relay-conversations" aria-label="Choose conversation" disabled></select></label>
+      <button id="relay-new" type="button" disabled>New chat</button>
+    </div>
+    <a id="relay-thread-link" class="relay-thread-link" hidden target="_blank" rel="noopener noreferrer">Thread unavailable</a>
+    <p id="relay-storage-note" class="small">Local mock state only; no private messages are available.</p>
+    <div id="relay-history" class="relay-history" role="log" aria-live="polite"></div>
+    <button id="relay-test" type="button" disabled>Test connection</button>
+    <form id="relay-form" hidden>
+      <label for="relay-message">Demo message</label>
+      <textarea id="relay-message" maxlength="1200" rows="3" required placeholder="Offline demo"></textarea>
+      <button id="relay-send" type="submit">Send to demo</button>
+    </form>
+    <button id="relay-close" type="button">Return to deck</button>
+  </dialog>
+  <div id="error" class="loading hidden" role="alert"><div class="loading-brand">✷</div><h2>Observatory unavailable</h2><p id="error-text">The scene could not start.</p><button id="retry" type="button">Try again</button></div>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

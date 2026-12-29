@@ -1,41 +1,43 @@
-# 🪐 Observatory
+# Kepler’s Orbital Observatory
 
-A little home among the stars.
+A walkable orbital habitat built from original Blender models and Three.js. Explore ten rooms arranged in two five-room caps, ride the guided tether shuttle and discover 28 stations as Kepler the crab. The physical model is educational and fictional, not a spacecraft engineering design.
 
-**Observatory** is an interactive 3D habitat in orbit around Saturn. It explores what everyday life aboard a future space station might feel like: tending an orchard, gazing at the rings, moving between interconnected modules, and watching artificial gravity give way to microgravity along a rotating tether.
+## Explore the station
 
-Built with Blender and Three.js, Observatory brings together space science, game development, and a little solarpunk optimism.
+![The illuminated orbital observatory, telescope, lab desks and Kepler the crab, framed by Saturn and its rings](docs/gallery/observatory.webp)
 
-## Experience
+*The original observation deck with Saturn filling the panoramic windows.*
 
-- Explore furnished, interconnected habitat modules.
-- Travel in animated transport pods between the two ends of a gravity tether.
-- Observe Saturn and its moons from an interactive orbital environment.
-- Navigate with keyboard, mouse, touch, or a gamepad.
-- Discover points of interest throughout the station.
+| Through the skylight | Crew habitat |
+| --- | --- |
+| ![Saturn’s rings and the distant orbital modules seen through the round skylight](docs/gallery/skylight.webp) | ![Crew bunks, hydroponic plants and Saturn beyond the habitat](docs/gallery/crew-habitat.webp) |
+| **Two-cap tether** | **Water and resource lab** |
+| ![Both station caps visibly connected by the guided tether during transit](docs/gallery/two-caps.webp) | ![Crab beside three cylindrical tanks at the water filtration array](docs/gallery/resource-lab.webp) |
+| **Atrium orchard** | **Fabrication hall** |
+| ![Crab approaching the canopy orchard's two leafy fruit trees](docs/gallery/orchard.webp) | ![Crab beside the fabrication hall's repair gantry and tool fixtures](docs/gallery/fabrication.webp) |
 
-Your guide is a very small, very curious crab. 🦀
+All seven images are real frames from the standalone browser build, not concept renderings. [Capture provenance](docs/gallery/receipt.json) records the camera, frame and source build. The tether screenshot includes the actual in-game cinematic overlay.
 
-## Design principles
+## Run locally
 
-- **Plausible architecture:** Let real orbital mechanics and engineering inspire the environment.
-- **Seamless exploration:** Movement and transitions should feel like part of one continuous world.
-- **Accessible graphics:** Provide scalable graphics settings for a range of devices.
-- **Open development:** Keep the 3D assets, code, and validation reproducible and transparent.
+Install a current supported Node.js version, then:
 
-## Technology
+```sh
+npm ci
+npm run build
+npm run dev
+```
 
-- [Blender](https://www.blender.org/) — original 3D modeling and animation
-- [Three.js](https://threejs.org/) — real-time browser rendering
-- JavaScript — simulation, interaction, and gameplay
-- glTF/GLB — runtime 3D assets
+Open the loopback URL printed by the local server. No accounts, credentials, external messaging, or live project data are required. The Promenade screen displays fictional sample tasks; the communications console is disabled.
 
-## Development status
+## Controls
 
-Observatory is an early-stage project. The public source is being prepared from an interactive prototype, with reproducible build instructions and automated tests to follow.
+WASD moves, arrows or drag look, F interacts, Space jumps, L opens the skylight, and Escape skips transit or dismisses the current dialog. Touch and standard-mapped gamepad controls are also available. Settings contains look inversion, reduced-motion-compatible travel controls and graphics quality.
 
-Future explorations may include WebXR, more detailed habitat simulations, and expanded orbital infrastructure.
+## Architecture
 
-## Contributing
+Editable Blender assets are the source of truth; GLB assets are deterministic browser runtime geometry. The station’s authoritative graph has eight local pressure routes and one unique guided tether shuttle crossing the spin axis. [Geometry design](docs/geometry.md) describes the actual scene and [depth-audit guide](docs/depth-audit.md) explains the strict regression checks. [Public demo boundaries](docs/public-demo.md) describe the inert synthetic integrations.
 
-Ideas, constructive feedback, and contributions are welcome. Let's build a little more of the future together.
+## Qualification and license
+
+Run `npm run qualify:site` for the complete test, actual depth/camera audit and build/route gate. For a fresh browser smoke and optional new gallery captures, install the pinned Chromium with `npx playwright install chromium`, then run `npm run test:browser` (or `npm run test:browser -- --capture .build/gallery`). Three.js and stats.js are pinned and MIT licensed. See [LICENSE](LICENSE) for this repository. No private deployment or original private Site history is included.

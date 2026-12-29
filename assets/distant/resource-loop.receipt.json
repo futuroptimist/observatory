@@ -1,0 +1,2343 @@
+{
+  "bytes": 444308,
+  "coreSizeM": 0.6,
+  "excluded": [
+    {
+      "name": "001_Deck top floor",
+      "reason": "structural"
+    },
+    {
+      "name": "002_Deck top navy",
+      "reason": "structural"
+    },
+    {
+      "name": "003_Deck top steel",
+      "reason": "structural"
+    },
+    {
+      "name": "004_Deck structural slab",
+      "reason": "structural"
+    },
+    {
+      "name": "005_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "006_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "007_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "008_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "009_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "010_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "011_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "012_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "013_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "014_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "015_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "016_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "017_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "018_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "019_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "020_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "021_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "022_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "023_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "024_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "025_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "026_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "027_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "028_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "029_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "030_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "031_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "032_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "033_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "034_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "035_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "036_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "037_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "038_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "039_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "040_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "041_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "042_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "043_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "044_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "045_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "046_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "047_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "048_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "049_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "050_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "051_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "052_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "053_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "054_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "055_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "056_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "057_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "058_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "059_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "060_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "061_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "062_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "063_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "064_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "065_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "066_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "067_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "068_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "069_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "070_Room name header",
+      "reason": "structural"
+    },
+    {
+      "name": "071_Room name",
+      "reason": "structural"
+    },
+    {
+      "name": "102_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "135_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "185_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "210_Placard lettering",
+      "reason": "decorative-label"
+    }
+  ],
+  "glbSha256": "a0056b553b1c8ce2bc2a1666e450395031fa0476a8f891364f08aa1121073be6",
+  "materialBatches": 12,
+  "minRemoteSizeM": 0.12,
+  "room": "resource-loop",
+  "selected": [
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.509999752044678,
+        0.30000001192092896,
+        -5.329999923706055
+      ],
+      "min": [
+        -9.149999618530273,
+        0.0,
+        -6.970000267028809
+      ],
+      "name": "072_Tank foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Blue accent",
+      "max": [
+        -7.609999656677246,
+        2.8499999046325684,
+        -5.430000305175781
+      ],
+      "min": [
+        -9.050000190734863,
+        0.30000007152557373,
+        -6.869999885559082
+      ],
+      "name": "073_Tank vessel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -7.574999809265137,
+        0.4300000071525574,
+        -5.394999980926514
+      ],
+      "min": [
+        -9.085000038146973,
+        0.32999998331069946,
+        -6.90500020980835
+      ],
+      "name": "074_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -7.574999809265137,
+        1.497499942779541,
+        -5.394999980926514
+      ],
+      "min": [
+        -9.085000038146973,
+        1.3975000381469727,
+        -6.90500020980835
+      ],
+      "name": "075_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -7.574999809265137,
+        2.8499999046325684,
+        -5.394999980926514
+      ],
+      "min": [
+        -9.085000038146973,
+        2.75,
+        -6.90500020980835
+      ],
+      "name": "076_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -7.550000190734863,
+        2.9499998092651367,
+        -5.369999885559082
+      ],
+      "min": [
+        -9.109999656677246,
+        2.7899999618530273,
+        -6.930000305175781
+      ],
+      "name": "077_Tank crown"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -8.149999618530273,
+        3.1549999713897705,
+        -5.970000267028809
+      ],
+      "min": [
+        -8.510000228881836,
+        2.944999933242798,
+        -6.329999923706055
+      ],
+      "name": "078_Tank valve"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.679999828338623,
+        0.30000001192092896,
+        -5.329999923706055
+      ],
+      "min": [
+        -7.320000171661377,
+        0.0,
+        -6.970000267028809
+      ],
+      "name": "079_Tank foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -5.779999732971191,
+        2.8499999046325684,
+        -5.430000305175781
+      ],
+      "min": [
+        -7.220000267028809,
+        0.30000007152557373,
+        -6.869999885559082
+      ],
+      "name": "080_Tank vessel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -5.744999885559082,
+        0.4300000071525574,
+        -5.394999980926514
+      ],
+      "min": [
+        -7.255000114440918,
+        0.32999998331069946,
+        -6.90500020980835
+      ],
+      "name": "081_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -5.744999885559082,
+        1.497499942779541,
+        -5.394999980926514
+      ],
+      "min": [
+        -7.255000114440918,
+        1.3975000381469727,
+        -6.90500020980835
+      ],
+      "name": "082_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -5.744999885559082,
+        2.8499999046325684,
+        -5.394999980926514
+      ],
+      "min": [
+        -7.255000114440918,
+        2.75,
+        -6.90500020980835
+      ],
+      "name": "083_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -5.720000267028809,
+        2.9499998092651367,
+        -5.369999885559082
+      ],
+      "min": [
+        -7.279999732971191,
+        2.7899999618530273,
+        -6.930000305175781
+      ],
+      "name": "084_Tank crown"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -6.320000171661377,
+        3.1549999713897705,
+        -5.970000267028809
+      ],
+      "min": [
+        -6.679999828338623,
+        2.944999933242798,
+        -6.329999923706055
+      ],
+      "name": "085_Tank valve"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -3.8500001430511475,
+        0.30000001192092896,
+        -5.329999923706055
+      ],
+      "min": [
+        -5.490000247955322,
+        0.0,
+        -6.970000267028809
+      ],
+      "name": "086_Tank foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Blue accent",
+      "max": [
+        -3.950000047683716,
+        2.8499999046325684,
+        -5.430000305175781
+      ],
+      "min": [
+        -5.390000343322754,
+        0.30000007152557373,
+        -6.869999885559082
+      ],
+      "name": "087_Tank vessel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9149999618530273,
+        0.4300000071525574,
+        -5.394999980926514
+      ],
+      "min": [
+        -5.425000190734863,
+        0.32999998331069946,
+        -6.90500020980835
+      ],
+      "name": "088_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9149999618530273,
+        1.497499942779541,
+        -5.394999980926514
+      ],
+      "min": [
+        -5.425000190734863,
+        1.3975000381469727,
+        -6.90500020980835
+      ],
+      "name": "089_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.9149999618530273,
+        2.8499999046325684,
+        -5.394999980926514
+      ],
+      "min": [
+        -5.425000190734863,
+        2.75,
+        -6.90500020980835
+      ],
+      "name": "090_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.890000104904175,
+        2.9499998092651367,
+        -5.369999885559082
+      ],
+      "min": [
+        -5.449999809265137,
+        2.7899999618530273,
+        -6.930000305175781
+      ],
+      "name": "091_Tank crown"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -4.490000247955322,
+        3.1549999713897705,
+        -5.970000267028809
+      ],
+      "min": [
+        -4.849999904632568,
+        2.944999933242798,
+        -6.329999923706055
+      ],
+      "name": "092_Tank valve"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -6.5,
+        2.5400002002716064,
+        -6.03000020980835
+      ],
+      "min": [
+        -8.329999923706055,
+        2.299999952316284,
+        -6.269999980926514
+      ],
+      "name": "093_Recirculation line"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -4.670000076293945,
+        1.3200000524520874,
+        -6.03000020980835
+      ],
+      "min": [
+        -6.5,
+        1.0800000429153442,
+        -6.269999980926514
+      ],
+      "name": "094_Recirculation line"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.550000190734863,
+        0.7599999904632568,
+        -3.8899998664855957
+      ],
+      "min": [
+        -8.449999809265137,
+        0.0,
+        -5.009999752044678
+      ],
+      "name": "095_Filter pump housing"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -7.359999656677246,
+        1.0399999618530273,
+        -4.109999656677246
+      ],
+      "min": [
+        -8.039999961853027,
+        0.7599999904632568,
+        -4.789999961853027
+      ],
+      "name": "096_Filter pump cap"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -6.159999847412109,
+        1.0399999618530273,
+        -4.109999656677246
+      ],
+      "min": [
+        -6.840000152587891,
+        0.7599999904632568,
+        -4.789999961853027
+      ],
+      "name": "097_Filter pump cap"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -4.960000038146973,
+        1.0399999618530273,
+        -4.109999656677246
+      ],
+      "min": [
+        -5.640000343322754,
+        0.7599999904632568,
+        -4.789999961853027
+      ],
+      "name": "098_Filter pump cap"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -8.210000038146973,
+        0.6000000238418579,
+        -4.800000190734863
+      ],
+      "min": [
+        -8.449999809265137,
+        0.3599999248981476,
+        -5.550000190734863
+      ],
+      "name": "099_Tank outlet"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -4.550000190734863,
+        0.6000000238418579,
+        -4.800000190734863
+      ],
+      "min": [
+        -4.789999961853027,
+        0.3599999248981476,
+        -5.550000190734863
+      ],
+      "name": "100_Tank outlet"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.665000081062317,
+        -3.31499981880188
+      ],
+      "min": [
+        -8.899999618530273,
+        1.2350000143051147,
+        -3.4049999713897705
+      ],
+      "name": "101_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.324999809265137,
+        0.47999998927116394,
+        -3.799999713897705
+      ],
+      "min": [
+        3.674999952316284,
+        0.0,
+        -7.599999904632568
+      ],
+      "name": "103_Scrubber plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.599999904632568,
+        0.30000001192092896,
+        -4.849999904632568
+      ],
+      "min": [
+        5.400000095367432,
+        0.0,
+        -7.049999713897705
+      ],
+      "name": "104_Tank foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        7.5,
+        2.950000047683716,
+        -4.949999809265137
+      ],
+      "min": [
+        5.5,
+        0.2999999523162842,
+        -6.949999809265137
+      ],
+      "name": "105_Tank vessel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.534999847412109,
+        0.4300000071525574,
+        -4.914999961853027
+      ],
+      "min": [
+        5.465000152587891,
+        0.32999998331069946,
+        -6.984999656677246
+      ],
+      "name": "106_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.534999847412109,
+        1.5424998998641968,
+        -4.914999961853027
+      ],
+      "min": [
+        5.465000152587891,
+        1.4424999952316284,
+        -6.984999656677246
+      ],
+      "name": "107_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.534999847412109,
+        2.950000047683716,
+        -4.914999961853027
+      ],
+      "min": [
+        5.465000152587891,
+        2.8500001430511475,
+        -6.984999656677246
+      ],
+      "name": "108_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        7.559999942779541,
+        3.049999952316284,
+        -4.889999866485596
+      ],
+      "min": [
+        5.440000057220459,
+        2.890000104904175,
+        -7.009999752044678
+      ],
+      "name": "109_Tank crown"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        6.679999828338623,
+        3.255000114440918,
+        -5.769999980926514
+      ],
+      "min": [
+        6.320000171661377,
+        3.0450000762939453,
+        -6.12999963760376
+      ],
+      "name": "110_Tank valve"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        5.260000228881836,
+        2.379999876022339,
+        -4.925000190734863
+      ],
+      "min": [
+        3.8400001525878906,
+        0.47999995946884155,
+        -6.875
+      ],
+      "name": "111_Air filter cassette"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.200000286102295,
+        2.1599998474121094,
+        -4.835000038146973
+      ],
+      "min": [
+        3.9000000953674316,
+        0.6799999475479126,
+        -4.944999694824219
+      ],
+      "name": "112_Filter frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.090000152587891,
+        0.875,
+        -4.760000228881836
+      ],
+      "min": [
+        4.010000228881836,
+        0.8049999475479126,
+        -4.840000152587891
+      ],
+      "name": "113_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.090000152587891,
+        1.1749999523162842,
+        -4.760000228881836
+      ],
+      "min": [
+        4.010000228881836,
+        1.1050000190734863,
+        -4.840000152587891
+      ],
+      "name": "114_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.090000152587891,
+        1.475000023841858,
+        -4.760000228881836
+      ],
+      "min": [
+        4.010000228881836,
+        1.40500009059906,
+        -4.840000152587891
+      ],
+      "name": "115_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.090000152587891,
+        1.774999976158142,
+        -4.760000228881836
+      ],
+      "min": [
+        4.010000228881836,
+        1.7050000429153442,
+        -4.840000152587891
+      ],
+      "name": "116_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.090000152587891,
+        2.075000047683716,
+        -4.760000228881836
+      ],
+      "min": [
+        4.010000228881836,
+        2.004999876022339,
+        -4.840000152587891
+      ],
+      "name": "117_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        6.5,
+        2.700000047683716,
+        -5.700000286102295
+      ],
+      "min": [
+        4.550000190734863,
+        2.299999952316284,
+        -6.099999904632568
+      ],
+      "name": "118_Air duct"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        9.15999984741211,
+        2.379999876022339,
+        -4.925000190734863
+      ],
+      "min": [
+        7.739999771118164,
+        0.47999995946884155,
+        -6.875
+      ],
+      "name": "119_Air filter cassette"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.09999942779541,
+        2.1599998474121094,
+        -4.835000038146973
+      ],
+      "min": [
+        7.799999713897705,
+        0.6799999475479126,
+        -4.944999694824219
+      ],
+      "name": "120_Filter frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.989999771118164,
+        0.875,
+        -4.760000228881836
+      ],
+      "min": [
+        7.909999847412109,
+        0.8049999475479126,
+        -4.840000152587891
+      ],
+      "name": "121_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.989999771118164,
+        1.1749999523162842,
+        -4.760000228881836
+      ],
+      "min": [
+        7.909999847412109,
+        1.1050000190734863,
+        -4.840000152587891
+      ],
+      "name": "122_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.989999771118164,
+        1.475000023841858,
+        -4.760000228881836
+      ],
+      "min": [
+        7.909999847412109,
+        1.40500009059906,
+        -4.840000152587891
+      ],
+      "name": "123_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.989999771118164,
+        1.774999976158142,
+        -4.760000228881836
+      ],
+      "min": [
+        7.909999847412109,
+        1.7050000429153442,
+        -4.840000152587891
+      ],
+      "name": "124_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.989999771118164,
+        2.075000047683716,
+        -4.760000228881836
+      ],
+      "min": [
+        7.909999847412109,
+        2.004999876022339,
+        -4.840000152587891
+      ],
+      "name": "125_Vent louver"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        8.449999809265137,
+        2.700000047683716,
+        -5.700000286102295
+      ],
+      "min": [
+        6.5,
+        2.299999952316284,
+        -6.099999904632568
+      ],
+      "name": "126_Air duct"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        7.150000095367432,
+        2.380000114440918,
+        -4.780717849731445
+      ],
+      "min": [
+        5.849999904632568,
+        1.0800000429153442,
+        -4.919281959533691
+      ],
+      "name": "127_Turbine round grille"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.0,
+        1.7850000858306885,
+        -4.735000133514404
+      ],
+      "min": [
+        6.5,
+        1.6749999523162842,
+        -4.84499979019165
+      ],
+      "name": "128_Fan grille strut"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.79763126373291,
+        2.1905126571655273,
+        -4.735000133514404
+      ],
+      "min": [
+        6.45236873626709,
+        1.7024999856948853,
+        -4.84499979019165
+      ],
+      "name": "129_Fan grille strut"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.54763126373291,
+        2.1905126571655273,
+        -4.735000133514404
+      ],
+      "min": [
+        6.20236873626709,
+        1.7024999856948853,
+        -4.84499979019165
+      ],
+      "name": "130_Fan grille strut"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.5,
+        1.7850000858306885,
+        -4.735000133514404
+      ],
+      "min": [
+        6.0,
+        1.6749999523162842,
+        -4.84499979019165
+      ],
+      "name": "131_Fan grille strut"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.54763126373291,
+        1.7575000524520874,
+        -4.735000133514404
+      ],
+      "min": [
+        6.20236873626709,
+        1.2694872617721558,
+        -4.84499979019165
+      ],
+      "name": "132_Fan grille strut"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.79763126373291,
+        1.7575000524520874,
+        -4.735000133514404
+      ],
+      "min": [
+        6.45236873626709,
+        1.2694872617721558,
+        -4.84499979019165
+      ],
+      "name": "133_Fan grille strut"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.315000057220459,
+        -3.31499981880188
+      ],
+      "min": [
+        4.099999904632568,
+        0.8849999904632568,
+        -3.4049999713897705
+      ],
+      "name": "134_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.54699993133545,
+        0.8999999761581421,
+        4.574999809265137
+      ],
+      "min": [
+        -8.747000694274902,
+        0.02000001072883606,
+        4.375
+      ],
+      "name": "136_Sample preparation bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.54699993133545,
+        0.8999999761581421,
+        6.324999809265137
+      ],
+      "min": [
+        -8.747000694274902,
+        0.02000001072883606,
+        6.125
+      ],
+      "name": "137_Sample preparation bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.253000259399414,
+        0.8999999761581421,
+        4.574999809265137
+      ],
+      "min": [
+        -4.453000068664551,
+        0.02000001072883606,
+        4.375
+      ],
+      "name": "138_Sample preparation bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.253000259399414,
+        0.8999999761581421,
+        6.324999809265137
+      ],
+      "min": [
+        -4.453000068664551,
+        0.02000001072883606,
+        6.125
+      ],
+      "name": "139_Sample preparation bench leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -3.674999952316284,
+        1.0750000476837158,
+        6.599999904632568
+      ],
+      "min": [
+        -9.324999809265137,
+        0.925000011920929,
+        4.099999904632568
+      ],
+      "name": "140_Sample preparation bench top"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.024999618530273,
+        1.215000033378601,
+        5.46999979019165
+      ],
+      "min": [
+        -8.875,
+        1.0649999380111694,
+        4.46999979019165
+      ],
+      "name": "141_Tube rack"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -8.59999942779541,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -8.779999732971191,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "142_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -8.585000038146973,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -8.794999122619629,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "143_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -8.59999942779541,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -8.779999732971191,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "144_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -8.585000038146973,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -8.794999122619629,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "145_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -8.119999885559082,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -8.300000190734863,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "146_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -8.105000495910645,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -8.3149995803833,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "147_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -8.119999885559082,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -8.300000190734863,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "148_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -8.105000495910645,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -8.3149995803833,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "149_Tube cap"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -6.924999713897705,
+        1.215000033378601,
+        5.46999979019165
+      ],
+      "min": [
+        -7.775000095367432,
+        1.0649999380111694,
+        4.46999979019165
+      ],
+      "name": "150_Tube rack"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -7.5,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -7.680000305175781,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "151_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -7.485000133514404,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -7.695000171661377,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "152_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -7.5,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -7.680000305175781,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "153_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -7.485000133514404,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -7.695000171661377,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "154_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -7.019999980926514,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -7.200000286102295,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "155_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -7.005000114440918,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -7.215000152587891,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "156_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        -7.019999980926514,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -7.200000286102295,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "157_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -7.005000114440918,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -7.215000152587891,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "158_Tube cap"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.824999809265137,
+        1.215000033378601,
+        5.46999979019165
+      ],
+      "min": [
+        -6.675000190734863,
+        1.0649999380111694,
+        4.46999979019165
+      ],
+      "name": "159_Tube rack"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -6.399999618530273,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -6.579999923706055,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "160_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -6.384999752044678,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -6.59499979019165,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "161_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -6.399999618530273,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -6.579999923706055,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "162_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -6.384999752044678,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -6.59499979019165,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "163_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -5.920000076293945,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -6.100000381469727,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "164_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -5.90500020980835,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -6.115000247955322,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "165_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -5.920000076293945,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -6.100000381469727,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "166_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -5.90500020980835,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -6.115000247955322,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "167_Tube cap"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.724999904632568,
+        1.215000033378601,
+        5.46999979019165
+      ],
+      "min": [
+        -5.575000286102295,
+        1.0649999380111694,
+        4.46999979019165
+      ],
+      "name": "168_Tube rack"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -5.299999713897705,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -5.480000019073486,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "169_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -5.284999847412109,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -5.494999885559082,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "170_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -5.299999713897705,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -5.480000019073486,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "171_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -5.284999847412109,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -5.494999885559082,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "172_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.819999694824219,
+        1.5799999237060547,
+        4.809999942779541
+      ],
+      "min": [
+        -5.0,
+        1.2000000476837158,
+        4.62999963760376
+      ],
+      "name": "173_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -4.804999828338623,
+        1.6425000429153442,
+        4.824999809265137
+      ],
+      "min": [
+        -5.014999866485596,
+        1.5774999856948853,
+        4.614999771118164
+      ],
+      "name": "174_Tube cap"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -4.819999694824219,
+        1.5799999237060547,
+        5.309999942779541
+      ],
+      "min": [
+        -5.0,
+        1.2000000476837158,
+        5.12999963760376
+      ],
+      "name": "175_Sample tube"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -4.804999828338623,
+        1.6425000429153442,
+        5.324999809265137
+      ],
+      "min": [
+        -5.014999866485596,
+        1.5774999856948853,
+        5.114999771118164
+      ],
+      "name": "176_Tube cap"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -4.274999618530273,
+        1.25,
+        6.564999580383301
+      ],
+      "min": [
+        -5.125,
+        1.0699999332427979,
+        5.914999961853027
+      ],
+      "name": "177_Balance base"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -4.389999866485596,
+        1.3549998998641968,
+        6.549999713897705
+      ],
+      "min": [
+        -5.009999752044678,
+        1.2649999856948853,
+        5.929999828338623
+      ],
+      "name": "178_Balance pan"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.880000114440918,
+        1.9199999570846558,
+        6.299999713897705
+      ],
+      "min": [
+        -8.720000267028809,
+        1.3799999952316284,
+        6.139999866485596
+      ],
+      "name": "179_Display frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        -7.930000305175781,
+        1.8700000047683716,
+        6.315999984741211
+      ],
+      "min": [
+        -8.670000076293945,
+        1.4299999475479126,
+        6.298000335693359
+      ],
+      "name": "180_Display glass"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.314799308776855,
+        1.5657000541687012,
+        6.326000213623047
+      ],
+      "min": [
+        -8.62559986114502,
+        1.5406999588012695,
+        6.315999984741211
+      ],
+      "name": "181_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.314799308776855,
+        1.662500023841858,
+        6.326000213623047
+      ],
+      "min": [
+        -8.62559986114502,
+        1.6374999284744263,
+        6.315999984741211
+      ],
+      "name": "182_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        -8.314799308776855,
+        1.7592999935150146,
+        6.326000213623047
+      ],
+      "min": [
+        -8.62559986114502,
+        1.734299898147583,
+        6.315999984741211
+      ],
+      "name": "183_Display status line"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.5350000858306885,
+        7.684999942779541
+      ],
+      "min": [
+        -8.899999618530273,
+        1.1050000190734863,
+        7.59499979019165
+      ],
+      "name": "184_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.029999732971191,
+        0.30000001192092896,
+        6.37999963760376
+      ],
+      "min": [
+        3.6700000762939453,
+        0.0,
+        4.019999980926514
+      ],
+      "name": "186_Tank foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Blue accent",
+      "max": [
+        5.929999828338623,
+        2.950000047683716,
+        6.279999732971191
+      ],
+      "min": [
+        3.7699999809265137,
+        0.2999999523162842,
+        4.119999885559082
+      ],
+      "name": "187_Tank vessel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.965000152587891,
+        0.4300000071525574,
+        6.314999580383301
+      ],
+      "min": [
+        3.734999895095825,
+        0.32999998331069946,
+        4.085000038146973
+      ],
+      "name": "188_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.965000152587891,
+        1.5424998998641968,
+        6.314999580383301
+      ],
+      "min": [
+        3.734999895095825,
+        1.4424999952316284,
+        4.085000038146973
+      ],
+      "name": "189_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.965000152587891,
+        2.950000047683716,
+        6.314999580383301
+      ],
+      "min": [
+        3.734999895095825,
+        2.8500001430511475,
+        4.085000038146973
+      ],
+      "name": "190_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        5.989999771118164,
+        3.049999952316284,
+        6.339999675750732
+      ],
+      "min": [
+        3.7100000381469727,
+        2.890000104904175,
+        4.059999942779541
+      ],
+      "name": "191_Tank crown"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        5.029999732971191,
+        3.255000114440918,
+        5.37999963760376
+      ],
+      "min": [
+        4.670000076293945,
+        3.0450000762939453,
+        5.019999980926514
+      ],
+      "name": "192_Tank valve"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.329999923706055,
+        0.30000001192092896,
+        6.37999963760376
+      ],
+      "min": [
+        6.96999979019165,
+        0.0,
+        4.019999980926514
+      ],
+      "name": "193_Tank foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.229999542236328,
+        2.950000047683716,
+        6.279999732971191
+      ],
+      "min": [
+        7.069999694824219,
+        0.2999999523162842,
+        4.119999885559082
+      ],
+      "name": "194_Tank vessel"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.264999389648438,
+        0.4300000071525574,
+        6.314999580383301
+      ],
+      "min": [
+        7.034999847412109,
+        0.32999998331069946,
+        4.085000038146973
+      ],
+      "name": "195_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.264999389648438,
+        1.5424998998641968,
+        6.314999580383301
+      ],
+      "min": [
+        7.034999847412109,
+        1.4424999952316284,
+        4.085000038146973
+      ],
+      "name": "196_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.264999389648438,
+        2.950000047683716,
+        6.314999580383301
+      ],
+      "min": [
+        7.034999847412109,
+        2.8500001430511475,
+        4.085000038146973
+      ],
+      "name": "197_Tank retaining band"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.289999961853027,
+        3.049999952316284,
+        6.339999675750732
+      ],
+      "min": [
+        7.009999752044678,
+        2.890000104904175,
+        4.059999942779541
+      ],
+      "name": "198_Tank crown"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        8.329999923706055,
+        3.255000114440918,
+        5.37999963760376
+      ],
+      "min": [
+        7.96999979019165,
+        3.0450000762939453,
+        5.019999980926514
+      ],
+      "name": "199_Tank valve"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        8.149999618530273,
+        0.7700001001358032,
+        6.430000305175781
+      ],
+      "min": [
+        4.849999904632568,
+        0.4299999475479126,
+        6.090000152587891
+      ],
+      "name": "200_Storage manifold"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        5.074999809265137,
+        1.0950000286102295,
+        6.658970832824707
+      ],
+      "min": [
+        4.625,
+        0.6449999809265137,
+        6.581028938293457
+      ],
+      "name": "201_Manifold control"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        8.375,
+        1.0950000286102295,
+        6.658970832824707
+      ],
+      "min": [
+        7.924999713897705,
+        0.6449999809265137,
+        6.581028938293457
+      ],
+      "name": "202_Manifold control"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.275000095367432,
+        1.0800000429153442,
+        7.355000019073486
+      ],
+      "min": [
+        5.724999904632568,
+        0.0,
+        6.40500020980835
+      ],
+      "name": "203_Monitor housing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.010000228881836,
+        1.5699999332427979,
+        6.980000019073486
+      ],
+      "min": [
+        5.989999771118164,
+        0.9300000071525574,
+        6.820000171661377
+      ],
+      "name": "204_Display frame"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        6.960000038146973,
+        1.5199999809265137,
+        6.995999813079834
+      ],
+      "min": [
+        6.039999961853027,
+        0.9800000190734863,
+        6.978000164031982
+      ],
+      "name": "205_Display glass"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.481600284576416,
+        1.1437000036239624,
+        7.00600004196167
+      ],
+      "min": [
+        6.095200061798096,
+        1.1186999082565308,
+        6.995999813079834
+      ],
+      "name": "206_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.481600284576416,
+        1.2625000476837158,
+        7.00600004196167
+      ],
+      "min": [
+        6.095200061798096,
+        1.2374999523162842,
+        6.995999813079834
+      ],
+      "name": "207_Display status line"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.481600284576416,
+        1.3813000917434692,
+        7.00600004196167
+      ],
+      "min": [
+        6.095200061798096,
+        1.3562999963760376,
+        6.995999813079834
+      ],
+      "name": "208_Display status line"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.815000057220459,
+        7.684999942779541
+      ],
+      "min": [
+        4.099999904632568,
+        1.3849999904632568,
+        7.59499979019165
+      ],
+      "name": "209_Placard backing"
+    }
+  ],
+  "sourceObjects": 210,
+  "sourceSha256": "de7b784100de92f697eb6f440801a4f2eee8b217dc404ba6ec169a1bc6241232",
+  "triangles": {
+    "Core": 5128,
+    "Detail": 2296
+  }
+}

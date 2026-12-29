@@ -1,0 +1,2424 @@
+{
+  "bytes": 381752,
+  "coreSizeM": 0.6,
+  "excluded": [
+    {
+      "name": "Amber perimeter nav",
+      "reason": "structural"
+    },
+    {
+      "name": "Amber perimeter nav.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Amber perimeter nav.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Amber perimeter nav.003",
+      "reason": "structural"
+    },
+    {
+      "name": "CI status",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "CI title",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Central circular guide",
+      "reason": "structural"
+    },
+    {
+      "name": "Central inset",
+      "reason": "structural"
+    },
+    {
+      "name": "Central walkable mosaic",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass mark",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass name",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.008",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.009",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.010",
+      "reason": "structural"
+    },
+    {
+      "name": "Compass tick.011",
+      "reason": "structural"
+    },
+    {
+      "name": "Deck fascia",
+      "reason": "structural"
+    },
+    {
+      "name": "Deck perimeter post",
+      "reason": "structural"
+    },
+    {
+      "name": "Deck perimeter post.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Deck perimeter post.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Deck perimeter post.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Docking label",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.008",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.009",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.010",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.011",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.012",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.013",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.014",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.015",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.016",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.017",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.018",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.019",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.020",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.021",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.022",
+      "reason": "structural"
+    },
+    {
+      "name": "Edge bolt.023",
+      "reason": "structural"
+    },
+    {
+      "name": "Engineering deck inset",
+      "reason": "structural"
+    },
+    {
+      "name": "Fictional CI job status",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional CI job status.001",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional CI job status.002",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional CI job status.003",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional CI job status.004",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional monitor note",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional task note",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional task note.001",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional task note.002",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional task note.003",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Fictional task note.004",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Floor runway marker",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.008",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.009",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.010",
+      "reason": "structural"
+    },
+    {
+      "name": "Floor runway marker.011",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Glazed viewing bay.007",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light.001",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light.002",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light.003",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light.004",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light.005",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light.006",
+      "reason": "structural"
+    },
+    {
+      "name": "High window light.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Kanban column DOING",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Kanban column DONE",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Kanban column TODO",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Keyboard key",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.001",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.002",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.003",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.004",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.005",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.006",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.007",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.008",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.009",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.010",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.011",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.012",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.013",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.014",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.015",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.016",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.017",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.018",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.019",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.020",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.021",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.022",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.023",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.024",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.025",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.026",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.027",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.028",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Keyboard key.029",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Lounge rug",
+      "reason": "structural"
+    },
+    {
+      "name": "Luminous lower safety rim",
+      "reason": "structural"
+    },
+    {
+      "name": "Main circular deck",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion LED cap.008",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Mullion collar.008",
+      "reason": "structural"
+    },
+    {
+      "name": "Navigation floor ring",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base.001",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base.002",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base.003",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base.004",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base.005",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base.006",
+      "reason": "structural"
+    },
+    {
+      "name": "North wall base.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Notebook scribble",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Observation window mullion",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Observation window mullion.008",
+      "reason": "structural"
+    },
+    {
+      "name": "Outer safety rim",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.008",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.009",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.010",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.011",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.012",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.013",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.014",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.015",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.016",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.017",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.018",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.019",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.020",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.021",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.022",
+      "reason": "structural"
+    },
+    {
+      "name": "Radiating deck seam.023",
+      "reason": "structural"
+    },
+    {
+      "name": "Scope telemetry text",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Structural lower hull",
+      "reason": "structural"
+    },
+    {
+      "name": "Table coaster",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Tiny note mark",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Tiny note mark.001",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Tiny note mark.002",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Tiny note mark.003",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Tiny note mark.004",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Tycho dock label",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "Tycho eye",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Tycho eye.001",
+      "reason": "sub-resolution-microdetail"
+    },
+    {
+      "name": "Welcome text",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Window sill.007",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown.001",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown.002",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown.003",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown.004",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown.005",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown.006",
+      "reason": "structural"
+    },
+    {
+      "name": "Window upper crown.007",
+      "reason": "structural"
+    }
+  ],
+  "glbSha256": "2288a21ffb6bf7d21a672ac6c62083bfe1302d17afa8eba3b2666becfb6ecbfe",
+  "materialBatches": 19,
+  "minRemoteSizeM": 0.12,
+  "room": "observatory",
+  "selected": [
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -0.019999980926513672,
+        1.915000081062317,
+        -4.920000076293945
+      ],
+      "min": [
+        -1.2799999713897705,
+        1.4850000143051147,
+        -6.180000305175781
+      ],
+      "name": "Altitude turret"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        -4.37000036239624,
+        1.6899999380111694,
+        -2.245000123977661
+      ],
+      "min": [
+        -7.230000019073486,
+        0.8700000047683716,
+        -2.5350000858306885
+      ],
+      "name": "Bench back cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Blue accent",
+      "max": [
+        -0.19999992847442627,
+        3.212728261947632,
+        -6.7318434715271
+      ],
+      "min": [
+        -1.100000023841858,
+        2.4205667972564697,
+        -7.220677852630615
+      ],
+      "name": "Blue aperture lens"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.539999961853027,
+        1.7699999809265137,
+        -1.46999990940094
+      ],
+      "min": [
+        6.359999656677246,
+        1.25,
+        -1.649999976158142
+      ],
+      "name": "CI monitor arm"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.779999732971191,
+        1.2549999952316284,
+        -1.1950000524520874
+      ],
+      "min": [
+        6.119999885559082,
+        1.1450001001358032,
+        -1.7050000429153442
+      ],
+      "name": "CI monitor base"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        7.149999618530273,
+        2.320000171661377,
+        -1.5174999237060547
+      ],
+      "min": [
+        5.75,
+        1.5600000619888306,
+        -1.5425000190734863
+      ],
+      "name": "CI monitor glass"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.229999542236328,
+        2.4049999713897705,
+        -1.5449999570846558
+      ],
+      "min": [
+        5.670000076293945,
+        1.475000023841858,
+        -1.715000033378601
+      ],
+      "name": "CI monitor housing"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        4.490726947784424,
+        1.3799999952316284,
+        -6.238289833068848
+      ],
+      "min": [
+        3.709272861480713,
+        0.0,
+        -7.061710357666016
+      ],
+      "name": "Cargo locker"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        5.25072717666626,
+        1.3799999952316284,
+        -5.888289928436279
+      ],
+      "min": [
+        4.469273090362549,
+        0.0,
+        -6.711710453033447
+      ],
+      "name": "Cargo locker.001"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        6.0107269287109375,
+        1.3799999952316284,
+        -5.538289546966553
+      ],
+      "min": [
+        5.229272842407227,
+        0.0,
+        -6.361710071563721
+      ],
+      "name": "Cargo locker.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.534999847412109,
+        1.0,
+        -0.4349999725818634
+      ],
+      "min": [
+        4.364999771118164,
+        0.0,
+        -0.6049999594688416
+      ],
+      "name": "Desk leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.534999847412109,
+        1.0,
+        -1.5649999380111694
+      ],
+      "min": [
+        4.364999771118164,
+        0.0,
+        -1.7350000143051147
+      ],
+      "name": "Desk leg.001"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.235000133514404,
+        1.0,
+        -0.4349999725818634
+      ],
+      "min": [
+        7.065000057220459,
+        0.0,
+        -0.6049999594688416
+      ],
+      "name": "Desk leg.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.235000133514404,
+        1.0,
+        -1.5649999380111694
+      ],
+      "min": [
+        7.065000057220459,
+        0.0,
+        -1.7350000143051147
+      ],
+      "name": "Desk leg.003"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        7.0,
+        0.38100001215934753,
+        -0.3425000011920929
+      ],
+      "min": [
+        6.720000267028809,
+        0.33900001645088196,
+        -0.3775000274181366
+      ],
+      "name": "Drawer pull"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        7.0,
+        0.6210000514984131,
+        -0.3425000011920929
+      ],
+      "min": [
+        6.720000267028809,
+        0.5789999961853027,
+        -0.3775000274181366
+      ],
+      "name": "Drawer pull.001"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        7.0,
+        0.8610000014305115,
+        -0.3425000011920929
+      ],
+      "min": [
+        6.720000267028809,
+        0.8189999461174011,
+        -0.3775000274181366
+      ],
+      "name": "Drawer pull.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.220000267028809,
+        0.1599999964237213,
+        1.1200000047683716
+      ],
+      "min": [
+        5.380000114440918,
+        0.05999999865889549,
+        0.2800000011920929
+      ],
+      "name": "Engineer stool base"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.260000228881836,
+        0.8700000047683716,
+        1.159999966621399
+      ],
+      "min": [
+        5.340000152587891,
+        0.6699999570846558,
+        0.23999997973442078
+      ],
+      "name": "Engineer stool seat"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        5.890000343322754,
+        0.7250000238418579,
+        0.7899999618530273
+      ],
+      "min": [
+        5.710000038146973,
+        0.07500001788139343,
+        0.6100000143051147
+      ],
+      "name": "Engineer stool support"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.190000057220459,
+        0.15000000596046448,
+        -1.8400001525878906
+      ],
+      "min": [
+        -7.809999942779541,
+        0.009999997913837433,
+        -2.4600000381469727
+      ],
+      "name": "Floor lamp base"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        4.774999618530273,
+        1.815000057220459,
+        -1.4399999380111694
+      ],
+      "min": [
+        4.625,
+        1.1649999618530273,
+        -1.600000023841858
+      ],
+      "name": "Kanban board stand"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        5.585000038146973,
+        2.319999933242798,
+        -1.5
+      ],
+      "min": [
+        4.154999732971191,
+        1.5199999809265137,
+        -1.6400001049041748
+      ],
+      "name": "Kanban panel"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.534999847412109,
+        2.2799999713897705,
+        -1.4735000133514404
+      ],
+      "min": [
+        4.204999923706055,
+        1.559999942779541,
+        -1.494499921798706
+      ],
+      "name": "Kanban panel backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.849999904632568,
+        1.209999918937683,
+        -0.7649999856948853
+      ],
+      "min": [
+        5.910000324249268,
+        1.149999976158142,
+        -1.034999966621399
+      ],
+      "name": "Keyboard"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -7.440000057220459,
+        2.25,
+        -2.0900001525878906
+      ],
+      "min": [
+        -7.559999942779541,
+        0.04999995231628418,
+        -2.2100000381469727
+      ],
+      "name": "Lamp stem"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -0.2999999225139618,
+        3.1534509658813477,
+        -6.789265155792236
+      ],
+      "min": [
+        -1.0,
+        2.510425090789795,
+        -7.214877605438232
+      ],
+      "name": "Lens inner ring"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.350554943084717,
+        1.2799999713897705,
+        -6.220393180847168
+      ],
+      "min": [
+        3.84944486618042,
+        0.25999999046325684,
+        -6.339607238769531
+      ],
+      "name": "Locker door pane"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.110555171966553,
+        1.2799999713897705,
+        -5.870392799377441
+      ],
+      "min": [
+        4.609445095062256,
+        0.25999999046325684,
+        -5.989606857299805
+      ],
+      "name": "Locker door pane.001"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        5.8705549240112305,
+        1.2799999713897705,
+        -5.520392894744873
+      ],
+      "min": [
+        5.369444847106934,
+        0.25999999046325684,
+        -5.639606952667236
+      ],
+      "name": "Locker door pane.002"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        4.264999866485596,
+        0.8600000143051147,
+        -6.227499961853027
+      ],
+      "min": [
+        4.214999675750732,
+        0.6399999856948853,
+        -6.272500038146973
+      ],
+      "name": "Locker handle"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        5.025000095367432,
+        0.8600000143051147,
+        -5.877500057220459
+      ],
+      "min": [
+        4.974999904632568,
+        0.6399999856948853,
+        -5.922500133514404
+      ],
+      "name": "Locker handle.001"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        5.785000324249268,
+        0.8600000143051147,
+        -5.527500152587891
+      ],
+      "min": [
+        5.735000133514404,
+        0.6399999856948853,
+        -5.572500228881836
+      ],
+      "name": "Locker handle.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.400000095367432,
+        0.6100000143051147,
+        -1.5099999904632568
+      ],
+      "min": [
+        -7.200000286102295,
+        0.1900000125169754,
+        -2.450000047683716
+      ],
+      "name": "Lounge bench base"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -4.37000036239624,
+        0.8899999856948853,
+        -1.4600000381469727
+      ],
+      "min": [
+        -7.230000019073486,
+        0.6100000143051147,
+        -2.5
+      ],
+      "name": "Lounge bench seat"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -6.482547283172607,
+        1.3249999284744263,
+        -1.850250244140625
+      ],
+      "min": [
+        -7.117453098297119,
+        0.7749999761581421,
+        -2.1897497177124023
+      ],
+      "name": "Lounge pillow"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -5.482547283172607,
+        1.3249999284744263,
+        -1.850250244140625
+      ],
+      "min": [
+        -6.117453098297119,
+        0.7749999761581421,
+        -2.1897497177124023
+      ],
+      "name": "Lounge pillow.001"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -4.482547283172607,
+        1.3249999284744263,
+        -1.850250244140625
+      ],
+      "min": [
+        -5.117453098297119,
+        0.7749999761581421,
+        -2.1897497177124023
+      ],
+      "name": "Lounge pillow.002"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.549999713897705,
+        0.4050000011920929,
+        -0.0
+      ],
+      "min": [
+        -5.849999904632568,
+        0.05500000715255737,
+        -0.30000001192092896
+      ],
+      "name": "Lounge table leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -5.029999732971191,
+        0.5400000214576721,
+        0.5199999809265137
+      ],
+      "min": [
+        -6.369999885559082,
+        0.4000000059604645,
+        -0.8200000524520874
+      ],
+      "name": "Low lounge table"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -7.484780788421631,
+        1.0265291929244995,
+        -3.836440086364746
+      ],
+      "min": [
+        -7.735219478607178,
+        0.3734707534313202,
+        -4.363559722900391
+      ],
+      "name": "Low poly succulent leaf"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -7.442094802856445,
+        1.1112953424453735,
+        -4.065750598907471
+      ],
+      "min": [
+        -7.967905044555664,
+        0.40870457887649536,
+        -4.463339328765869
+      ],
+      "name": "Low poly succulent leaf.001"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -7.632094860076904,
+        1.0512953996658325,
+        -4.065750598907471
+      ],
+      "min": [
+        -8.157904624938965,
+        0.34870457649230957,
+        -4.463339328765869
+      ],
+      "name": "Low poly succulent leaf.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -7.864780426025391,
+        1.08652925491333,
+        -3.836440086364746
+      ],
+      "min": [
+        -8.115219116210938,
+        0.433470755815506,
+        -4.363559722900391
+      ],
+      "name": "Low poly succulent leaf.003"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -7.632094860076904,
+        1.0512953996658325,
+        -3.7366607189178467
+      ],
+      "min": [
+        -8.157904624938965,
+        0.34870457649230957,
+        -4.134249687194824
+      ],
+      "name": "Low poly succulent leaf.004"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -7.442094802856445,
+        1.1112953424453735,
+        -3.7366607189178467
+      ],
+      "min": [
+        -7.967905044555664,
+        0.40870457887649536,
+        -4.134249687194824
+      ],
+      "name": "Low poly succulent leaf.005"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.415219306945801,
+        1.0265291929244995,
+        -4.336440086364746
+      ],
+      "min": [
+        7.164780616760254,
+        0.3734707534313202,
+        -4.863559722900391
+      ],
+      "name": "Low poly succulent leaf.006"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.457905292510986,
+        1.1112953424453735,
+        -4.565750598907471
+      ],
+      "min": [
+        6.932095050811768,
+        0.40870457887649536,
+        -4.963339328765869
+      ],
+      "name": "Low poly succulent leaf.007"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.267905235290527,
+        1.0512953996658325,
+        -4.565750598907471
+      ],
+      "min": [
+        6.742094993591309,
+        0.34870457649230957,
+        -4.963339328765869
+      ],
+      "name": "Low poly succulent leaf.008"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.035219192504883,
+        1.08652925491333,
+        -4.336440086364746
+      ],
+      "min": [
+        6.784780502319336,
+        0.433470755815506,
+        -4.863559722900391
+      ],
+      "name": "Low poly succulent leaf.009"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.267905235290527,
+        1.0512953996658325,
+        -4.236660957336426
+      ],
+      "min": [
+        6.742094993591309,
+        0.34870457649230957,
+        -4.634249687194824
+      ],
+      "name": "Low poly succulent leaf.010"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.457905292510986,
+        1.1112953424453735,
+        -4.236660957336426
+      ],
+      "min": [
+        6.932095050811768,
+        0.40870457887649536,
+        -4.634249687194824
+      ],
+      "name": "Low poly succulent leaf.011"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -5.8847808837890625,
+        1.0265291929244995,
+        3.0635597705841064
+      ],
+      "min": [
+        -6.135219573974609,
+        0.3734707534313202,
+        2.536440134048462
+      ],
+      "name": "Low poly succulent leaf.012"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -5.842094898223877,
+        1.1112953424453735,
+        2.834249496459961
+      ],
+      "min": [
+        -6.367905139923096,
+        0.40870457887649536,
+        2.4366607666015625
+      ],
+      "name": "Low poly succulent leaf.013"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -6.032094955444336,
+        1.0512953996658325,
+        2.834249496459961
+      ],
+      "min": [
+        -6.557905197143555,
+        0.34870457649230957,
+        2.4366607666015625
+      ],
+      "name": "Low poly succulent leaf.014"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -6.264780521392822,
+        1.08652925491333,
+        3.0635597705841064
+      ],
+      "min": [
+        -6.515219211578369,
+        0.433470755815506,
+        2.536440134048462
+      ],
+      "name": "Low poly succulent leaf.015"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -6.032094955444336,
+        1.0512953996658325,
+        3.163339138031006
+      ],
+      "min": [
+        -6.557905197143555,
+        0.34870457649230957,
+        2.7657504081726074
+      ],
+      "name": "Low poly succulent leaf.016"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -5.842094898223877,
+        1.1112953424453735,
+        3.163339138031006
+      ],
+      "min": [
+        -6.367905139923096,
+        0.40870457887649536,
+        2.7657504081726074
+      ],
+      "name": "Low poly succulent leaf.017"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.015219211578369,
+        1.0265291929244995,
+        2.963559865951538
+      ],
+      "min": [
+        6.764780521392822,
+        0.3734707534313202,
+        2.4364402294158936
+      ],
+      "name": "Low poly succulent leaf.018"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.057905197143555,
+        1.1112953424453735,
+        2.7342495918273926
+      ],
+      "min": [
+        6.532094955444336,
+        0.40870457887649536,
+        2.336660861968994
+      ],
+      "name": "Low poly succulent leaf.019"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        6.867905139923096,
+        1.0512953996658325,
+        2.7342495918273926
+      ],
+      "min": [
+        6.342094898223877,
+        0.34870457649230957,
+        2.336660861968994
+      ],
+      "name": "Low poly succulent leaf.020"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        6.635219573974609,
+        1.08652925491333,
+        2.963559865951538
+      ],
+      "min": [
+        6.3847808837890625,
+        0.433470755815506,
+        2.4364402294158936
+      ],
+      "name": "Low poly succulent leaf.021"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        6.867905139923096,
+        1.0512953996658325,
+        3.0633392333984375
+      ],
+      "min": [
+        6.342094898223877,
+        0.34870457649230957,
+        2.665750503540039
+      ],
+      "name": "Low poly succulent leaf.022"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        7.057905197143555,
+        1.1112953424453735,
+        3.0633392333984375
+      ],
+      "min": [
+        6.532094955444336,
+        0.40870457887649536,
+        2.665750503540039
+      ],
+      "name": "Low poly succulent leaf.023"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain note cards",
+      "max": [
+        5.084167003631592,
+        1.2074999809265137,
+        -0.28951969742774963
+      ],
+      "min": [
+        4.515833377838135,
+        1.1524999141693115,
+        -0.9904803037643433
+      ],
+      "name": "Notebook"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -0.06999989598989487,
+        3.3105580806732178,
+        -6.396722316741943
+      ],
+      "min": [
+        -1.2300000190734863,
+        2.149441957473755,
+        -7.263277530670166
+      ],
+      "name": "Optical aperture rim"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -0.5199999809265137,
+        1.3879703283309937,
+        -4.1375250816345215
+      ],
+      "min": [
+        -0.7799999713897705,
+        1.062339186668396,
+        -4.4421162605285645
+      ],
+      "name": "Rear eyepiece"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -0.37999990582466125,
+        1.686812162399292,
+        -4.160808086395264
+      ],
+      "min": [
+        -0.9200000166893005,
+        0.9979550838470459,
+        -4.814598560333252
+      ],
+      "name": "Rear focuser"
+    },
+    {
+      "layer": "Core",
+      "material": "Instrument display",
+      "max": [
+        2.809999942779541,
+        1.3600000143051147,
+        -5.355000019073486
+      ],
+      "min": [
+        1.590000033378601,
+        0.8400000333786011,
+        -5.50499963760376
+      ],
+      "name": "Scope HUD"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        2.825000047683716,
+        0.800000011920929,
+        -4.849999904632568
+      ],
+      "min": [
+        1.5750000476837158,
+        0.0,
+        -5.650000095367432
+      ],
+      "name": "Scope console base"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        2.950000047683716,
+        0.9200000166893005,
+        -4.764999866485596
+      ],
+      "min": [
+        1.4500000476837158,
+        0.7800000309944153,
+        -5.735000133514404
+      ],
+      "name": "Scope console desk"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -0.10000000894069672,
+        1.7200000286102295,
+        -5.420000076293945
+      ],
+      "min": [
+        -1.2000000476837158,
+        1.4600000381469727,
+        -5.680000305175781
+      ],
+      "name": "Scope declination support"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        1.8600000143051147,
+        0.9674999713897705,
+        -4.965000152587891
+      ],
+      "min": [
+        1.6799999475479126,
+        0.9325000047683716,
+        -5.114999771118164
+      ],
+      "name": "Scope toggle"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        2.2200000286102295,
+        0.9674999713897705,
+        -4.965000152587891
+      ],
+      "min": [
+        2.0400002002716064,
+        0.9325000047683716,
+        -5.114999771118164
+      ],
+      "name": "Scope toggle.001"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        2.5799999237060547,
+        0.9674999713897705,
+        -4.965000152587891
+      ],
+      "min": [
+        2.4000000953674316,
+        0.9325000047683716,
+        -5.114999771118164
+      ],
+      "name": "Scope toggle.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.4766411781311035,
+        0.5049999952316284,
+        -3.759999990463257
+      ],
+      "min": [
+        -8.123359680175781,
+        0.45499998331069946,
+        -4.440000057220459
+      ],
+      "name": "Soil"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.423358917236328,
+        0.5049999952316284,
+        -4.259999752044678
+      ],
+      "min": [
+        6.776640892028809,
+        0.45499998331069946,
+        -4.940000057220459
+      ],
+      "name": "Soil.001"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -5.876640796661377,
+        0.5049999952316284,
+        3.1399998664855957
+      ],
+      "min": [
+        -6.5233588218688965,
+        0.45499998331069946,
+        2.4600000381469727
+      ],
+      "name": "Soil.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        7.0233588218688965,
+        0.5049999952316284,
+        3.0399999618530273
+      ],
+      "min": [
+        6.376640796661377,
+        0.45499998331069946,
+        2.3600001335144043
+      ],
+      "name": "Soil.003"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        1.0299999713897705,
+        0.25999999046325684,
+        -3.8700003623962402
+      ],
+      "min": [
+        -2.3299999237060547,
+        0.0,
+        -7.230000019073486
+      ],
+      "name": "Telescope circular equipment plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -0.21999996900558472,
+        1.6399998664855957,
+        -5.12000036239624
+      ],
+      "min": [
+        -1.0799999237060547,
+        0.4599999785423279,
+        -5.980000019073486
+      ],
+      "name": "Telescope pedestal"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        0.9049999713897705,
+        0.2953108847141266,
+        -3.9950003623962402
+      ],
+      "min": [
+        -2.2049999237060547,
+        0.23468910157680511,
+        -7.105000019073486
+      ],
+      "name": "Telescope plinth cyan rim"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -0.17999979853630066,
+        3.1343681812286377,
+        -4.48044490814209
+      ],
+      "min": [
+        -1.1200001239776611,
+        1.0756319761276245,
+        -7.069554328918457
+      ],
+      "name": "Telescope porcelain main optical tube"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        0.11000001430511475,
+        0.5550000071525574,
+        -4.789999961853027
+      ],
+      "min": [
+        -1.409999966621399,
+        0.24500000476837158,
+        -6.310000419616699
+      ],
+      "name": "Telescope rotating base"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -7.4257731437683105,
+        0.49000000953674316,
+        -3.7429165840148926
+      ],
+      "min": [
+        -8.174226760864258,
+        0.0,
+        -4.480000019073486
+      ],
+      "name": "Terracotta planter"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        7.474226951599121,
+        0.49000000953674316,
+        -4.242916584014893
+      ],
+      "min": [
+        6.725772857666016,
+        0.0,
+        -4.980000019073486
+      ],
+      "name": "Terracotta planter.001"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -5.825772762298584,
+        0.49000000953674316,
+        3.157083034515381
+      ],
+      "min": [
+        -6.5742268562316895,
+        0.0,
+        2.4200000762939453
+      ],
+      "name": "Terracotta planter.002"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        7.0742268562316895,
+        0.49000000953674316,
+        3.0570831298828125
+      ],
+      "min": [
+        6.325772762298584,
+        0.0,
+        2.320000171661377
+      ],
+      "name": "Terracotta planter.003"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -5.694011688232422,
+        0.7000000476837158,
+        0.009999990463256836
+      ],
+      "min": [
+        -6.005988121032715,
+        0.5199999809265137,
+        -0.3100000023841858
+      ],
+      "name": "Tiny cocoa mug"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        -5.555000305175781,
+        0.7350000143051147,
+        -0.12834936380386353
+      ],
+      "min": [
+        -5.784999847412109,
+        0.5049999952316284,
+        -0.17165064811706543
+      ],
+      "name": "Tiny mug handle"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -0.12999992072582245,
+        2.508209705352783,
+        -5.289130210876465
+      ],
+      "min": [
+        -1.1700000762939453,
+        1.5267901420593262,
+        -5.9654693603515625
+      ],
+      "name": "Tube mounting band"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -3.719477415084839,
+        1.0642765760421753,
+        3.2250001430511475
+      ],
+      "min": [
+        -3.920522928237915,
+        0.8057233095169067,
+        3.174999952316284
+      ],
+      "name": "Tycho antenna"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -3.6818623542785645,
+        1.125,
+        3.255291700363159
+      ],
+      "min": [
+        -3.798137664794922,
+        0.9949999451637268,
+        3.1447083950042725
+      ],
+      "name": "Tycho antenna light"
+    },
+    {
+      "layer": "Core",
+      "material": "Mint status light",
+      "max": [
+        -3.184999942779541,
+        0.19031088054180145,
+        3.9149999618530273
+      ],
+      "min": [
+        -4.615000247955322,
+        0.12968911230564117,
+        2.4850001335144043
+      ],
+      "name": "Tycho docking glow"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -3.1100001335144043,
+        0.15000000596046448,
+        3.990000009536743
+      ],
+      "min": [
+        -4.690000057220459,
+        0.0,
+        2.4100000858306885
+      ],
+      "name": "Tycho docking pad"
+    },
+    {
+      "layer": "Core",
+      "material": "Porcelain shell",
+      "max": [
+        -3.4910452365875244,
+        0.9099999666213989,
+        3.569999933242798
+      ],
+      "min": [
+        -4.308955192565918,
+        0.07000002264976501,
+        2.830000162124634
+      ],
+      "name": "Tycho rover body"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.235000133514404,
+        0.5057377815246582,
+        3.370000123977661
+      ],
+      "min": [
+        -4.365000247955322,
+        0.17426225543022156,
+        3.0299999713897705
+      ],
+      "name": "Tycho rover wheel"
+    },
+    {
+      "layer": "Detail",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -3.434999942779541,
+        0.5057377815246582,
+        3.370000123977661
+      ],
+      "min": [
+        -3.565000057220459,
+        0.17426225543022156,
+        3.0299999713897705
+      ],
+      "name": "Tycho rover wheel.001"
+    },
+    {
+      "layer": "Detail",
+      "material": "Instrument display",
+      "max": [
+        -3.6051721572875977,
+        0.7599999904632568,
+        3.609999895095825
+      ],
+      "min": [
+        -4.194828033447266,
+        0.36000001430511475,
+        3.3500001430511475
+      ],
+      "name": "Tycho tinted face"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        7.400000095367432,
+        1.1449999809265137,
+        -0.125
+      ],
+      "min": [
+        4.200000286102295,
+        0.934999942779541,
+        -1.875
+      ],
+      "name": "Walnut workbench"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -7.039999961853027,
+        2.4000000953674316,
+        -1.690000057220459
+      ],
+      "min": [
+        -7.960000038146973,
+        2.0,
+        -2.6100001335144043
+      ],
+      "name": "Warm lamp shade"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        7.184999942779541,
+        0.9750000238418579,
+        -0.3799999952316284
+      ],
+      "min": [
+        6.535000324249268,
+        0.2250000238418579,
+        -1.600000023841858
+      ],
+      "name": "Workbench underdrawer"
+    }
+  ],
+  "sourceObjects": 321,
+  "sourceSha256": "c1e12364fdb8a95da8f318dd24554355f2b9d3c5c6454c6eb5351752f9cefc35",
+  "triangles": {
+    "Core": 4736,
+    "Detail": 1052
+  }
+}

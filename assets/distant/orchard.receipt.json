@@ -1,0 +1,2603 @@
+{
+  "bytes": 541360,
+  "coreSizeM": 0.6,
+  "excluded": [
+    {
+      "name": "001_Deck top floor",
+      "reason": "structural"
+    },
+    {
+      "name": "002_Deck top navy",
+      "reason": "structural"
+    },
+    {
+      "name": "003_Deck top steel",
+      "reason": "structural"
+    },
+    {
+      "name": "004_Deck structural slab",
+      "reason": "structural"
+    },
+    {
+      "name": "005_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "006_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "007_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "008_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "009_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "010_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "011_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "012_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "013_Low perimeter wall",
+      "reason": "structural"
+    },
+    {
+      "name": "014_Rail cap",
+      "reason": "structural"
+    },
+    {
+      "name": "015_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "016_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "017_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "018_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "019_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "020_Low rail status bolt",
+      "reason": "structural"
+    },
+    {
+      "name": "021_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "022_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "023_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "024_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "025_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "026_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "027_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "028_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "029_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "030_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "031_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "032_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "033_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "034_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "035_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "036_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "037_Rear frame column",
+      "reason": "structural"
+    },
+    {
+      "name": "038_Rear frame collar",
+      "reason": "structural"
+    },
+    {
+      "name": "039_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "040_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "041_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "042_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "043_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "044_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "045_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "046_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "047_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "048_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "049_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "050_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "051_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "052_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "053_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "054_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "055_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "056_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "057_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "058_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "059_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "060_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "061_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "062_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "063_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "064_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "065_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "066_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "067_Rear crown beam",
+      "reason": "structural"
+    },
+    {
+      "name": "068_Rear crown light",
+      "reason": "structural"
+    },
+    {
+      "name": "069_Rear lower bay panel",
+      "reason": "structural"
+    },
+    {
+      "name": "070_Rear sill",
+      "reason": "structural"
+    },
+    {
+      "name": "071_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "072_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "073_South cutaway corner pillar",
+      "reason": "structural"
+    },
+    {
+      "name": "074_South navigation light",
+      "reason": "structural"
+    },
+    {
+      "name": "075_Room name header",
+      "reason": "structural"
+    },
+    {
+      "name": "076_Room name",
+      "reason": "structural"
+    },
+    {
+      "name": "113_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "176_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "212_Placard lettering",
+      "reason": "decorative-label"
+    },
+    {
+      "name": "231_Placard lettering",
+      "reason": "decorative-label"
+    }
+  ],
+  "glbSha256": "3c90ebff4d60fa98e135014382bdc0a55231e3e46b83bdea6c39c101783891cc",
+  "materialBatches": 14,
+  "minRemoteSizeM": 0.12,
+  "room": "orchard",
+  "selected": [
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.6500000953674316,
+        0.6800000071525574,
+        -3.950000047683716
+      ],
+      "min": [
+        -9.350000381469727,
+        0.0,
+        -7.550000190734863
+      ],
+      "name": "077_Orchard raised trough shell"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -3.7149999141693115,
+        0.7249999642372131,
+        -4.014999866485596
+      ],
+      "min": [
+        -9.28499984741211,
+        0.675000011920929,
+        -7.485000133514404
+      ],
+      "name": "078_Orchard raised trough soil"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.630000114440918,
+        0.7100000381469727,
+        -3.929999828338623
+      ],
+      "min": [
+        -9.369999885559082,
+        0.6100000143051147,
+        -7.570000171661377
+      ],
+      "name": "079_Orchard raised trough rim"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -7.728835105895996,
+        2.74399995803833,
+        -5.622600078582764
+      ],
+      "min": [
+        -7.971164703369141,
+        0.2940000295639038,
+        -5.877399921417236
+      ],
+      "name": "080_Orchard trunk"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -7.03097677230835,
+        2.8407278060913086,
+        -5.3711347579956055
+      ],
+      "min": [
+        -7.928858280181885,
+        1.8142719268798828,
+        -5.8388261795043945
+      ],
+      "name": "081_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -6.420127868652344,
+        3.459399938583374,
+        -4.7935614585876465
+      ],
+      "min": [
+        -7.799542427062988,
+        2.1266000270843506,
+        -6.12636137008667
+      ],
+      "name": "082_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -7.004650592803955,
+        2.4891998767852783,
+        -5.0071258544921875
+      ],
+      "min": [
+        -7.215019702911377,
+        2.253999948501587,
+        -5.207196235656738
+      ],
+      "name": "083_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -7.759423732757568,
+        2.8392586708068848,
+        -4.981523513793945
+      ],
+      "min": [
+        -8.253512382507324,
+        1.8157410621643066,
+        -5.832469940185547
+      ],
+      "name": "084_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -7.473228931427002,
+        3.459399938583374,
+        -4.397593975067139
+      ],
+      "min": [
+        -8.852643013000488,
+        2.1266000270843506,
+        -5.730393886566162
+      ],
+      "name": "085_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -8.057751655578613,
+        2.4891998767852783,
+        -4.61115837097168
+      ],
+      "min": [
+        -8.268120765686035,
+        2.253999948501587,
+        -4.8112287521362305
+      ],
+      "name": "086_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -7.771141529083252,
+        2.8407278060913086,
+        -5.661173343658447
+      ],
+      "min": [
+        -8.669022560119629,
+        1.8142719268798828,
+        -6.128865718841553
+      ],
+      "name": "087_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -7.90045690536499,
+        3.459399938583374,
+        -5.37363862991333
+      ],
+      "min": [
+        -9.279870986938477,
+        2.1266000270843506,
+        -6.7064385414123535
+      ],
+      "name": "088_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -8.484979629516602,
+        2.4891998767852783,
+        -5.587203502655029
+      ],
+      "min": [
+        -8.695348739624023,
+        2.253999948501587,
+        -5.78727388381958
+      ],
+      "name": "089_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -7.4464874267578125,
+        2.8392586708068848,
+        -5.667530059814453
+      ],
+      "min": [
+        -7.940576553344727,
+        1.8157410621643066,
+        -6.518476486206055
+      ],
+      "name": "090_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -6.84735631942749,
+        3.459399938583374,
+        -5.769606113433838
+      ],
+      "min": [
+        -8.226770401000977,
+        2.1266000270843506,
+        -7.102406024932861
+      ],
+      "name": "091_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -7.431879043579102,
+        2.4891998767852783,
+        -5.983170986175537
+      ],
+      "min": [
+        -7.642248153686523,
+        2.253999948501587,
+        -6.183241367340088
+      ],
+      "name": "092_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -7.067089080810547,
+        3.7239999771118164,
+        -4.946400165557861
+      ],
+      "min": [
+        -8.63291072845459,
+        2.410799980163574,
+        -6.553599834442139
+      ],
+      "name": "093_Canopy crown"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -5.028835296630859,
+        2.74399995803833,
+        -5.622600078582764
+      ],
+      "min": [
+        -5.271164894104004,
+        0.2940000295639038,
+        -5.877399921417236
+      ],
+      "name": "094_Orchard trunk"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -4.330976963043213,
+        2.8407278060913086,
+        -5.3711347579956055
+      ],
+      "min": [
+        -5.228858470916748,
+        1.8142719268798828,
+        -5.8388261795043945
+      ],
+      "name": "095_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -3.720128059387207,
+        3.459399938583374,
+        -4.7935614585876465
+      ],
+      "min": [
+        -5.099542617797852,
+        2.1266000270843506,
+        -6.12636137008667
+      ],
+      "name": "096_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -4.304650783538818,
+        2.4891998767852783,
+        -5.0071258544921875
+      ],
+      "min": [
+        -4.51501989364624,
+        2.253999948501587,
+        -5.207196235656738
+      ],
+      "name": "097_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -5.059423923492432,
+        2.8392586708068848,
+        -4.981523513793945
+      ],
+      "min": [
+        -5.553512096405029,
+        1.8157410621643066,
+        -5.832469940185547
+      ],
+      "name": "098_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -4.773229122161865,
+        3.459399938583374,
+        -4.397593975067139
+      ],
+      "min": [
+        -6.15264368057251,
+        2.1266000270843506,
+        -5.730393886566162
+      ],
+      "name": "099_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -5.357751846313477,
+        2.4891998767852783,
+        -4.61115837097168
+      ],
+      "min": [
+        -5.568120956420898,
+        2.253999948501587,
+        -4.8112287521362305
+      ],
+      "name": "100_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -5.071141719818115,
+        2.8407278060913086,
+        -5.661173343658447
+      ],
+      "min": [
+        -5.96902322769165,
+        1.8142719268798828,
+        -6.128865718841553
+      ],
+      "name": "101_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        -5.200457572937012,
+        3.459399938583374,
+        -5.37363862991333
+      ],
+      "min": [
+        -6.579872131347656,
+        2.1266000270843506,
+        -6.7064385414123535
+      ],
+      "name": "102_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -5.784980297088623,
+        2.4891998767852783,
+        -5.587203502655029
+      ],
+      "min": [
+        -5.995349407196045,
+        2.253999948501587,
+        -5.78727388381958
+      ],
+      "name": "103_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -4.746487140655518,
+        2.8392586708068848,
+        -5.667530059814453
+      ],
+      "min": [
+        -5.240576267242432,
+        1.815740942955017,
+        -6.518476486206055
+      ],
+      "name": "104_Branch"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -4.147356033325195,
+        3.459399938583374,
+        -5.769606113433838
+      ],
+      "min": [
+        -5.52677059173584,
+        2.1266000270843506,
+        -7.102406024932861
+      ],
+      "name": "105_Leaf canopy"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -4.731878757476807,
+        2.4891998767852783,
+        -5.983170986175537
+      ],
+      "min": [
+        -4.9422478675842285,
+        2.253999948501587,
+        -6.183241367340088
+      ],
+      "name": "106_Orchard fruit"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        -4.36708927154541,
+        3.7239999771118164,
+        -4.946400165557861
+      ],
+      "min": [
+        -5.932910919189453,
+        2.410799980163574,
+        -6.553599834442139
+      ],
+      "name": "107_Canopy crown"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -9.050000190734863,
+        3.7100000381469727,
+        -7.029999732971191
+      ],
+      "min": [
+        -9.1899995803833,
+        0.7100000381469727,
+        -7.170000076293945
+      ],
+      "name": "108_Grow-light support"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.81000018119812,
+        3.7100000381469727,
+        -7.029999732971191
+      ],
+      "min": [
+        -3.950000047683716,
+        0.7100000381469727,
+        -7.170000076293945
+      ],
+      "name": "109_Grow-light support"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        -3.7750000953674316,
+        3.745000123977661,
+        -6.949999809265137
+      ],
+      "min": [
+        -9.225000381469727,
+        3.5950000286102295,
+        -7.25
+      ],
+      "name": "110_Orchard light canopy"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        -3.9000000953674316,
+        3.5950000286102295,
+        -6.989999771118164
+      ],
+      "min": [
+        -9.100000381469727,
+        3.5249998569488525,
+        -7.170000076293945
+      ],
+      "name": "111_Warm grow strip"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.215000033378601,
+        -3.31499981880188
+      ],
+      "min": [
+        -8.899999618530273,
+        0.7849999666213989,
+        -3.4049999713897705
+      ],
+      "name": "112_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        3.9144999980926514,
+        2.8499999046325684,
+        -5.875
+      ],
+      "min": [
+        3.7745001316070557,
+        0.0,
+        -7.225000381469727
+      ],
+      "name": "114_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.225500106811523,
+        2.8499999046325684,
+        -5.875
+      ],
+      "min": [
+        9.085500717163086,
+        0.0,
+        -7.225000381469727
+      ],
+      "name": "115_Shelf upright"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        0.25999999046325684,
+        -5.895000457763672
+      ],
+      "min": [
+        3.674999952316284,
+        0.14000000059604645,
+        -7.204999923706055
+      ],
+      "name": "116_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        1.0859999656677246,
+        -5.895000457763672
+      ],
+      "min": [
+        3.674999952316284,
+        0.9660000205039978,
+        -7.204999923706055
+      ],
+      "name": "117_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        1.997999906539917,
+        -5.895000457763672
+      ],
+      "min": [
+        3.674999952316284,
+        1.878000020980835,
+        -7.204999923706055
+      ],
+      "name": "118_Shelf deck"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        9.324999809265137,
+        2.809999942779541,
+        -5.895000457763672
+      ],
+      "min": [
+        3.674999952316284,
+        2.690000057220459,
+        -7.204999923706055
+      ],
+      "name": "119_Shelf deck"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        4.590000152587891,
+        0.7899999618530273,
+        -6.309999942779541
+      ],
+      "min": [
+        4.210000038146973,
+        0.3499999940395355,
+        -6.690000057220459
+      ],
+      "name": "120_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        4.605000019073486,
+        0.8450000286102295,
+        -6.295000076293945
+      ],
+      "min": [
+        4.195000171661377,
+        0.7749999761581421,
+        -6.704999923706055
+      ],
+      "name": "121_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.289999961853027,
+        0.7899999618530273,
+        -6.309999942779541
+      ],
+      "min": [
+        4.909999847412109,
+        0.3499999940395355,
+        -6.690000057220459
+      ],
+      "name": "122_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        5.304999828338623,
+        0.8450000286102295,
+        -6.295000076293945
+      ],
+      "min": [
+        4.894999980926514,
+        0.7749999761581421,
+        -6.704999923706055
+      ],
+      "name": "123_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.990000247955322,
+        0.7899999618530273,
+        -6.309999942779541
+      ],
+      "min": [
+        5.610000133514404,
+        0.3499999940395355,
+        -6.690000057220459
+      ],
+      "name": "124_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        6.005000114440918,
+        0.8450000286102295,
+        -6.295000076293945
+      ],
+      "min": [
+        5.595000267028809,
+        0.7749999761581421,
+        -6.704999923706055
+      ],
+      "name": "125_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.690000057220459,
+        0.7899999618530273,
+        -6.309999942779541
+      ],
+      "min": [
+        6.309999942779541,
+        0.3499999940395355,
+        -6.690000057220459
+      ],
+      "name": "126_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        6.704999923706055,
+        0.8450000286102295,
+        -6.295000076293945
+      ],
+      "min": [
+        6.295000076293945,
+        0.7749999761581421,
+        -6.704999923706055
+      ],
+      "name": "127_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        7.389999866485596,
+        0.7899999618530273,
+        -6.309999942779541
+      ],
+      "min": [
+        7.009999752044678,
+        0.3499999940395355,
+        -6.690000057220459
+      ],
+      "name": "128_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        7.404999732971191,
+        0.8450000286102295,
+        -6.295000076293945
+      ],
+      "min": [
+        6.994999885559082,
+        0.7749999761581421,
+        -6.704999923706055
+      ],
+      "name": "129_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.09000015258789,
+        0.7899999618530273,
+        -6.309999942779541
+      ],
+      "min": [
+        7.710000038146973,
+        0.3499999940395355,
+        -6.690000057220459
+      ],
+      "name": "130_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        8.105000495910645,
+        0.8450000286102295,
+        -6.295000076293945
+      ],
+      "min": [
+        7.695000171661377,
+        0.7749999761581421,
+        -6.704999923706055
+      ],
+      "name": "131_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.789999961853027,
+        0.7899999618530273,
+        -6.309999942779541
+      ],
+      "min": [
+        8.410000801086426,
+        0.3499999940395355,
+        -6.690000057220459
+      ],
+      "name": "132_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        8.805000305175781,
+        0.8450000286102295,
+        -6.295000076293945
+      ],
+      "min": [
+        8.395000457763672,
+        0.7749999761581421,
+        -6.704999923706055
+      ],
+      "name": "133_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        4.590000152587891,
+        1.600000023841858,
+        -6.309999942779541
+      ],
+      "min": [
+        4.210000038146973,
+        1.159999966621399,
+        -6.690000057220459
+      ],
+      "name": "134_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        4.605000019073486,
+        1.6549999713897705,
+        -6.295000076293945
+      ],
+      "min": [
+        4.195000171661377,
+        1.5850000381469727,
+        -6.704999923706055
+      ],
+      "name": "135_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        5.289999961853027,
+        1.600000023841858,
+        -6.309999942779541
+      ],
+      "min": [
+        4.909999847412109,
+        1.159999966621399,
+        -6.690000057220459
+      ],
+      "name": "136_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        5.304999828338623,
+        1.6549999713897705,
+        -6.295000076293945
+      ],
+      "min": [
+        4.894999980926514,
+        1.5850000381469727,
+        -6.704999923706055
+      ],
+      "name": "137_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        5.990000247955322,
+        1.600000023841858,
+        -6.309999942779541
+      ],
+      "min": [
+        5.610000133514404,
+        1.159999966621399,
+        -6.690000057220459
+      ],
+      "name": "138_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.005000114440918,
+        1.6549999713897705,
+        -6.295000076293945
+      ],
+      "min": [
+        5.595000267028809,
+        1.5850000381469727,
+        -6.704999923706055
+      ],
+      "name": "139_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        6.690000057220459,
+        1.600000023841858,
+        -6.309999942779541
+      ],
+      "min": [
+        6.309999942779541,
+        1.159999966621399,
+        -6.690000057220459
+      ],
+      "name": "140_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.704999923706055,
+        1.6549999713897705,
+        -6.295000076293945
+      ],
+      "min": [
+        6.295000076293945,
+        1.5850000381469727,
+        -6.704999923706055
+      ],
+      "name": "141_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        7.389999866485596,
+        1.600000023841858,
+        -6.309999942779541
+      ],
+      "min": [
+        7.009999752044678,
+        1.159999966621399,
+        -6.690000057220459
+      ],
+      "name": "142_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.404999732971191,
+        1.6549999713897705,
+        -6.295000076293945
+      ],
+      "min": [
+        6.994999885559082,
+        1.5850000381469727,
+        -6.704999923706055
+      ],
+      "name": "143_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        8.09000015258789,
+        1.600000023841858,
+        -6.309999942779541
+      ],
+      "min": [
+        7.710000038146973,
+        1.159999966621399,
+        -6.690000057220459
+      ],
+      "name": "144_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        8.105000495910645,
+        1.6549999713897705,
+        -6.295000076293945
+      ],
+      "min": [
+        7.695000171661377,
+        1.5850000381469727,
+        -6.704999923706055
+      ],
+      "name": "145_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Blue accent",
+      "max": [
+        8.789999961853027,
+        1.600000023841858,
+        -6.309999942779541
+      ],
+      "min": [
+        8.410000801086426,
+        1.159999966621399,
+        -6.690000057220459
+      ],
+      "name": "146_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        8.805000305175781,
+        1.6549999713897705,
+        -6.295000076293945
+      ],
+      "min": [
+        8.395000457763672,
+        1.5850000381469727,
+        -6.704999923706055
+      ],
+      "name": "147_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        4.590000152587891,
+        2.5,
+        -6.309999942779541
+      ],
+      "min": [
+        4.210000038146973,
+        2.059999942779541,
+        -6.690000057220459
+      ],
+      "name": "148_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        4.605000019073486,
+        2.555000066757202,
+        -6.295000076293945
+      ],
+      "min": [
+        4.195000171661377,
+        2.484999895095825,
+        -6.704999923706055
+      ],
+      "name": "149_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.289999961853027,
+        2.5,
+        -6.309999942779541
+      ],
+      "min": [
+        4.909999847412109,
+        2.059999942779541,
+        -6.690000057220459
+      ],
+      "name": "150_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        5.304999828338623,
+        2.555000066757202,
+        -6.295000076293945
+      ],
+      "min": [
+        4.894999980926514,
+        2.484999895095825,
+        -6.704999923706055
+      ],
+      "name": "151_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        5.990000247955322,
+        2.5,
+        -6.309999942779541
+      ],
+      "min": [
+        5.610000133514404,
+        2.059999942779541,
+        -6.690000057220459
+      ],
+      "name": "152_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.005000114440918,
+        2.555000066757202,
+        -6.295000076293945
+      ],
+      "min": [
+        5.595000267028809,
+        2.484999895095825,
+        -6.704999923706055
+      ],
+      "name": "153_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        6.690000057220459,
+        2.5,
+        -6.309999942779541
+      ],
+      "min": [
+        6.309999942779541,
+        2.059999942779541,
+        -6.690000057220459
+      ],
+      "name": "154_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        6.704999923706055,
+        2.555000066757202,
+        -6.295000076293945
+      ],
+      "min": [
+        6.295000076293945,
+        2.484999895095825,
+        -6.704999923706055
+      ],
+      "name": "155_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        7.389999866485596,
+        2.5,
+        -6.309999942779541
+      ],
+      "min": [
+        7.009999752044678,
+        2.059999942779541,
+        -6.690000057220459
+      ],
+      "name": "156_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        7.404999732971191,
+        2.555000066757202,
+        -6.295000076293945
+      ],
+      "min": [
+        6.994999885559082,
+        2.484999895095825,
+        -6.704999923706055
+      ],
+      "name": "157_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.09000015258789,
+        2.5,
+        -6.309999942779541
+      ],
+      "min": [
+        7.710000038146973,
+        2.059999942779541,
+        -6.690000057220459
+      ],
+      "name": "158_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        8.105000495910645,
+        2.555000066757202,
+        -6.295000076293945
+      ],
+      "min": [
+        7.695000171661377,
+        2.484999895095825,
+        -6.704999923706055
+      ],
+      "name": "159_Seed lid"
+    },
+    {
+      "layer": "Detail",
+      "material": "Porcelain shell",
+      "max": [
+        8.789999961853027,
+        2.5,
+        -6.309999942779541
+      ],
+      "min": [
+        8.410000801086426,
+        2.059999942779541,
+        -6.690000057220459
+      ],
+      "name": "160_Seed canister"
+    },
+    {
+      "layer": "Detail",
+      "material": "Mint status light",
+      "max": [
+        8.805000305175781,
+        2.555000066757202,
+        -6.295000076293945
+      ],
+      "min": [
+        8.395000457763672,
+        2.484999895095825,
+        -6.704999923706055
+      ],
+      "name": "161_Seed lid"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.776000022888184,
+        0.828000009059906,
+        -4.934999942779541
+      ],
+      "min": [
+        4.576000213623047,
+        0.01840001344680786,
+        -5.134999752044678
+      ],
+      "name": "162_Seed sorting counter leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        4.776000022888184,
+        0.828000009059906,
+        -4.164999961853027
+      ],
+      "min": [
+        4.576000213623047,
+        0.01840001344680786,
+        -4.364999771118164
+      ],
+      "name": "163_Seed sorting counter leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.42400074005127,
+        0.828000009059906,
+        -4.934999942779541
+      ],
+      "min": [
+        8.223999977111816,
+        0.01840001344680786,
+        -5.134999752044678
+      ],
+      "name": "164_Seed sorting counter leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.42400074005127,
+        0.828000009059906,
+        -4.164999961853027
+      ],
+      "min": [
+        8.223999977111816,
+        0.01840001344680786,
+        -4.364999771118164
+      ],
+      "name": "165_Seed sorting counter leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Steel blue enamel",
+      "max": [
+        8.899999618530273,
+        0.9950000047683716,
+        -4.099999904632568
+      ],
+      "min": [
+        4.099999904632568,
+        0.8450000286102295,
+        -5.200000286102295
+      ],
+      "name": "166_Seed sorting counter top"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        5.440000057220459,
+        1.2699999809265137,
+        -4.375
+      ],
+      "min": [
+        4.759999752044678,
+        1.0,
+        -4.925000190734863
+      ],
+      "name": "167_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        5.208799839019775,
+        1.2069998979568481,
+        -4.33050012588501
+      ],
+      "min": [
+        4.991199970245361,
+        1.1169999837875366,
+        -4.375500202178955
+      ],
+      "name": "168_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        6.390000343322754,
+        1.2699999809265137,
+        -4.375
+      ],
+      "min": [
+        5.710000038146973,
+        1.0,
+        -4.925000190734863
+      ],
+      "name": "169_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        6.15880012512207,
+        1.2069998979568481,
+        -4.33050012588501
+      ],
+      "min": [
+        5.941200256347656,
+        1.1169999837875366,
+        -4.375500202178955
+      ],
+      "name": "170_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        7.340000152587891,
+        1.2699999809265137,
+        -4.375
+      ],
+      "min": [
+        6.659999847412109,
+        1.0,
+        -4.925000190734863
+      ],
+      "name": "171_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        7.108799934387207,
+        1.2069998979568481,
+        -4.33050012588501
+      ],
+      "min": [
+        6.891200065612793,
+        1.1169999837875366,
+        -4.375500202178955
+      ],
+      "name": "172_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        8.239999771118164,
+        1.2699999809265137,
+        -4.375
+      ],
+      "min": [
+        7.559999942779541,
+        1.0,
+        -4.925000190734863
+      ],
+      "name": "173_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        8.008800506591797,
+        1.2069998979568481,
+        -4.33050012588501
+      ],
+      "min": [
+        7.791200160980225,
+        1.1169999837875366,
+        -4.375500202178955
+      ],
+      "name": "174_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.565000057220459,
+        -3.31499981880188
+      ],
+      "min": [
+        4.099999904632568,
+        1.1349999904632568,
+        -3.4049999713897705
+      ],
+      "name": "175_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.54699993133545,
+        0.8999999761581421,
+        4.677499771118164
+      ],
+      "min": [
+        -8.747000694274902,
+        0.02000001072883606,
+        4.477499961853027
+      ],
+      "name": "177_Harvest worktop leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -8.54699993133545,
+        0.8999999761581421,
+        6.322499752044678
+      ],
+      "min": [
+        -8.747000694274902,
+        0.02000001072883606,
+        6.122499942779541
+      ],
+      "name": "178_Harvest worktop leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.253000259399414,
+        0.8999999761581421,
+        4.677499771118164
+      ],
+      "min": [
+        -4.453000068664551,
+        0.02000001072883606,
+        4.477499961853027
+      ],
+      "name": "179_Harvest worktop leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.253000259399414,
+        0.8999999761581421,
+        6.322499752044678
+      ],
+      "min": [
+        -4.453000068664551,
+        0.02000001072883606,
+        6.122499942779541
+      ],
+      "name": "180_Harvest worktop leg"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -3.674999952316284,
+        1.0750000476837158,
+        6.574999809265137
+      ],
+      "min": [
+        -9.324999809265137,
+        0.925000011920929,
+        4.225000381469727
+      ],
+      "name": "181_Harvest worktop top"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -7.924999713897705,
+        1.399999976158142,
+        5.809999942779541
+      ],
+      "min": [
+        -8.875,
+        1.0800000429153442,
+        4.889999866485596
+      ],
+      "name": "182_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.24799919128418,
+        1.316999912261963,
+        5.854499816894531
+      ],
+      "min": [
+        -8.552000045776367,
+        1.2269999980926514,
+        5.809499740600586
+      ],
+      "name": "183_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -8.458809852600098,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -8.801190376281738,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "184_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -8.458809852600098,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -8.801190376281738,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "185_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -7.998809814453125,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -8.341190338134766,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "186_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -7.998809814453125,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -8.341190338134766,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "187_Harvest produce"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -6.675000190734863,
+        1.399999976158142,
+        5.809999942779541
+      ],
+      "min": [
+        -7.625,
+        1.0800000429153442,
+        4.889999866485596
+      ],
+      "name": "188_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -6.998000144958496,
+        1.316999912261963,
+        5.854499816894531
+      ],
+      "min": [
+        -7.302000045776367,
+        1.2269999980926514,
+        5.809499740600586
+      ],
+      "name": "189_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -7.208809852600098,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -7.551190376281738,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "190_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -7.208809852600098,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -7.551190376281738,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "191_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -6.748809814453125,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -7.091190338134766,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "192_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Succulent leaves",
+      "max": [
+        -6.748809814453125,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -7.091190338134766,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "193_Harvest produce"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -5.375,
+        1.399999976158142,
+        5.809999942779541
+      ],
+      "min": [
+        -6.324999809265137,
+        1.0800000429153442,
+        4.889999866485596
+      ],
+      "name": "194_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -5.697999954223633,
+        1.316999912261963,
+        5.854499816894531
+      ],
+      "min": [
+        -6.001999855041504,
+        1.2269999980926514,
+        5.809499740600586
+      ],
+      "name": "195_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -5.908809661865234,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -6.251190185546875,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "196_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -5.908809661865234,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -6.251190185546875,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "197_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -5.448809623718262,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -5.791190147399902,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "198_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -5.448809623718262,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -5.791190147399902,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "199_Harvest produce"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        -4.125,
+        1.399999976158142,
+        5.809999942779541
+      ],
+      "min": [
+        -5.074999809265137,
+        1.0800000429153442,
+        4.889999866485596
+      ],
+      "name": "200_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.447999954223633,
+        1.316999912261963,
+        5.854499816894531
+      ],
+      "min": [
+        -4.751999855041504,
+        1.2269999980926514,
+        5.809499740600586
+      ],
+      "name": "201_Case latch"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -4.658809661865234,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -5.001190185546875,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "202_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -4.658809661865234,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -5.001190185546875,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "203_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -4.198809623718262,
+        1.659999966621399,
+        5.329999923706055
+      ],
+      "min": [
+        -4.541190147399902,
+        1.3200000524520874,
+        4.970000267028809
+      ],
+      "name": "204_Harvest produce"
+    },
+    {
+      "layer": "Detail",
+      "material": "Amber guidance",
+      "max": [
+        -4.198809623718262,
+        1.659999966621399,
+        5.730000019073486
+      ],
+      "min": [
+        -4.541190147399902,
+        1.3200000524520874,
+        5.37000036239624
+      ],
+      "name": "205_Harvest produce"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -7.725000381469727,
+        0.5600000023841858,
+        5.690000057220459
+      ],
+      "min": [
+        -8.875,
+        0.07999999821186066,
+        4.910000324249268
+      ],
+      "name": "206_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -8.116000175476074,
+        0.4129999876022339,
+        5.734499931335449
+      ],
+      "min": [
+        -8.484000205993652,
+        0.3230000138282776,
+        5.689499855041504
+      ],
+      "name": "207_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.125,
+        0.5600000023841858,
+        5.690000057220459
+      ],
+      "min": [
+        -5.274999618530273,
+        0.07999999821186066,
+        4.910000324249268
+      ],
+      "name": "208_Storage case"
+    },
+    {
+      "layer": "Detail",
+      "material": "Brushed nickel",
+      "max": [
+        -4.515999794006348,
+        0.4129999876022339,
+        5.734499931335449
+      ],
+      "min": [
+        -4.883999824523926,
+        0.3230000138282776,
+        5.689499855041504
+      ],
+      "name": "209_Case latch"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        -3.8500001430511475,
+        1.1600004434585571,
+        4.590000152587891
+      ],
+      "min": [
+        -9.149999618530273,
+        1.079999566078186,
+        4.510000228881836
+      ],
+      "name": "210_Harvest bench handle"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        -4.099999904632568,
+        1.5350000858306885,
+        7.684999942779541
+      ],
+      "min": [
+        -8.899999618530273,
+        1.1050000190734863,
+        7.59499979019165
+      ],
+      "name": "211_Placard backing"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.800000190734863,
+        0.5799999833106995,
+        4.724999904632568
+      ],
+      "min": [
+        3.700000047683716,
+        0.0,
+        3.674999713897705
+      ],
+      "name": "213_Seat plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.760000228881836,
+        0.7199999690055847,
+        4.694999694824219
+      ],
+      "min": [
+        3.740000009536743,
+        0.5600000023841858,
+        3.7049999237060547
+      ],
+      "name": "214_Seat cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        6.800000190734863,
+        1.2949999570846558,
+        3.865000009536743
+      ],
+      "min": [
+        3.700000047683716,
+        0.7450000047683716,
+        3.694999933242798
+      ],
+      "name": "215_Seat back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.375,
+        0.5799999833106995,
+        4.724999904632568
+      ],
+      "min": [
+        6.924999713897705,
+        0.0,
+        3.674999713897705
+      ],
+      "name": "216_Seat plinth"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        9.334999084472656,
+        0.7199999690055847,
+        4.694999694824219
+      ],
+      "min": [
+        6.964999675750732,
+        0.5600000023841858,
+        3.7049999237060547
+      ],
+      "name": "217_Seat cushion"
+    },
+    {
+      "layer": "Core",
+      "material": "Indigo textile",
+      "max": [
+        9.375,
+        1.2949999570846558,
+        3.865000009536743
+      ],
+      "min": [
+        6.924999713897705,
+        0.7450000047683716,
+        3.694999933242798
+      ],
+      "name": "218_Seat back"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        6.739999771118164,
+        0.6200000047683716,
+        6.389999866485596
+      ],
+      "min": [
+        6.260000228881836,
+        0.0,
+        5.910000324249268
+      ],
+      "name": "219_Lounge pedestal"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        7.349999904632568,
+        0.7300000190734863,
+        7.0
+      ],
+      "min": [
+        5.650000095367432,
+        0.6100000143051147,
+        5.300000190734863
+      ],
+      "name": "220_Lounge table"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        4.260000228881836,
+        0.42000001668930054,
+        7.190000057220459
+      ],
+      "min": [
+        3.640000104904175,
+        0.12000000476837158,
+        6.570000171661377
+      ],
+      "name": "221_Pot"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        4.362759113311768,
+        1.0750000476837158,
+        7.2829999923706055
+      ],
+      "min": [
+        3.537240982055664,
+        0.14500001072883606,
+        6.4770002365112305
+      ],
+      "name": "222_Foliage"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        4.367271900177002,
+        0.9120000600814819,
+        7.243698596954346
+      ],
+      "min": [
+        3.8127284049987793,
+        0.1680000126361847,
+        6.716301441192627
+      ],
+      "name": "223_Leaf cluster"
+    },
+    {
+      "layer": "Core",
+      "material": "Warm honey oak",
+      "max": [
+        9.360000610351562,
+        0.42000001668930054,
+        7.190000057220459
+      ],
+      "min": [
+        8.739999771118164,
+        0.12000000476837158,
+        6.570000171661377
+      ],
+      "name": "224_Pot"
+    },
+    {
+      "layer": "Core",
+      "material": "Succulent leaves",
+      "max": [
+        9.462759017944336,
+        1.0750000476837158,
+        7.2829999923706055
+      ],
+      "min": [
+        8.63724136352539,
+        0.14500001072883606,
+        6.4770002365112305
+      ],
+      "name": "225_Foliage"
+    },
+    {
+      "layer": "Core",
+      "material": "Orchard deep foliage",
+      "max": [
+        9.46727180480957,
+        0.9120000600814819,
+        7.243698596954346
+      ],
+      "min": [
+        8.912727355957031,
+        0.1680000126361847,
+        6.716301441192627
+      ],
+      "name": "226_Leaf cluster"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        9.299999237060547,
+        0.1599999964237213,
+        4.78000020980835
+      ],
+      "min": [
+        8.65999984741211,
+        0.0,
+        4.139999866485596
+      ],
+      "name": "227_Lounge floor lamp foot"
+    },
+    {
+      "layer": "Core",
+      "material": "Brushed nickel",
+      "max": [
+        9.039999961853027,
+        2.049999952316284,
+        4.519999980926514
+      ],
+      "min": [
+        8.919999122619629,
+        0.12999993562698364,
+        4.400000095367432
+      ],
+      "name": "228_Lounge lamp pole"
+    },
+    {
+      "layer": "Core",
+      "material": "Amber guidance",
+      "max": [
+        9.359999656677246,
+        2.3350000381469727,
+        4.840000152587891
+      ],
+      "min": [
+        8.59999942779541,
+        1.9650001525878906,
+        4.079999923706055
+      ],
+      "name": "229_Lamp shade"
+    },
+    {
+      "layer": "Core",
+      "material": "Deep navy powdercoat",
+      "max": [
+        8.899999618530273,
+        1.3949999809265137,
+        7.684999942779541
+      ],
+      "min": [
+        4.099999904632568,
+        0.9649999141693115,
+        7.59499979019165
+      ],
+      "name": "230_Placard backing"
+    }
+  ],
+  "sourceObjects": 231,
+  "sourceSha256": "0f796818fdbb99664e8ec9e60b335a857c432f4591fffa6017e8d946e6ef9e27",
+  "triangles": {
+    "Core": 3508,
+    "Detail": 3728
+  }
+}

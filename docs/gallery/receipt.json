@@ -1,0 +1,590 @@
+{
+  "captureMethod": "Actual public build, fresh unauthenticated Chromium software WebGL. PNG originals were exported by the application or captured from its real viewport; WebP uses compression only. Distinct room interiors were framed by actual walk and mouse input.",
+  "sourceWorkerSha256": "504d158f086b931fe344ecce5c0da013b71eed0171e7c1ba2daa8c0a210d27a5",
+  "networkQualification": {
+    "unexpectedAttempts": 0,
+    "pageErrors": 0,
+    "allowedLocalPaths": 66,
+    "freshUnauthenticatedContext": true,
+    "serviceWorkersBlocked": true,
+    "fictionalBoardVerified": true,
+    "offlineCommunicationsVerified": true
+  },
+  "captures": [
+    {
+      "file": "observatory.webp",
+      "webpSha256": "8cca5f09e40986287437258a02060740c7639073da05167bdc7aae7f2deb71ef",
+      "webpBytes": 119142,
+      "originalPngSha256": "f8b3626555a74426fed7db5dcce6be48821c16007487d0e3f2abed5caf899981",
+      "originalPngBytes": 1324754,
+      "width": 1280,
+      "height": 800,
+      "method": "canvas",
+      "before": {
+        "module": "observatory",
+        "cap": "near",
+        "deck": "A",
+        "position": [
+          0,
+          4.7
+        ],
+        "cameraPosition": [
+          0,
+          6.810947849775055,
+          12.95233236046904
+        ],
+        "cameraQuaternion": [
+          -0.24789998021308243,
+          0,
+          0,
+          0.9687856315049029
+        ],
+        "cameraFov": 54,
+        "orbitTime": 19.3665,
+        "travel": null,
+        "graphics": {
+          "preferences": {
+            "shadow": "low",
+            "fps": false
+          },
+          "effective": {
+            "quality": "low",
+            "size": 256,
+            "enabled": true,
+            "requested": 256,
+            "capped": false,
+            "casters": 2
+          },
+          "mounted": false,
+          "samples": 0,
+          "activeSamples": 0,
+          "unavailable": false
+        },
+        "visibleRemote": [
+          "habitat",
+          "engineering",
+          "greenhouse",
+          "commons"
+        ]
+      },
+      "after": {
+        "module": "observatory",
+        "travel": null,
+        "cameraPosition": [
+          0,
+          6.810947849775055,
+          12.95233236046904
+        ],
+        "cameraQuaternion": [
+          -0.24789998021308243,
+          0,
+          0,
+          0.9687856315049029
+        ]
+      }
+    },
+    {
+      "file": "skylight.webp",
+      "webpSha256": "97f39206c695c2c2fbd2bc18b57b040af45bb097375c30342208d794689a17bc",
+      "webpBytes": 40306,
+      "originalPngSha256": "bb25a13af116c86f96c771ec5e74154b8184bbc4981e1a3d3e94a3085fe243c9",
+      "originalPngBytes": 284461,
+      "width": 1024,
+      "height": 640,
+      "method": "canvas",
+      "before": {
+        "module": "observatory",
+        "cap": "near",
+        "deck": "A",
+        "position": [
+          0,
+          4.7
+        ],
+        "cameraPosition": [
+          0.42,
+          1.45,
+          0.55
+        ],
+        "cameraQuaternion": [
+          0.031134322574149588,
+          -0.6753551866444751,
+          0.7360534001315989,
+          -0.033932550522575114
+        ],
+        "cameraFov": 54,
+        "orbitTime": 34.016299999999994,
+        "travel": null,
+        "graphics": {
+          "preferences": {
+            "shadow": "low",
+            "fps": false
+          },
+          "effective": {
+            "quality": "low",
+            "size": 256,
+            "enabled": true,
+            "requested": 256,
+            "capped": false,
+            "casters": 2
+          },
+          "mounted": false,
+          "samples": 0,
+          "activeSamples": 0,
+          "unavailable": false
+        },
+        "visibleRemote": [
+          "habitat",
+          "engineering",
+          "greenhouse",
+          "commons",
+          "orchard",
+          "fabrication",
+          "resource-loop",
+          "science-gallery",
+          "promenade"
+        ]
+      },
+      "after": {
+        "module": "observatory",
+        "travel": null,
+        "cameraPosition": [
+          0.42,
+          1.45,
+          0.55
+        ],
+        "cameraQuaternion": [
+          0.031134322574149588,
+          -0.6753551866444751,
+          0.7360534001315988,
+          -0.033932550522575114
+        ]
+      }
+    },
+    {
+      "file": "crew-habitat.webp",
+      "webpSha256": "08748ec5be27ae532659800cbbb318fc7926c0d12c71dd219c4a507e31545168",
+      "webpBytes": 49708,
+      "originalPngSha256": "d351bd15cac50f93ef95c109e03368691250ae57215b3228896ae4dab383ba30",
+      "originalPngBytes": 445395,
+      "width": 832,
+      "height": 520,
+      "method": "canvas",
+      "before": {
+        "module": "habitat",
+        "cap": "near",
+        "deck": "A",
+        "position": [
+          1.8,
+          -3.7
+        ],
+        "cameraPosition": [
+          1.7999999999999998,
+          6.810947849775055,
+          4.552332360469039
+        ],
+        "cameraQuaternion": [
+          -0.24789998021308243,
+          0,
+          0,
+          0.9687856315049029
+        ],
+        "cameraFov": 54,
+        "orbitTime": 85.581,
+        "travel": null,
+        "graphics": {
+          "preferences": {
+            "shadow": "off",
+            "fps": false
+          },
+          "effective": {
+            "quality": "off",
+            "size": 0,
+            "enabled": false,
+            "requested": 0,
+            "capped": false,
+            "casters": 0
+          },
+          "mounted": false,
+          "samples": 0,
+          "activeSamples": 0,
+          "unavailable": false
+        },
+        "visibleRemote": [
+          "observatory",
+          "engineering",
+          "greenhouse",
+          "commons"
+        ]
+      },
+      "after": {
+        "module": "habitat",
+        "travel": null,
+        "cameraPosition": [
+          1.7999999999999998,
+          6.810947849775055,
+          4.552332360469039
+        ],
+        "cameraQuaternion": [
+          -0.24789998021308243,
+          0,
+          0,
+          0.9687856315049029
+        ]
+      }
+    },
+    {
+      "file": "two-caps.webp",
+      "webpSha256": "85daf463e30cf12b10cc180a8df3f5ee552d22137ecfe5e9a90d028b8fccccbf",
+      "webpBytes": 39438,
+      "originalPngSha256": "4fa0464109d4c78699e59724d82cfd25360134ad37ef942b36232fe57ff3a728",
+      "originalPngBytes": 167219,
+      "width": 1280,
+      "height": 800,
+      "method": "viewport",
+      "before": {
+        "module": "habitat",
+        "cap": "near",
+        "deck": "A",
+        "position": [
+          0.75,
+          3.75
+        ],
+        "cameraPosition": [
+          0.750000000000001,
+          6.810947849775055,
+          12.002332360469033
+        ],
+        "cameraQuaternion": [
+          -0.24789998021308243,
+          0,
+          0,
+          0.9687856315049029
+        ],
+        "cameraFov": 54,
+        "orbitTime": 110.1634,
+        "travel": {
+          "source": "habitat",
+          "target": "resource-loop",
+          "kind": "tether",
+          "gRatio": 0.8741997733599203,
+          "stage": "travel",
+          "gripping": true,
+          "actorCount": 1,
+          "doors": {
+            "source": 0,
+            "target": 0
+          },
+          "actorPosition": [
+            0,
+            24.36004532801593,
+            36.771550147614136
+          ],
+          "visiblePassenger": false,
+          "visibleGameplayCrab": true,
+          "cameraPosition": [
+            344.85875644807413,
+            162.3156168353766,
+            37.67029358714307
+          ],
+          "cameraQuaternion": [
+            -0.10934767708874955,
+            0.7025475275947132,
+            0.11678173031853853,
+            0.6934205682337801
+          ],
+          "cameraFov": 61.180256877302654
+        },
+        "graphics": {
+          "preferences": {
+            "shadow": "off",
+            "fps": false
+          },
+          "effective": {
+            "quality": "off",
+            "size": 0,
+            "enabled": false,
+            "requested": 0,
+            "capped": false,
+            "casters": 0
+          },
+          "mounted": false,
+          "samples": 0,
+          "activeSamples": 0,
+          "unavailable": false
+        },
+        "visibleRemote": [
+          "observatory",
+          "engineering",
+          "greenhouse",
+          "commons",
+          "orchard",
+          "fabrication",
+          "science-gallery",
+          "promenade"
+        ]
+      },
+      "after": {
+        "module": "habitat",
+        "travel": {
+          "source": "habitat",
+          "target": "resource-loop",
+          "kind": "tether",
+          "gRatio": 0.5097248894069293,
+          "stage": "travel",
+          "gripping": true,
+          "actorCount": 1,
+          "doors": {
+            "source": 0,
+            "target": 0
+          },
+          "actorPosition": [
+            0,
+            97.25502211861415,
+            38
+          ],
+          "visiblePassenger": false,
+          "visibleGameplayCrab": true,
+          "cameraPosition": [
+            268.54774565898185,
+            167.40952389346393,
+            37.48644373334706
+          ],
+          "cameraQuaternion": [
+            -0.16400801253598116,
+            0.7142027422931796,
+            0.22210057015652235,
+            0.6431851611014102
+          ],
+          "cameraFov": 59.86214991049711
+        },
+        "cameraPosition": [
+          0.7500000000000001,
+          6.810947849775055,
+          12.002332360469039
+        ],
+        "cameraQuaternion": [
+          -0.24789998021308243,
+          0,
+          0,
+          0.9687856315049029
+        ]
+      }
+    },
+    {
+      "file": "resource-lab.webp",
+      "webpSha256": "083794515622733315d5cdf1bfcab2fe1642d803a87ed85248051a4efcc78cfe",
+      "webpBytes": 43106,
+      "originalPngSha256": "891f84c90b5c81c5181dead4ac6a5ccca1ae932e2d5c938ce563200d335ea350",
+      "originalPngBytes": 562739,
+      "width": 832,
+      "height": 520,
+      "method": "canvas",
+      "before": {
+        "module": "resource-loop",
+        "cap": "far",
+        "deck": "B",
+        "position": [
+          -5.75,
+          -0.5
+        ],
+        "cameraPosition": [
+          -4.442464655369314,
+          4.107238931964305,
+          5.894067073553569
+        ],
+        "cameraQuaternion": [
+          -0.3586049270959459,
+          0.09392016577966295,
+          0.036289883195609246,
+          0.9280434004399152
+        ],
+        "cameraFov": 54,
+        "orbitTime": 151.12850000000003,
+        "travel": null,
+        "graphics": {
+          "preferences": {
+            "shadow": "off",
+            "fps": false
+          },
+          "effective": {
+            "quality": "off",
+            "size": 0,
+            "enabled": false,
+            "requested": 0,
+            "capped": false,
+            "casters": 0
+          },
+          "mounted": false,
+          "samples": 0,
+          "activeSamples": 0,
+          "unavailable": false
+        },
+        "visibleRemote": [
+          "orchard",
+          "fabrication",
+          "science-gallery",
+          "promenade"
+        ]
+      },
+      "after": {
+        "module": "resource-loop",
+        "travel": null,
+        "cameraPosition": [
+          -4.420381627664503,
+          4.266299497325398,
+          6.005979431030797
+        ],
+        "cameraQuaternion": [
+          -0.36022194488678017,
+          0.09379877445288244,
+          0.03643251628332779,
+          0.9274236421886105
+        ]
+      }
+    },
+    {
+      "file": "orchard.webp",
+      "webpSha256": "81df7c52e08d1063c746dbaeea5d9577ae9b34bd26b1653584bb1d6d5925885c",
+      "webpBytes": 40416,
+      "originalPngSha256": "2cf93d684e00017254f65136c22958aef5a12f9f2e9ec094c0ddc4bf6c268fc3",
+      "originalPngBytes": 607978,
+      "width": 832,
+      "height": 520,
+      "method": "canvas",
+      "before": {
+        "module": "orchard",
+        "cap": "far",
+        "deck": "A",
+        "position": [
+          -5.75,
+          -0.5
+        ],
+        "cameraPosition": [
+          -4.426370157840047,
+          9.22183653590375,
+          5.9746377416104774
+        ],
+        "cameraQuaternion": [
+          -0.3597686073672844,
+          0.0938472469252343,
+          0.03639771966281391,
+          0.9275960593927219
+        ],
+        "cameraFov": 54,
+        "orbitTime": 197.16000000000025,
+        "travel": null,
+        "graphics": {
+          "preferences": {
+            "shadow": "off",
+            "fps": false
+          },
+          "effective": {
+            "quality": "off",
+            "size": 0,
+            "enabled": false,
+            "requested": 0,
+            "capped": false,
+            "casters": 0
+          },
+          "mounted": false,
+          "samples": 0,
+          "activeSamples": 0,
+          "unavailable": false
+        },
+        "visibleRemote": [
+          "fabrication",
+          "resource-loop",
+          "science-gallery",
+          "promenade"
+        ]
+      },
+      "after": {
+        "module": "orchard",
+        "travel": null,
+        "cameraPosition": [
+          -4.420381769551236,
+          9.26629839967546,
+          6.005978655422763
+        ],
+        "cameraQuaternion": [
+          -0.36022193365009275,
+          0.09379877611798529,
+          0.03643251558778237,
+          0.9274236464119849
+        ]
+      }
+    },
+    {
+      "file": "fabrication.webp",
+      "webpSha256": "0a085f50e844ec161000c7cbcb9bdf75ce671fb2b27bbfc1e0f8d8d64a965c76",
+      "webpBytes": 41786,
+      "originalPngSha256": "70c4fbc142055bf83d1833da7c44c6d7d7a84497f35bcc98ac47e850b179b194",
+      "originalPngBytes": 574273,
+      "width": 832,
+      "height": 520,
+      "method": "canvas",
+      "before": {
+        "module": "fabrication",
+        "cap": "far",
+        "deck": "B",
+        "position": [
+          8,
+          -1.25
+        ],
+        "cameraPosition": [
+          7.017951206200557,
+          4.242796505129392,
+          5.300431964878052
+        ],
+        "cameraQuaternion": [
+          -0.3608182467532981,
+          -0.06930146353530386,
+          -0.026896671962780574,
+          0.9296687953239409
+        ],
+        "cameraFov": 54,
+        "orbitTime": 248.24119999999985,
+        "travel": null,
+        "graphics": {
+          "preferences": {
+            "shadow": "off",
+            "fps": false
+          },
+          "effective": {
+            "quality": "off",
+            "size": 0,
+            "enabled": false,
+            "requested": 0,
+            "capped": false,
+            "casters": 0
+          },
+          "mounted": false,
+          "samples": 0,
+          "activeSamples": 0,
+          "unavailable": false
+        },
+        "visibleRemote": [
+          "orchard",
+          "resource-loop",
+          "science-gallery",
+          "promenade"
+        ]
+      },
+      "after": {
+        "module": "fabrication",
+        "travel": null,
+        "cameraPosition": [
+          7.015566553699707,
+          4.266299771524171,
+          5.3170805384540545
+        ],
+        "cameraQuaternion": [
+          -0.36105807303367893,
+          -0.06928665676573557,
+          -0.026911729008430793,
+          0.9295763475547401
+        ]
+      }
+    }
+  ]
+}
