@@ -1,4 +1,4 @@
-"""One-time trusted migration of already-public exact original Blender blobs. No ref writes."""
+"""Retired migration implementation retained for historical loopback tests only."""
 import base64
 import binascii
 import gzip
@@ -11,7 +11,6 @@ import select
 import shlex
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -25,7 +24,6 @@ QUEUE_TITLE = "Observatory LFS migration queue"
 PREFIX = "@observatory-lfs-migrate-v1 "
 API = "https://api.github.com"
 REMOTE = "https://github.com/futuroptimist/observatory.git"
-MAX_EVENT = 128 * 1024
 MAX_OBJECT = 5 * 1024 * 1024
 MAX_TOTAL = 8 * 1024 * 1024
 MAX_OBJECTS = 8
@@ -55,6 +53,20 @@ class Rejected(Exception):
 def require(condition, code):
     if not condition:
         raise Rejected(code)
+
+
+def require_loopback_transport():
+    # Historical transport remains testable, but never has a live endpoint or
+    # real-token execution path. Require the exact literal mock origin and same
+    # repository path; no redirects/proxies/host aliases/userinfo are accepted.
+    match = re.fullmatch(r"http://127\.0\.0\.1:([1-9][0-9]{0,4})", API)
+    require(match is not None and int(match.group(1)) <= 65535 and
+            REMOTE == API + "/" + REPO + ".git", "retired-live-transport")
+
+
+def require_test_credentials(token):
+    require_loopback_transport()
+    require(token == "synthetic-test-token", "retired-live-credentials")
 
 
 def no_duplicates(pairs):
@@ -141,6 +153,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch_blob(obj, token):
+    require_test_credentials(token)
     # Fixed repository and validated hexadecimal coordinate: no user URLs.
     require(matches(SHA1, obj["sha"]), "invalid-blob-sha")
     url = f"{API}/repos/{REPO}/git/blobs/{obj['sha']}"
@@ -148,7 +161,7 @@ def fetch_blob(obj, token):
         "Authorization": f"Bearer {token}", "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "Observatory-LFS-migration/1"})
     try:
-        with urllib.request.build_opener(NoRedirect()).open(req, timeout=15) as response:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect()).open(req, timeout=15) as response:
             require(response.status == 200, "blob-http-status")
             # Bounded base64 length plus documented line breaks and small JSON envelope.
             limit = 2 * obj["size"] + 4096
@@ -230,6 +243,7 @@ def assemble(obj, destination, token, mode, home):
 
 
 def credential_helper(path):
+    require_loopback_transport()
     # The helper never stores credentials or sends them to any other host.
     # The URL is a module constant, not event data. Tests patch it in-process.
     parsed = urllib.parse.urlsplit(REMOTE)
@@ -244,7 +258,7 @@ if len(sys.argv) == 2 and sys.argv[1] == 'get':
             not any(piece in ('.', '..') for piece in path.split('/')) and
             (path in REPO_PATHS or any(path == p + '/info/lfs' or path.startswith(p + '/info/lfs/') for p in REPO_PATHS))):
         token = os.environ.get('OBSERVATORY_LFS_TOKEN', '')
-        if token and '\\n' not in token and '\\r' not in token:
+        if token == 'synthetic-test-token':
             print('username=x-access-token')
             print('password=' + token)
             print()
@@ -266,6 +280,7 @@ def run_git(repo, env, args, code, *, pointer=None, output=None):
 
 
 def new_repo(root, name, token):
+    require_test_credentials(token)
     repo, home = root / name, root / (name + "-home")
     repo.mkdir()
     home.mkdir()
@@ -310,6 +325,7 @@ def cold_verify(repo, env, obj, destination):
 
 
 def transfer(manifest, token, root):
+    require_test_credentials(token)
     manifest = validate_manifest(manifest)
     # Validate all objects before any upload. A malformed later object cannot
     # authorize a partially checked earlier one.
@@ -338,25 +354,10 @@ def transfer(manifest, token, root):
 
 
 def main():
-    try:
-        event_path = Path(os.environ["GITHUB_EVENT_PATH"])
-        with event_path.open("rb") as source:
-            raw = source.read(MAX_EVENT + 1)
-        require(len(raw) <= MAX_EVENT, "event-size-limit")
-        manifest = event_manifest(parse_json(raw), os.environ)
-        token = os.environ.get("OBSERVATORY_LFS_TOKEN", "")
-        require(bool(token) and "\n" not in token and "\r" not in token, "missing-workflow-token")
-        with tempfile.TemporaryDirectory(prefix="observatory-lfs-migration-") as work:
-            result = transfer(manifest, token, Path(work))
-        print(json.dumps(result, sort_keys=True))
-    except Rejected as error:
-        print("OBSERVATORY_LFS_UPLOAD_STOP=" + str(error), file=sys.stderr)
-        return 1
-    except Exception:
-        # Untrusted input and tooling errors can contain secrets; never echo.
-        print("OBSERVATORY_LFS_UPLOAD_STOP=unexpected-error", file=sys.stderr)
-        return 1
-    return 0
+    # The one-time migration is complete. Fail before reading event payload,
+    # credentials or network, even if an old invocation is replayed manually.
+    print("OBSERVATORY_LFS_UPLOAD_STOP=retired", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

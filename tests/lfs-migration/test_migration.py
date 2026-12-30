@@ -11,7 +11,9 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -45,6 +47,66 @@ def context():
             "GITHUB_REPOSITORY_ID": str(uploader.REPO_ID), "GITHUB_ACTOR": uploader.OWNER,
             "GITHUB_ACTOR_ID": str(uploader.OWNER_ID), "GITHUB_TRIGGERING_ACTOR": uploader.OWNER,
             "GITHUB_REF": "refs/heads/main", "GITHUB_SHA": "a" * 40}
+
+
+class RetirementTests(unittest.TestCase):
+    def test_workflow_has_only_read_only_push_pr_verifier(self):
+        workflow = (ROOT / ".github/workflows/lfs-migration.yml").read_text()
+        events, jobs = workflow.split("\npermissions: {}\n\njobs:\n", 1)
+        self.assertEqual(re.findall(r"^  ([a-z_]+):\s*$", events, re.M), ["push", "pull_request"])
+        self.assertEqual(re.findall(r"^  ([a-z_]+):\s*$", jobs, re.M), ["verify"])
+        self.assertEqual(re.findall(r"^    permissions:\n      ([^\n]+)", jobs, re.M), ["contents: read"])
+        self.assertEqual(re.findall(r"^      - run: (.+)$", jobs, re.M), [
+            "python3 -B -m unittest discover -s tests/lfs-migration -v",
+            "python3 -B -m unittest discover -s tests/outages -v",
+        ])
+        self.assertIn("on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n", workflow)
+        self.assertNotIn("issue_comment", workflow)
+        self.assertNotIn("contents: write", workflow)
+        self.assertNotIn("write-all", workflow)
+        self.assertNotIn("OBSERVATORY_LFS_TOKEN", workflow)
+        self.assertNotIn("github.token", workflow)
+        self.assertNotIn("lfs-migration.py", workflow)
+        self.assertIn("permissions: {}\n\njobs:\n  verify:\n", workflow)
+        self.assertIn("    permissions:\n      contents: read\n", workflow)
+        self.assertIn("          persist-credentials: false\n          lfs: false\n", workflow)
+        self.assertIn("python3 -B -m unittest discover -s tests/lfs-migration -v", workflow)
+        self.assertIn("python3 -B -m unittest discover -s tests/outages -v", workflow)
+
+    def test_imported_transport_rejects_live_or_non_mock_endpoints_before_io(self):
+        manifest = {"mode": "proof", "objects": [uploader.FIXTURE_OBJECT]}
+        loopback = "http://127.0.0.1:12345"
+        repo_path = "/futuroptimist/observatory.git"
+        denied = [
+            (uploader.API, uploader.REMOTE),
+            ("https://127.0.0.1:12345", "https://127.0.0.1:12345" + repo_path),
+            ("http://localhost:12345", "http://localhost:12345" + repo_path),
+            ("http://127.0.0.1:65536", "http://127.0.0.1:65536" + repo_path),
+            (loopback, "http://127.0.0.1:12346" + repo_path),
+            (loopback + "?x=1", loopback + repo_path),
+            (loopback, loopback + repo_path + "?x=1"),
+            (loopback, "http://user@127.0.0.1:12345" + repo_path),
+            (loopback, "https://github.com" + repo_path),
+        ]
+        for api, remote in denied:
+            with self.subTest(api=api, remote=remote), tempfile.TemporaryDirectory() as temp, \
+                    patch.object(uploader, "API", api), patch.object(uploader, "REMOTE", remote), \
+                    patch.object(uploader, "new_repo") as new_repo, \
+                    patch.object(uploader.urllib.request, "build_opener") as opener:
+                with self.assertRaisesRegex(uploader.Rejected, "retired-live-transport"):
+                    uploader.transfer(manifest, TOKEN, Path(temp))
+                with self.assertRaisesRegex(uploader.Rejected, "retired-live-transport"):
+                    uploader.fetch_blob(uploader.FIXTURE_OBJECT, TOKEN)
+                new_repo.assert_not_called()
+                opener.assert_not_called()
+                self.assertEqual(list(Path(temp).iterdir()), [])
+        with tempfile.TemporaryDirectory() as temp, patch.object(uploader, "API", loopback), \
+                patch.object(uploader, "REMOTE", loopback + repo_path), \
+                patch.object(uploader, "new_repo") as new_repo:
+            for token in [None, "", "not-the-synthetic-fixture"]:
+                with self.assertRaisesRegex(uploader.Rejected, "retired-live-credentials"):
+                    uploader.transfer(manifest, token, Path(temp))
+            new_repo.assert_not_called()
 
 
 class PolicyTests(unittest.TestCase):
@@ -109,22 +171,31 @@ class PolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             helper = root / "helper"
-            uploader.credential_helper(helper)
+            with self.assertRaisesRegex(uploader.Rejected, "retired-live-transport"):
+                uploader.credential_helper(helper)
+            self.assertFalse(helper.exists())
+            origin = "http://127.0.0.1:12345"
+            with patch.object(uploader, "API", origin), patch.object(uploader, "REMOTE", origin + "/futuroptimist/observatory.git"):
+                uploader.credential_helper(helper)
             env = uploader.clean_env(root)
             env["OBSERVATORY_LFS_TOKEN"] = TOKEN
-            def get(host, path, protocol="https"):
+            host = "127.0.0.1:12345"
+            def get(host, path, protocol="http"):
                 return subprocess.run([str(helper), "get"], input=(
                     f"protocol={protocol}\nhost={host}\npath={path}\n\n").encode(),
                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, env=env).stdout
-            self.assertIn(TOKEN.encode(), get("github.com", "futuroptimist/observatory.git/info/lfs"))
+            self.assertIn(TOKEN.encode(), get(host, "futuroptimist/observatory.git/info/lfs"))
             for args in [
                 ("evil.invalid", "futuroptimist/observatory.git/info/lfs"),
-                ("github.com", "another/repository.git"),
-                ("github.com", "futuroptimist/observatory.git/info/lfs/../../other"),
-                ("github.com", "futuroptimist/observatory.git/info/lfs-not-allowed"),
-                ("github.com", "futuroptimist/observatory.git/info/lfs", "http"),
+                ("github.com", "futuroptimist/observatory.git/info/lfs"),
+                (host, "another/repository.git"),
+                (host, "futuroptimist/observatory.git/info/lfs/../../other"),
+                (host, "futuroptimist/observatory.git/info/lfs-not-allowed"),
+                (host, "futuroptimist/observatory.git/info/lfs", "https"),
             ]:
                 self.assertEqual(get(*args), b"")
+            env["OBSERVATORY_LFS_TOKEN"] = "not-the-synthetic-fixture"
+            self.assertEqual(get(host, "futuroptimist/observatory.git/info/lfs"), b"")
 
     def test_blender_header_actual_formats(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -291,27 +362,29 @@ class TransferTests(unittest.TestCase):
             with self.assertRaisesRegex(uploader.Rejected, "invalid-blender-header"): self.run_transfer("assets")
         self.assertNotIn(valid["oid"], self.server.puts)
 
-    def test_cli_receipt_and_sanitized_rejection(self):
+    def test_retired_entrypoint_never_reads_event_or_transfers(self):
         self.add(uploader.FIXTURE_PATH, uploader.FIXTURE)
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "event.json"
             path.write_text(json.dumps(event()))
             env = {**context(), "GITHUB_EVENT_PATH": str(path), "OBSERVATORY_LFS_TOKEN": TOKEN}
+            # Replay the previously valid event, not merely an invalid input.
             stdout, stderr = io.StringIO(), io.StringIO()
-            with patch.dict(os.environ, env), redirect_stdout(stdout), redirect_stderr(stderr):
-                self.assertEqual(uploader.main(), 0)
-            self.assertEqual(json.loads(stdout.getvalue())["result"], "OBSERVATORY_LFS_COLD_TRANSFER_PASS")
-            self.assertNotIn(TOKEN, stdout.getvalue() + stderr.getvalue())
-            self.assertNotIn(uploader.FIXTURE.decode().strip(), stdout.getvalue())
-            bad_event = event()
-            bad_event["comment"]["body"] = uploader.PREFIX + json.dumps({"token": TOKEN})
-            path.write_text(json.dumps(bad_event))
-            stdout, stderr = io.StringIO(), io.StringIO()
-            with patch.dict(os.environ, env), redirect_stdout(stdout), redirect_stderr(stderr):
+            with patch.dict(os.environ, env), patch.object(uploader, "transfer") as transfer, \
+                    patch.object(uploader, "event_manifest") as manifest, redirect_stdout(stdout), redirect_stderr(stderr):
                 self.assertEqual(uploader.main(), 1)
+                transfer.assert_not_called()
+                manifest.assert_not_called()
             self.assertEqual(stdout.getvalue(), "")
-            self.assertEqual(stderr.getvalue().strip(), "OBSERVATORY_LFS_UPLOAD_STOP=invalid-command")
-            self.assertNotIn(TOKEN, stderr.getvalue())
+            self.assertEqual(stderr.getvalue().strip(), "OBSERVATORY_LFS_UPLOAD_STOP=retired")
+            result = subprocess.run([sys.executable, "-B", str(ROOT / ".github/workflows/lfs-migration.py")],
+                                    env={**os.environ, **env}, capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stdout, "")
+            self.assertEqual(result.stderr.strip(), "OBSERVATORY_LFS_UPLOAD_STOP=retired")
+            self.assertNotIn(TOKEN, result.stderr)
+            self.assertEqual(self.server.puts, {})
+            self.assertEqual(self.server.violations, [])
 
     def test_blob_identity_and_redirect_fail_closed(self):
         obj = self.add(uploader.FIXTURE_PATH, uploader.FIXTURE)
