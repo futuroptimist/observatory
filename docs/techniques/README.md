@@ -8,6 +8,7 @@ This handbook records the techniques used to make the standalone orbital observa
 - [Evidence and review](evidence-and-review.md): citation, matched capture, provenance and review requirements.
 - [Motion quality](motion-quality.md): class-specific curve intent, measurements, visual assessment and exception policy. This is a proposed engineering standard, not a report of passing new automated tests.
 - [Rendering and performance](rendering-performance.md): physically motivated lighting/materials, bounded shadow profiles, distant detail and honest performance evidence.
+- [Graphics quality presets and independent effects](graphics-quality-contract.md): proposed cross-device preference contract and per-effect benchmark/visual acceptance for twelve rendering techniques; no renderer changes.
 - [Physical modeling and interactions](physical-modeling-interactions.md): shared metric room/aperture frames, collision-aware mechanisms, passenger grip and guide constraints, orbital assumptions, and Blender-to-GLB authoring.
 
 ## Planned articles
