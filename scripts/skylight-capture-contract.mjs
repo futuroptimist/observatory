@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 export const CAPTURE_LIMITS=Object.freeze({
  initialPosition:.03,initialAngle:.012,initialFov:.1,initialSpin:.25,
  fixedInputMs:800,inputToleranceMs:175,pairInputToleranceMs:175,
+ actionPointMaxAgeMs:500,actionPointPixelTolerance:2,maxScreenshotSampleGapMs:450,
  midLow:.30,midHigh:.70,midSpan:.24,midPosition:2.0,midAngle:.40,midFov:2,midBracketMs:450,
  stablePosition:.02,stableAngle:.01,stableFov:.1,stableBracketMs:1500,
  maxTraceSamples:8000,maxVideoBytes:32*1024*1024,maxPngBytes:3*1024*1024});
@@ -50,10 +51,37 @@ export function assertScreenshotBracket(before,after,{kind,start,target}){
   assert.ok(Math.abs(before.fov-after.fov)<=l.midFov,'midshot FOV drift');
   return {kind,phase:[a,b],bracketMs:dt};
  }
- assert.equal(kind,'stable');assert.equal(before.transitioning,false);assert.equal(after.transitioning,false);
+ assert.equal(kind,'stable');assert.equal(before.transitioning,false);assert.equal(after.transitioning,false);assert.equal(before.skylight,after.skylight,'stable mode changed');
  assert.ok(dt<=CAPTURE_LIMITS.stableBracketMs,'stable screenshot bracket too broad');
  assertSamePose(before,after,{position:CAPTURE_LIMITS.stablePosition,angle:CAPTURE_LIMITS.stableAngle,fov:CAPTURE_LIMITS.stableFov});
  return {kind,bracketMs:dt};
+}
+// Surface captures are bracketed by all observed RAF states, not just two
+// endpoint snapshots. A slow/unsampled or transiently displaced pose fails.
+export function assertContinuousBracket(before,after,frames,options){
+ const result=assertScreenshotBracket(before,after,options);
+ assert.ok(Array.isArray(frames)&&frames.length<=CAPTURE_LIMITS.maxTraceSamples,'screenshot sample count');
+ const all=[before,...frames,after];let maxGap=0;
+ for(let i=1;i<all.length;i++){
+  const gap=all[i].time-all[i-1].time;
+  assert.ok(Number.isFinite(gap)&&gap>=0&&gap<=CAPTURE_LIMITS.maxScreenshotSampleGapMs,'screenshot sample gap');
+  maxGap=Math.max(maxGap,gap);
+ }
+ for(const p of frames){
+  assertScreenshotBracket(before,p,options);assertScreenshotBracket(p,after,options);
+ }
+ return {...result,samples:all.length,maxSampleGapMs:maxGap};
+}
+export function assertActionPoint(point,id,viewport){
+ assert.ok(point&&point.id===id&&point.hitId===id&&point.enabled===true&&point.visible===true,'visible enabled hit-tested action required');
+ assert.ok([point.x,point.y,point.time,point.skyAngle].every(Number.isFinite),'invalid action point');
+ assert.ok(point.x>=0&&point.x<viewport.width&&point.y>=0&&point.y<viewport.height,'action point outside viewport');
+}
+export function assertActionReceipt(point,event,{id,skylight,transitioning},viewport){
+ assertActionPoint(point,id,viewport);assert.equal(point.skylight,skylight);assert.equal(point.transitioning,transitioning);assertInput(event,{id,skylight,transitioning});
+ const age=event.time-point.time;assert.ok(age>=0&&age<=CAPTURE_LIMITS.actionPointMaxAgeMs,'stale action point');
+ assert.ok(Number.isFinite(event.x)&&Number.isFinite(event.y)&&Math.hypot(event.x-point.x,event.y-point.y)<=CAPTURE_LIMITS.actionPointPixelTolerance,'actual event missed action point');
+ return age;
 }
 export function assertMidPair(a,b){
  assert.equal(a.kind,'mid');assert.equal(b.kind,'mid');

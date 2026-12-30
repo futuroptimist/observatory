@@ -9,7 +9,7 @@ import {mkdir,readFile,writeFile,readdir,rename,rmdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {resolve,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {CAPTURE_LIMITS as limits,assertPose,assertSamePose,assertInitialPair,assertScreenshotBracket,assertMidPair,assertSameCanvas,assertInput,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact,spinDistance} from './skylight-capture-contract.mjs';
+import {CAPTURE_LIMITS as limits,assertPose,assertSamePose,assertInitialPair,assertContinuousBracket,assertActionPoint,assertActionReceipt,assertMidPair,assertSameCanvas,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact,spinDistance} from './skylight-capture-contract.mjs';
 const args=process.argv.slice(2);
 assert.equal(args.length,5,'usage: node scripts/skylight-motion-capture.mjs BASE_DIRECTORY BASE_SHA HEAD_SHA VIEW OUTPUT_DIRECTORY');
 const [baseArg,baseSha,headSha,requestedView,outputArg]=args;
@@ -43,7 +43,7 @@ async function captureOne(root,label,view){
  const src=(await readdir(resolve(root,'src'))).map(f=>'/'+f);
  const known=new Set(['/',...src,'/assets/observatory.glb','/assets/crab.glb','/assets/promenade-board-tv.glb',...['orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/expansion/'+n+'.glb'),...['observatory','orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/distant/'+n+'.glb'),...['build/three.module.min.js','build/three.core.min.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/utils/BufferGeometryUtils.js','LICENSE','stats.js/Stats.js','stats.js/LICENSE'].map(n=>'/vendor/'+n),'/api/relay/config']);
  const unexpected=[],errors=[],requests=[];
- let origin,context,page,video,report;
+ let origin,context,page,video,report,cdp;
  const server=createServer(async(req,res)=>{try{
   const u=new URL(req.url??'/',origin),method=req.method??'GET';
   if(u.origin!==origin||!known.has(u.pathname)||!['GET','HEAD'].includes(method)){unexpected.push('server request outside allowlist');res.writeHead(403);res.end();return;}
@@ -58,7 +58,7 @@ async function captureOne(root,label,view){
   await context.addInitScript(()=>localStorage.setItem('kepler-observatory:graphics-v1',JSON.stringify({version:1,shadow:'off',fps:false})));
   await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin||!known.has(u.pathname)||!['GET','HEAD'].includes(route.request().method())){unexpected.push('browser request outside allowlist');await route.abort();return;}await route.continue();});
   await context.routeWebSocket('**/*',ws=>{unexpected.push('websocket');ws.close();});context.on('serviceworker',()=>unexpected.push('serviceworker'));
-  page=await context.newPage();video=page.video();page.on('pageerror',()=>errors.push('pageerror'));page.on('websocket',()=>unexpected.push('websocket event'));
+  page=await context.newPage();cdp=await context.newCDPSession(page);video=page.video();page.on('pageerror',()=>errors.push('pageerror'));page.on('websocket',()=>unexpected.push('websocket event'));
   const wait=p=>page.waitForFunction(p,undefined,{timeout:120000,polling:'raf'});
   const action=id=>view.touch?page.locator('#'+id).tap():page.locator('#'+id).click();
   await page.goto(origin+'/?season-preview=newyear');await wait(()=>window.keplerSnapshot?.().ready===true);
@@ -88,14 +88,27 @@ async function captureOne(root,label,view){
       season:s.season,seasonPreview:s.seasonPreview,shadow:s.graphics.preferences.shadow,shadowEffective:s.graphics.effective.enabled,
       skylight:s.skylight,transitioning:s.transitioning,scopeX:s.scopeX,scopeY:s.scopeY,scopeLens:s.scopeLens};
    };
-   const trace=[],events=[];let active=false,overflow=false;
-   const sample=()=>{if(active){if(trace.length<8000)trace.push(observe());else overflow=true;}requestAnimationFrame(sample);};requestAnimationFrame(sample);
-   const onClick=e=>{const id=e.target.closest?.('button')?.id;if(active&&['skylight-button','scope-zoom'].includes(id))events.push({id,trusted:e.isTrusted,time:performance.now(),pose:observe()});};
+   const trace=[],events=[];let active=false,overflow=false,bracket=null;
+   const sample=()=>{if(active||bracket){const p=observe();if(active){if(trace.length<8000)trace.push(p);else overflow=true;}if(bracket){if(bracket.frames.length<8000)bracket.frames.push(p);else bracket.overflow=true;}}requestAnimationFrame(sample);};requestAnimationFrame(sample);
+   const onClick=e=>{const id=e.target.closest?.('button')?.id;if(active&&['skylight-button','scope-zoom'].includes(id))events.push({id,trusted:e.isTrusted,time:performance.now(),x:e.clientX,y:e.clientY,pose:observe()});};
    document.addEventListener('click',onClick,true);
-   window.__captureEvidence={observe,start(){trace.length=0;events.length=0;overflow=false;active=true;},read(){return {events:[...events],frames:[...trace],overflow};},stop(){active=false;return this.read();}};
+   // DOM read only: resolve the real currently visible, enabled, unobscured
+   // button center. A subsequent real browser event must still hit it.
+   const actionPoint=id=>{
+    const button=document.getElementById(id);if(!(button instanceof HTMLButtonElement)||button.matches(':disabled')||button.closest('[inert],[aria-hidden=true],[aria-disabled=true]'))return null;
+    const r=button.getBoundingClientRect(),style=getComputedStyle(button),x=r.left+r.width/2,y=r.top+r.height/2;
+    if(!(r.width>0&&r.height>0&&x>=0&&x<innerWidth&&y>=0&&y<innerHeight)||style.visibility!=='visible'||style.display==='none'||Number(style.opacity)<=0||style.pointerEvents==='none')return null;
+    for(let n=button;n;n=n.parentElement){const css=getComputedStyle(n);if(css.display==='none'||css.visibility!=='visible'||Number(css.opacity)<=0)return null;}
+    const hit=document.elementFromPoint(x,y)?.closest('button');if(hit!==button)return null;
+    const s=observe();return {id,hitId:hit.id,visible:true,enabled:true,x,y,time:s.time,skyAngle:s.skyAngle,skylight:s.skylight,transitioning:s.transitioning};
+   };
+   window.__captureEvidence={observe,actionPoint,start(){trace.length=0;events.length=0;overflow=false;active=true;},readEvents(){return {events:[...events],overflow};},read(){return {events:[...events],frames:[...trace],overflow};},stop(){active=false;return this.read();},
+    beginBracket(){if(bracket)throw Error('capture bracket already active');bracket={before:observe(),frames:[],overflow:false};return bracket.before;},
+    endBracket(){if(!bracket)throw Error('capture bracket missing');const result={...bracket,after:observe()};bracket=null;return result;}};
+
   });
   const snap=()=>page.evaluate(()=>window.__captureEvidence.observe());
-  const read=()=>page.evaluate(()=>window.__captureEvidence.read());
+  const readEvents=()=>page.evaluate(()=>window.__captureEvidence.readEvents());
   const startTrace=()=>page.evaluate(()=>window.__captureEvidence.start());
   const stopTrace=()=>page.evaluate(()=>window.__captureEvidence.stop());
   const aspect=view.width/view.height;
@@ -107,22 +120,53 @@ async function captureOne(root,label,view){
   assert.equal(expectedRoom.shadowEffective,false);assert.equal(expectedRoom.skylight,false);assert.equal(expectedRoom.transitioning,false);
   const shots=[],files=[];
   const screenshot=async(name,kind,start,target)=>{
-   const path=resolve(dir,name+'.png'),before=await snap();await page.screenshot({path,animations:'allow'});const after=await snap();
-   const bracket=assertScreenshotBracket(before,after,{kind,start,target});
-   const bytes=await readFile(path);assert.equal(bytes.readUInt32BE(0),0x89504e47,'actual PNG header');
+   const path=resolve(dir,name+'.png'),before=await page.evaluate(()=>window.__captureEvidence.beginBracket());
+   // The pinned Chromium renderer's actual viewport surface, via the existing
+   // Playwright CDPSession. No new context, crop, animation/clock override, or
+   // synthetic image. Avoid the high-level screenshot's pre-capture waits.
+   const {data:encoded}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+   const evidence=await page.evaluate(()=>window.__captureEvidence.endBracket()),after=evidence.after;
+   assert.equal(evidence.overflow,false);assert.deepEqual(evidence.before,before);
+   console.log('SKYLIGHT_CAPTURE_BRACKET',JSON.stringify({label,view:view.name,name,kind,before,after,samples:evidence.frames.length,frameTimes:evidence.frames.map(p=>p.time)}));
+   const bracket=assertContinuousBracket(before,after,evidence.frames,{kind,start,target});
+   const bytes=Buffer.from(encoded,'base64');assert.equal(bytes.readUInt32BE(0),0x89504e47,'actual PNG header');await writeFile(path,bytes);
    const data={path:relative(output,path),bytes:bytes.length,sha256:sha(bytes),width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)};
    assertArtifact(data.path,data,view);files.push(data);
-   return {name,before,after,...bracket,file:data.path};
+   return {name,before,after,frames:evidence.frames,...bracket,file:data.path};
   };
-  const align=async target=>{
-   await page.waitForFunction(angle=>{const s=window.keplerSnapshot(),d=s.skyAngle-angle;return !s.transitioning&&Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))<.07;},target,{timeout:120000,polling:'raf'});
-  };
+  // One page call observes a real RAF and returns the actionable point.
+  // A timeout fails closed. No click occurs inside page JavaScript.
+  const awaitPoint=({id,mode,transitioning,angle=null,earliest=null,latest=null})=>page.evaluate(({id,mode,transitioning,angle,earliest,latest})=>new Promise((resolve,reject)=>{
+   let done=false;const fail=message=>{done=true;clearTimeout(timeout);reject(Error(message));};
+   const timeout=setTimeout(()=>fail('timed out waiting for actionable phase: '+JSON.stringify({id,mode,transitioning,angle,earliest,latest,point:window.__captureEvidence.actionPoint(id)})),120000);
+   const poll=()=>{
+    if(done)return;const now=performance.now();if(latest!==null&&now>latest){fail('missed fixed input window before action: '+JSON.stringify({id,mode,transitioning,now,earliest,latest,point:window.__captureEvidence.actionPoint(id)}));return;}
+    const p=window.__captureEvidence.actionPoint(id),d=p&&angle!==null?p.skyAngle-angle:0;
+    if(p&&p.skylight===mode&&p.transitioning===transitioning&&(earliest===null||p.time>=earliest)&&(angle===null||Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))<.07)){
+      done=true;clearTimeout(timeout);resolve(p);return;
+    }
+    requestAnimationFrame(poll);
+   };requestAnimationFrame(poll);
+  }),{id,mode,transitioning,angle,earliest,latest});
   const actualEvent=async index=>{
-   const data=await read();assert.equal(data.overflow,false);assert.equal(data.events.length,index+1);const event=data.events[index];assert.equal(event.pose.shadowEffective,false);return event;
+   const data=await readEvents();console.log('SKYLIGHT_CAPTURE_EVENT_COUNT',JSON.stringify({label,view:view.name,index,events:data.events,overflow:data.overflow}));assert.equal(data.overflow,false);assert.equal(data.events.length,index+1);const event=data.events[index];assert.equal(event.pose.shadowEffective,false);return event;
+  };
+  const inputPoint=async(point,id,index,mode,transitioning)=>{
+   assertActionPoint(point,id,view);console.log('SKYLIGHT_CAPTURE_ACTION_POINT',JSON.stringify({label,view:view.name,point}));
+   // Real browser pointer/touch input at the observed button hit point, no
+   // force or DOM dispatch. Listener independently verifies the actual click.
+   if(view.touch)await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
+   const event=await actualEvent(index);
+   console.log('SKYLIGHT_CAPTURE_INPUT',JSON.stringify({label,view:view.name,point,event}));
+   assertActionReceipt(point,event,{id,skylight:mode,transitioning},view);return event;
   };
   const clickAligned=async(index,id,mode)=>{
-   await align(phaseTargets[index]);await startTrace();await action(id);const event=await actualEvent(0);
-   assertInput(event,{id,skylight:mode,transitioning:false});assert.ok(spinDistance(event.pose.skyAngle,phaseTargets[index])<=limits.initialSpin,'actual trusted input missed initial spin phase');return event;
+   // Resolve ordinary Playwright actionability before the narrow clock window.
+   await page.locator('#'+id).click({trial:true});
+   if(!view.touch){const p=await page.evaluate(id=>window.__captureEvidence.actionPoint(id),id);assertActionPoint(p,id,view);await page.mouse.move(p.x,p.y);}
+   await startTrace();const point=await awaitPoint({id,mode,transitioning:false,angle:phaseTargets[index]});
+   const event=await inputPoint(point,id,0,mode,false);
+   assert.ok(spinDistance(event.pose.skyAngle,phaseTargets[index])<=limits.initialSpin,'actual trusted input missed initial spin phase');return event;
   };
   const mid=async(name,start,target)=>{
    await page.waitForFunction(({from,to})=>{
@@ -156,8 +200,10 @@ async function captureOne(root,label,view){
   // deliberately has a different duration at 800ms. Validate actual event
   // timing and record the actual starting position of the reversal.
   const afterDelay=async(id,first,mode)=>{
-   await page.waitForFunction(({t,delay})=>performance.now()>=t+delay,{t:first.time,delay:limits.fixedInputMs},{timeout:120000,polling:'raf'});
-   await action(id);const second=await actualEvent(1);assertInput(second,{id,skylight:mode,transitioning:true});assertInputTiming(first,second);return second;
+   // A short preregistered dispatch lead leaves the original actual-event
+   // tolerance unchanged; no action is attempted after its deadline.
+   const target=first.time+limits.fixedInputMs,point=await awaitPoint({id,mode,transitioning:true,earliest:target-50,latest:target+limits.inputToleranceMs});
+   const second=await inputPoint(point,id,1,mode,true);assertInputTiming(first,second);return second;
   };
   e=await clickAligned(2,'skylight-button',false);assertSamePose(e.pose,expectedRoom);
   const reversal=await afterDelay('skylight-button',e,true);
@@ -168,6 +214,7 @@ async function captureOne(root,label,view){
   assert.deepEqual(unexpected,[],'unexpected network/service worker/WebSocket');assert.deepEqual(errors,[],'runtime errors');assert.ok(requests.includes('/'));
   report={label,viewport:view,viewportReadback,emulatedTouch:view.touch,deviceScaleFactor:1,reducedMotion:false,browser:browserVersion,configuredRendererFlags:['--enable-webgl','--enable-unsafe-swiftshader'],rendererReadback,season:'newyear supported public preview',orbitRate:0,orbitTime:0,initial,shots,files,networkPaths:[...new Set(requests)].sort(),unexpected:0,pageErrors:0};
  }finally{
+  // Closing the same browser context also releases its CDP session.
   if(context)await context.close();
   await new Promise(done=>server.close(done));
  }
