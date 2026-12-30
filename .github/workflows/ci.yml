@@ -26,3 +26,108 @@ jobs:
       - run: npm run qualify:site
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:browser
+
+  skylight-motion-evidence:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        view: [desktop, portrait]
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      CAPTURE_VIEW: ${{ matrix.view }}
+      CAPTURE_DIR: ${{ runner.temp }}/skylight-motion-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.view }}
+    steps:
+      # The parent CI workflow also runs on pushes and unrelated PRs. Only a
+      # same-repository PR reaches this job. Evaluate the exact event-pinned
+      # change set before any heavyweight setup; a missing ref or diff error
+      # must fail rather than report the motion check as not applicable.
+      - name: Checkout public candidate history for applicability
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: applicability
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Evaluate exact changed paths
+        id: applicability
+        working-directory: applicability
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git cat-file -e "$BASE_SHA^{commit}"
+          git cat-file -e "$HEAD_SHA^{commit}"
+          # app.js holds the live Skylight toggle, visibility and camera update;
+          # conservatively qualify all edits to that shared file.
+          if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- \
+              src/app.js src/skylight-camera.js \
+              scripts/skylight-motion-capture.mjs scripts/skylight-capture-contract.mjs \
+              test/skylight-capture-contract.test.mjs .github/workflows/ci.yml \
+              .github/workflows/skylight-motion-evidence.yml; then
+            echo "SKYLIGHT_CAPTURE_NOT_APPLICABLE: exact comparison has no scoped path changes"
+            echo "required=false" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            test "$status" = 1
+            echo "SKYLIGHT_CAPTURE_REQUIRED: qualifying both viewport pairs"
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout exact public baseline
+        if: steps.applicability.outputs.required == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: baseline
+          persist-credentials: false
+          lfs: true
+      - name: Checkout exact public candidate
+        if: steps.applicability.outputs.required == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: candidate
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        if: steps.applicability.outputs.required == 'true'
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Build immutable public baseline
+        if: steps.applicability.outputs.required == 'true'
+        working-directory: baseline
+        run: |
+          npm ci
+          npm run build
+      - name: Build immutable public candidate
+        if: steps.applicability.outputs.required == 'true'
+        working-directory: candidate
+        run: |
+          npm ci
+          npm run build
+          node --test test/skylight-capture-contract.test.mjs
+      - name: Install existing pinned browser
+        if: steps.applicability.outputs.required == 'true'
+        working-directory: candidate
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Capture and verify matched motion for this viewport
+        if: steps.applicability.outputs.required == 'true'
+        working-directory: candidate
+        run: node scripts/skylight-motion-capture.mjs ../baseline "$BASE_SHA" "$HEAD_SHA" "$CAPTURE_VIEW" "$CAPTURE_DIR"
+      # No capture upload on failed validation. The regular CI workflow and
+      # all release checks stay independent and unchanged.
+      - name: Upload bounded public motion evidence
+        if: steps.applicability.outputs.required == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: skylight-motion-evidence-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.view }}
+          path: ${{ env.CAPTURE_DIR }}
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
