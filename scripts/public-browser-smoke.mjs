@@ -28,7 +28,38 @@ const page=await context.newPage();page.on('pageerror',e=>errors.push(String(e))
 const snap=()=>page.evaluate(()=>window.keplerSnapshot());
 const wait=(predicate,arg,timeout=120000)=>page.waitForFunction(predicate,arg,{timeout,polling:'raf'});
 async function waitReady(){await wait(()=>window.keplerSnapshot?.().ready===true);}
-async function assertRoom(id){await wait(id=>{let s=window.keplerSnapshot();return s.module===id&&!s.travel},id);const s=await snap();assert.equal(s.module,id);assert.equal(s.visited.length,0);assert.equal(s.distantFurnishings.count,10);assert.ok(!s.distantFurnishings.visible.includes(id));return s;}
+async function assertSkylightMembership(id){
+ const button=page.locator('#skylight-button');assert.equal(await button.count(),1,'Skylight must remain in authored HUD');
+ assert.equal(await button.isVisible(),id==='observatory','Skylight membership in '+id);
+}
+async function assertRoom(id){await wait(id=>{let s=window.keplerSnapshot();return s.module===id&&!s.travel},id);const s=await snap();assert.equal(s.module,id);assert.equal(s.visited.length,0);assert.equal(s.distantFurnishings.count,10);assert.ok(!s.distantFurnishings.visible.includes(id));await assertSkylightMembership(id);return s;}
+async function assertHudHit(id){
+ const control=page.locator('#'+id);assert.equal(await control.count(),1,id+' must occur once');assert.ok(await control.isVisible(),id+' is hidden');
+ const hit=await control.evaluate(el=>{const b=el.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;return {width:b.width,height:b.height,inside:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,within:el.contains(document.elementFromPoint(x,y))};});
+ assert.ok(hit.width>0&&hit.height>0&&hit.inside&&hit.within,id+' has no unobstructed HUD hit target');
+}
+async function assertObservatoryHud(){
+ for(const id of ['relay-open','skylight-button','hud-toggle','help-button','jump-button','recenter'])await assertHudHit(id);
+}
+async function assertHudPreferences(){
+ const toggle=page.locator('#hud-toggle');
+ assert.equal(await toggle.getAttribute('aria-pressed'),'false');await assertObservatoryHud();
+ await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+ assert.ok(await page.locator('[data-hud-panel]').evaluateAll(elements=>elements.length>0&&elements.every(el=>el.hidden)));
+ await assertObservatoryHud();
+ await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'false');await assertObservatoryHud();
+}
+async function enterSkylight(){
+ await assertHudHit('skylight-button');await page.locator('#skylight-button').click();
+ await wait(()=>{const s=window.keplerSnapshot();return s.skylight&&!s.transitioning;});
+ const button=page.getByRole('button',{name:'Return to deck',exact:true});
+ assert.equal(await button.getAttribute('aria-pressed'),'true');await assertHudHit('skylight-button');
+}
+async function returnFromSkylight(){
+ await page.getByRole('button',{name:'Return to deck',exact:true}).click();
+ await wait(()=>{const s=window.keplerSnapshot();return !s.skylight&&!s.transitioning;});
+ assert.equal(await page.getByRole('button',{name:'Skylight',exact:true}).getAttribute('aria-pressed'),'false');await assertHudHit('skylight-button');
+}
 async function settings({quality,cinematic}={}){await page.locator('#help-button').click();if(quality)await page.locator('#shadow-quality').selectOption(quality);if(typeof cinematic==='boolean')await page.locator('#travel-enabled').setChecked(cinematic);await page.locator('#help-close').click();}
 async function walk(name){await page.getByRole('button',{name:'Walk to '+name,exact:true}).click();await wait(name=>window.keplerSnapshot().walkStatus.includes('Arrived at '+name),name,120000);}
 async function enter(name){await walk(name);await page.locator('#visit-button').click();console.log('ACTUAL_ENTER',name);}
@@ -90,12 +121,22 @@ try{
  // The current build opens offline chat from the genuine smartphone control.
  await chatButton.click();await page.getByText('Communications are disabled in this standalone demo.',{exact:true}).waitFor({state:'visible'});assert.equal(await page.locator('#relay-send').isEnabled(),false);assert.equal(await page.locator('#relay-thread-link').isVisible(),false);await page.locator('#relay-close').click();
  if(args.length)await settings({quality:'low'});
- if(args.length){await saveFrame('observatory','canvas');await page.locator('#skylight-button').click();await wait(()=>{const s=window.keplerSnapshot();return s.skylight&&!s.transitioning;});await saveFrame('skylight','canvas');await page.getByRole('button',{name:'Return to deck',exact:true}).click();await wait(()=>{const s=window.keplerSnapshot();return !s.skylight&&!s.transitioning;});}
+ if(!args.length)await assertHudPreferences();
+ if(args.length)await saveFrame('observatory','canvas');
+ await enterSkylight();if(args.length)await saveFrame('skylight','canvas');await returnFromSkylight();
  if(args.length)await settings({quality:'off'});
  // Natural local travel to first hub; capture a real physical docked cabin if requested.
  const firstRoute={source:'observatory',target:'habitat',kind:'hatch'};
  await beginObservedTravel('Crew habitat hatch',firstRoute);if(args.length){await wait(()=>window.keplerSnapshot().travel?.stage==='walk-in');await saveFrame('boarding','viewport');}await finishObservedTravel(firstRoute);
  if(args.length)await saveFrame('crew-habitat','canvas');
+ // Use the existing instant-travel setting for a bounded real return through
+ // the same adjacent hatch, without replacing either required physical journey.
+ if(!args.length){
+  await settings({cinematic:false});await enter('Orbital observatory hatch');await assertRoom('observatory');
+  await assertHudHit('skylight-button');await enterSkylight();await returnFromSkylight();
+  await enter('Crew habitat hatch');await assertRoom('habitat');await settings({cinematic:true});
+  console.log('PUBLIC_HUD_CONTRACT_PASS',JSON.stringify({skylightInitial:true,hideShow:true,awayHidden:true,returned:true}));
+ }
  const tetherRoute={source:'habitat',target:'resource-loop',kind:'tether'};
  await beginObservedTravel('Tether shuttle · Expansion cap',tetherRoute);
  if(args.length){
