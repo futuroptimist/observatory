@@ -36,7 +36,7 @@ WASD moves, arrows or drag look, F interacts, Space jumps, L opens the skylight,
 
 ## Architecture
 
-Editable Blender assets are the source of truth; GLB assets are deterministic browser runtime geometry. The station’s authoritative graph has eight local pressure routes and one unique guided tether shuttle crossing the spin axis. [Geometry design](docs/geometry.md) describes the actual scene and [depth-audit guide](docs/depth-audit.md) explains the strict regression checks. [Public demo boundaries](docs/public-demo.md) describe the inert synthetic integrations.
+Editable Blender assets are the source of truth; GLB assets are deterministic browser runtime geometry. The station’s authoritative graph has eight local pressure routes and one unique guided tether shuttle crossing the spin axis. [Geometry design](docs/geometry.md) describes the actual scene and [depth-audit guide](docs/depth-audit.md) explains the strict regression checks. [Public demo boundaries](docs/public-demo.md) describe the inert synthetic integrations. The [techniques handbook](docs/techniques/README.md) explains how to document, reproduce and review engineering techniques.
 
 ## Qualification and license
 
