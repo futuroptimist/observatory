@@ -4,9 +4,16 @@
   "component": "source-control-lfs-transport",
   "longForm": "outages/2026-12-28-blender-lfs-migration.md",
   "rootCause": "The initial public source PR used ordinary Git for editable .blend binaries. The desired baseline uses Git LFS for original Blender sources, while runtime GLBs remain in Git. The available repository connector has Git object operations but no direct authenticated LFS upload; the local GitHub CLI was not authenticated.",
-  "resolution": "OPEN: the prior PR is held unmerged. A narrow trusted repository-scoped migration workflow will transfer only eight already-reviewed existing public Git blobs, first requiring a hosted synthetic proof and exact independent cold object verification. A clean replacement PR with LFS pointers must qualify before the original PR can be superseded.",
+  "resolution": "RECOVERED: hosted synthetic and eight-original-object transfers passed with zero remote ref writes; clean replacement #4 merged and independently cold-verified. Timing fix #5 merged and exact natural main full CI and LFS verification passed without asset changes. Superseded #1 closed unmerged and completed #3 closed. This retirement change removes the one-time writable workflow path and disables its executable entry point; live retirement requires its own qualified merge. Read-only verification and original assets remain.",
   "references": [
     "https://github.com/futuroptimist/observatory/pull/1",
+    "https://github.com/futuroptimist/observatory/issues/3",
+    "https://github.com/futuroptimist/observatory/pull/4",
+    "https://github.com/futuroptimist/observatory/pull/5",
+    "https://github.com/futuroptimist/observatory/actions/runs/52448897690",
+    "https://github.com/futuroptimist/observatory/actions/runs/52450048806",
+    "https://github.com/futuroptimist/observatory/actions/runs/52479779783",
+    "https://github.com/futuroptimist/observatory/actions/runs/52479779798",
     "docs/lfs-migration.md",
     ".gitattributes"
   ]

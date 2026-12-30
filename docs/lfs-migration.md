@@ -1,59 +1,45 @@
-# One-time Git LFS migration of the original Blender sources
+# Retired one-time Git LFS migration of the original Blender sources
 
-This bootstrap is intentionally separate from the initial application source PR. It
-adds Git LFS attributes for `*.blend` only; `.glb` runtime files remain ordinary
-Git. It never commits source bytes or updates Git refs. The previous public PR
-contains eight already-reviewed original Blender blobs; this transfer uses those
-exact existing Git blob coordinates, not a new raw blob upload. They total
-6,801,938 bytes, with the largest file 4,479,572 bytes.
+The one-time bootstrap is complete. Git LFS attributes apply to `*.blend` only;
+`.glb` runtime files remain ordinary Git. The migration transferred eight
+already-reviewed original public Blender blobs, totaling 6,801,938 bytes (largest
+4,479,572 bytes), without writing Git refs or uploading new raw Git history.
 
-## Trust and authorization
+## Current workflow: read-only verification
 
-The write-capable job is scoped to `contents: write` in this repository, and runs
-only on a newly created issue comment from the exact repository owner's numeric
-account on an open owner-created issue titled `Observatory LFS migration queue`.
-Both the job condition and the runner script independently check the repository,
-owner, sender, queue and event context. The job checks out the trusted default
-branch event SHA, not PR code. The separate PR/push verification job has only
-`contents: read` and is for local mock tests. No PAT, deploy key, credential
-setting or persistent secret is required. The GitHub Actions token is ephemeral;
-the isolated Git credential helper is limited to this repository's HTTPS LFS
-endpoint. Raw event data, file bytes, credentials and transfer URLs never appear
-in the receipt. There are no ref writes, external arbitrary URLs, shell inputs,
-or user-supplied object coordinates.
+The earlier owner-only `issue_comment` transfer job and its `contents: write`
+permission are removed by this retirement change. The executable migration
+entry point fails closed before reading event data, credentials or accessing the
+network. Its historical implementation is fail-closed to live endpoints and real
+credentials; only the exact same-port literal HTTP loopback mock and synthetic
+test token are permitted.
+The workflow runs only on pushes to `main` and pull requests targeting `main`,
+with `contents: read`, no persisted checkout credentials, no real remote LFS transfer and no
+owner-comment activation. The ordinary source CI separately verifies the exact
+LFS pointers, hydrated original bytes and ordinary Git GLBs.
 
-The only valid commands (exact comment body) are:
+The old proof and asset commands are historical, no longer valid operations.
+Do not repost them or reopen the queue. Future editable Blender assets follow
+normal Git LFS contributor workflow; do not restore the temporary writer or
+change token permissions, credentials, billing limits or security settings.
 
-```text
-@observatory-lfs-migrate-v1 proof
-@observatory-lfs-migrate-v1 assets
-```
+## Recorded evidence
 
-The first transfers a 43-byte committed synthetic fixture (not personal data),
-then verifies a cold download. Before any asset transfer, that exact proof must
-be successfully downloaded from a separate empty LFS cache. The second command
-can only address the eight fixed reviewed original blob identities in the
-script. Every Git SHA-1, full-file SHA-256, length and Blender magic must match
-before the first LFS upload. Only `git lfs push --object-id` is used. Each exact
-object is downloaded into an independent empty LFS cache and verified. The
-GitHub LFS batch protocol handles existing objects without uploading them again.
-No Blender execution or arbitrary source path is allowed.
+- [Synthetic 43-byte proof](https://github.com/futuroptimist/observatory/actions/runs/52448897690) and
+  [eight original objects transfer](https://github.com/futuroptimist/observatory/actions/runs/52450048806)
+  succeeded with cold download and zero remote ref writes.
+- The clean replacement [PR #4](https://github.com/futuroptimist/observatory/pull/4)
+  merged from public `main`. An independent fresh anonymous cold-cache download
+  verified all eight exact LFS OIDs, byte lengths, original Git blob hashes and
+  Blender headers, and all fourteen runtime GLBs remained ordinary Git.
+- The [bounded timing repair #5](https://github.com/futuroptimist/observatory/pull/5)
+  merged with [natural full main CI](https://github.com/futuroptimist/observatory/actions/runs/52479779783)
+  and [read-only LFS verification](https://github.com/futuroptimist/observatory/actions/runs/52479779798)
+  successful on exact main `f92ba3f9cefe711f50e6631279e7f9510a7142f2`.
+- [Original PR #1](https://github.com/futuroptimist/observatory/pull/1) was closed
+  unmerged as superseded; [migration queue #3](https://github.com/futuroptimist/observatory/issues/3)
+  was closed completed. No branch or history deletion was performed.
 
-Expected result: `OBSERVATORY_LFS_COLD_TRANSFER_PASS`, matching paths, SHA-256
-OIDs and lengths, and `remoteRefWrites: 0`. A local loopback mock pass is not
-hosted LFS evidence. Stop on any incomplete or ambiguous hosted result; do not
-publish pointers until the exact hosted transfer and independently cold-verified
-object download succeed. Do not send repeat commands while a transfer is active.
-A clean replacement PR can then be rooted in current public main, with ordinary
-Git LFS pointer text for the eight `.blend` sources and regular Git GLBs.
-
-This job is a one-time migration mechanism, not a general-purpose art uploader.
-Close the queue issue and retire the write-capable workflow after the clean
-replacement is qualified, without removing any original asset from LFS. Do not
-change repository token permissions, billing limits, credentials or security
-settings to bypass a failure. The known initial raw-source PR is not to be merged.
-
-References: [GitHub issue-comment event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#issue_comment),
-[workflow token](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token),
-[Git blob API](https://docs.github.com/en/rest/git/blobs),
-[Git LFS batch protocol](https://github.com/git-lfs/git-lfs/blob/main/docs/api/batch.md).
+The retirement change must qualify and merge before the previous workflow's
+write capability is considered removed from the live default branch. See the
+[paired incident record](../outages/2026-12-28-blender-lfs-migration.md).
