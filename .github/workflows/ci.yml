@@ -39,7 +39,6 @@ jobs:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       CAPTURE_VIEW: ${{ matrix.view }}
-      CAPTURE_DIR: ${{ runner.temp }}/skylight-motion-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.view }}
     steps:
       # The parent CI workflow also runs on pushes and unrelated PRs. Only a
       # same-repository PR reaches this job. Evaluate the exact event-pinned
@@ -118,6 +117,8 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium
       - name: Capture and verify matched motion for this viewport
         if: steps.applicability.outputs.required == 'true'
+        env:
+          CAPTURE_DIR: ${{ runner.temp }}/skylight-motion-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.view }}
         working-directory: candidate
         run: node scripts/skylight-motion-capture.mjs ../baseline "$BASE_SHA" "$HEAD_SHA" "$CAPTURE_VIEW" "$CAPTURE_DIR"
       # No capture upload on failed validation. The regular CI workflow and
@@ -127,7 +128,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: skylight-motion-evidence-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.view }}
-          path: ${{ env.CAPTURE_DIR }}
+          path: ${{ runner.temp }}/skylight-motion-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.view }}
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
