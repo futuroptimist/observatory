@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 export const CAPTURE_LIMITS=Object.freeze({
  initialPosition:.03,initialAngle:.012,initialFov:.1,initialSpin:.25,
  fixedInputMs:800,inputToleranceMs:175,pairInputToleranceMs:175,
- actionPointMaxAgeMs:500,actionPointPixelTolerance:2,maxScreenshotSampleGapMs:450,
+ actionPointPixelTolerance:2,maxScreenshotSampleGapMs:450,
  midLow:.30,midHigh:.70,midSpan:.24,midPosition:2.0,midAngle:.40,midFov:2,midBracketMs:450,
  stablePosition:.02,stableAngle:.01,stableFov:.1,stableBracketMs:1500,
  maxTraceSamples:8000,maxVideoBytes:32*1024*1024,maxPngBytes:3*1024*1024});
@@ -77,11 +77,33 @@ export function assertActionPoint(point,id,viewport){
  assert.ok([point.x,point.y,point.time,point.skyAngle].every(Number.isFinite),'invalid action point');
  assert.ok(point.x>=0&&point.x<viewport.width&&point.y>=0&&point.y<viewport.height,'action point outside viewport');
 }
+// The transport delay alone is not the correctness criterion: the same
+// synchronous trusted event must still hit the live actionable target.
+export function assertLiveHitReceipt(point,event,id,viewport){
+ assertActionPoint(point,id,viewport);
+ assert.ok(event&&event.id===id&&event.trusted===true&&Number.isFinite(event.time),'actual trusted input required');
+ const live=event.live;assertActionPoint(live,id,viewport);
+ assert.equal(live.eventHitId,id,'actual event hit target mismatch');
+ const age=event.time-point.time;
+ assert.ok(age>=0&&live.time>=event.time&&event.pose?.time>=live.time,'nonmonotonic action event');
+ const tol=CAPTURE_LIMITS.actionPointPixelTolerance;
+ assert.ok(Math.hypot(live.x-point.x,live.y-point.y)<=tol,'stale or relocated action point');
+ assert.ok(Number.isFinite(event.x)&&Number.isFinite(event.y)&&Math.hypot(event.x-point.x,event.y-point.y)<=tol&&Math.hypot(event.x-live.x,event.y-live.y)<=tol,'actual event missed action point');
+ return age; // measured diagnostic, not a proxy for live target/phase validity
+}
 export function assertActionReceipt(point,event,{id,skylight,transitioning},viewport){
- assertActionPoint(point,id,viewport);assert.equal(point.skylight,skylight);assert.equal(point.transitioning,transitioning);assertInput(event,{id,skylight,transitioning});
- const age=event.time-point.time;assert.ok(age>=0&&age<=CAPTURE_LIMITS.actionPointMaxAgeMs,'stale action point');
- assert.ok(Number.isFinite(event.x)&&Number.isFinite(event.y)&&Math.hypot(event.x-point.x,event.y-point.y)<=CAPTURE_LIMITS.actionPointPixelTolerance,'actual event missed action point');
- return age;
+ const age=assertLiveHitReceipt(point,event,id,viewport);
+ for(const p of [point,event.live]){assert.equal(p.skylight,skylight);assert.equal(p.transitioning,transitioning);}
+ assertInput(event,{id,skylight,transitioning});return age;
+}
+export function assertOrbitSetupChanges(changes,pointerTime){
+ assert.ok(Number.isFinite(pointerTime)&&Array.isArray(changes)&&changes.length>0,'actual trusted orbit control change required');
+ let last=pointerTime;
+ for(const c of changes){assert.ok(c.id==='orbit-rate'&&c.trusted===true&&Number.isFinite(c.time)&&c.time>=last,'invalid orbit control change');last=c.time;}
+ assert.equal(changes.at(-1).value,'0','orbit did not select pause');
+}
+export function assertSetupState(state,touch){
+ assert.deepEqual(state,{menuOpen:false,orbitChecked:!touch,rate:'0',orbitRate:0,orbitTime:0},'actual menu/checkbox/orbit setup mismatch');
 }
 export function assertMidPair(a,b){
  assert.equal(a.kind,'mid');assert.equal(b.kind,'mid');

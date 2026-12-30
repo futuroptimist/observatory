@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assertInitialPair,assertScreenshotBracket,assertContinuousBracket,assertActionPoint,assertActionReceipt,assertMidPair,assertInput,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact} from '../scripts/skylight-capture-contract.mjs';
+import {assertInitialPair,assertScreenshotBracket,assertContinuousBracket,assertActionPoint,assertLiveHitReceipt,assertActionReceipt,assertOrbitSetupChanges,assertSetupState,assertMidPair,assertInput,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact} from '../scripts/skylight-capture-contract.mjs';
 const q=t=>[0,Math.sin(t/2),0,Math.cos(t/2)];
 const pose=(over={})=>({time:0,position:[0,7,12],quaternion:q(0),actor:[0,4.7],fov:54,skyAngle:0,orbitTime:0,orbitRate:0,module:'observatory',visited:0,shadow:'off',shadowEffective:false,canvas:{width:1280,height:800,cssWidth:1280,cssHeight:800},drawCalls:1,triangles:2,season:'newyear',seasonPreview:true,skylight:false,transitioning:false,...over});
 test('matched initial camera, view state, epoch, synthetic season and spin required',()=>{
@@ -53,12 +53,32 @@ test('surface screenshot requires bounded continuous observation, not equal endp
  const m={kind:'mid',start:a,target};assertContinuousBracket(mid(100,.9),mid(300,1.1),[mid(200,1)],m);
  assert.throws(()=>assertContinuousBracket(mid(100,.9),mid(300,1.1),[mid(200,.1)],m),/phase outside/);
 });
-test('actual input receipt rejects obscured, disabled, out-of-view, stale, wrong-position or untrusted event',()=>{
+test('actual input must prove event-time live target, not proxy transport age',()=>{
  const viewport={width:390,height:844},id='skylight-button',mode={id,skylight:false,transitioning:false};
  const p={id,hitId:id,enabled:true,visible:true,x:40,y:70,time:100,skyAngle:0,skylight:false,transitioning:false};
- const event={id,trusted:true,time:200,x:40,y:70,pose:pose({time:200})};
+ const event={id,trusted:true,time:200,x:40,y:70,live:{...p,time:201,eventHitId:id},pose:pose({time:202})};
  assertActionPoint(p,id,viewport);assert.equal(assertActionReceipt(p,event,mode,viewport),100);
+ // Actual baseline showed 892.6ms transport with an in-phase native click;
+ // do not reject that delay solely if live input correctness is proven.
+ const delayed={...event,time:992.6,live:{...event.live,time:993},pose:pose({time:994,skyAngle:-.079})};
+ assert.equal(assertActionReceipt(p,delayed,mode,viewport),892.6);
  for(const change of [{hitId:'overlay'},{enabled:false},{visible:false},{x:390},{time:NaN}])assert.throws(()=>assertActionPoint({...p,...change},id,viewport));
- for(const change of [{time:650},{time:90},{x:50},{id:'other'},{trusted:false}])assert.throws(()=>assertActionReceipt(p,{...event,...change},mode,viewport));
+ for(const change of [{time:90},{x:50},{id:'other'},{trusted:false},{live:null},{pose:pose({time:199})}])assert.throws(()=>assertActionReceipt(p,{...event,...change},mode,viewport));
+ for(const change of [{eventHitId:'overlay'},{hitId:'other'},{enabled:false},{visible:false},{x:50},{time:199},{skylight:true},{transitioning:true}])assert.throws(()=>assertActionReceipt(p,{...event,live:{...event.live,...change}},mode,viewport));
  assert.throws(()=>assertActionReceipt({...p,transitioning:true},event,mode,viewport));
+ // Setup uses the same native coordinate/trust proof while the orbit is
+ // still moving; actual menu/check/rate state is independently read in browser.
+ assert.equal(assertLiveHitReceipt(p,{...event,pose:pose({time:202,orbitRate:1,orbitTime:55})},id,viewport),100);
+ assert.throws(()=>assertLiveHitReceipt(p,{...event,live:{...event.live,eventHitId:'other'}},id,viewport));
+ // No relaxation to motion timing when delivery is slow.
+ assert.throws(()=>assertInputTiming({time:100},{time:1300}));
+});
+
+test('setup state needs actual trusted orbit selection and independent final menu/checkbox/epoch readback',()=>{
+ const change={id:'orbit-rate',trusted:true,time:110,value:'0'};
+ assertOrbitSetupChanges([change],100);
+ for(const changes of [[],[{...change,trusted:false}],[{...change,time:90}],[{...change,value:'1'}],[{...change,id:'unrelated'}]])assert.throws(()=>assertOrbitSetupChanges(changes,100));
+ const state={menuOpen:false,orbitChecked:true,rate:'0',orbitRate:0,orbitTime:0};
+ assertSetupState(state,false);assertSetupState({...state,orbitChecked:false},true);
+ for(const change of [{menuOpen:true},{orbitChecked:false},{rate:'1'},{orbitRate:1},{orbitTime:1}])assert.throws(()=>assertSetupState({...state,...change},false));
 });
