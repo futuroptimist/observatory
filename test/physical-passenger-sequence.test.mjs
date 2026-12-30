@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {readFile} from 'node:fs/promises';import {makeCrabRig} from '../src/crab-rig.js';import {attachCrabPhone} from '../src/monitor-geometry.js';
-import {MODULES} from '../src/station-modules.js';import {makePhysicalHatch} from '../src/physical-hatch.js';import {makePhysicalPassengerSequence,podQuaternion,timeline,timelineSample,startPassengerPlayback,samplePassengerPlayback} from '../src/physical-passenger-sequence.js';
+import {MODULES} from '../src/station-modules.js';import {makePhysicalHatch} from '../src/physical-hatch.js';import {makePhysicalPassengerSequence,podQuaternion,timeline,timelineSample,startPassengerPlayback,samplePassengerPlayback,passengerTravelFraction} from '../src/physical-passenger-sequence.js';
 const V=a=>new T.Vector3(...a),Y=new T.Vector3(0,1,0);
 test('continuous real original actor crosses both aligned station and pod apertures, no clone or hiding; camera stable at stage seams',async()=>{
  const bytes=await readFile(new URL('../assets/crab.glb',import.meta.url));const {scene:actor}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
@@ -62,7 +62,7 @@ test('all eighteen actual tangent layouts produce stationary aligned boarding, c
    const stage=tr.timeline.stages.find(s=>s.stage==='travel');
    for(let i=0;i<=100;i++){
     const t=i/100,elapsed=stage.start+(stage.end-stage.start)*t,s=tr.sample(elapsed,1.3);
-    const f=t*t*t*(t*(6*t-15)+10),frame=sampleRoute(f),bearing=tr.cabin.guideRoot;
+    const f=passengerTravelFraction(r,t),frame=sampleRoute(f),bearing=tr.cabin.guideRoot;
     bearing.updateMatrixWorld(true);
     const axis=V([0,0,1]).transformDirection(bearing.matrixWorld);
     assert.ok(Math.abs(axis.dot(V(frame.tangent)))>1-1e-7,'gimbaled carriage really follows guide tangent');

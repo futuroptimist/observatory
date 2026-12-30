@@ -60,11 +60,61 @@ function cubicGeometry(source,target,parameters){
 // pressure cabin can rotate its own attitude independently of translation.
 function tetherGeometry(source,target){
  const sa=4.25,sb=4.25,A=add(source.axisThreshold,mul(source.outward,sa)),B=add(target.axisThreshold,mul(target.outward,sb)),C=[0,36,38],D=[0,364,38],vertical=[0,1,0];
- const bezier=(a,b,c,d)=>{const at=t=>{const v=1-t;return sum(mul(a,v**3),mul(b,3*v*v*t),mul(c,3*v*t*t),mul(d,t**3));};const derivatives=t=>{const v=1-t;return {d1:sum(mul(sub(b,a),3*v*v),mul(sub(c,b),6*v*t),mul(sub(d,c),3*t*t)),d2:sum(mul(add(sub(c,mul(b,2)),a),6*v),mul(add(sub(d,mul(c,2)),b),6*t))};};return {at,derivatives};};
- const first=bezier(A,add(A,mul(source.outward,17)),sub(C,mul(vertical,19)),C),middle=bezier(C,add(C,mul(sub(D,C),1/3)),add(C,mul(sub(D,C),2/3)),D),last=bezier(D,add(D,mul(vertical,19)),add(B,mul(target.outward,17)),B),pieces=[first,middle,last];
+ function bezier(points){
+  const evaluate=(ps,t)=>{const work=ps.map(p=>[...p]);for(let n=ps.length-1;n>0;n--)for(let i=0;i<n;i++)work[i]=mix(work[i],work[i+1],t);return work[0];};
+  const derive=ps=>ps.slice(1).map((p,i)=>mul(sub(p,ps[i]),ps.length-1));
+  const d1=derive(points),d2=derive(d1);
+  return {at:t=>evaluate(points,t),derivatives:t=>({d1:evaluate(d1,t),d2:evaluate(d2,t)}),speedBound:Math.max(...d1.map(len))};
+ }
+ // Septic bends: the first and last four control points are collinear.
+ // Curvature AND its arc-length derivative vanish at straight joins, even
+ // though the cabin continues moving. Handles in metres preserve the
+ // authored docking/shaft endpoints and conservative bend/guide clearance.
+ const turn=(a,b,u,v,p,q)=>bezier([a,...p.map(h=>add(a,mul(u,h))),...q.slice().reverse().map(h=>sub(b,mul(v,h))),b]);
+ const first=turn(A,C,source.outward,vertical,[2.7,5.2,21.4],[2.9,7.2,23.4]);
+ const middle=bezier([C,mix(C,D,1/3),mix(C,D,2/3),D]);
+ const last=turn(D,B,vertical,mul(target.outward,-1),[3.5,10.9,27.7],[3.3,4.2,20]),pieces=[first,middle,last];
  const choose=t=>{const n=Math.min(2,Math.floor(t*3));return [pieces[n],3*t-n];};
- return {sa,sb,count:Math.ceil(3*(D[1]-C[1])/.18),at(t){const [p,u]=choose(t);return p.at(u);},derivatives(t){const [p,u]=choose(t),{d1,d2}=p.derivatives(u);return {d1:mul(d1,3),d2:mul(d2,9)};}};
+ // Each polynomial derivative is bounded by the convex hull of its
+ // derivative controls; divisible by three so every join is a sample.
+ return {sa,sb,count:3*Math.ceil(Math.max(...pieces.map(p=>p.speedBound))/.18),at(t){const [p,u]=choose(t);return p.at(u);},derivatives(t){const [p,u]=choose(t),{d1,d2}=p.derivatives(u);return {d1:mul(d1,3),d2:mul(d2,9)};}};
 }
+// Use one shared analytic arc for the pressure mesh, guide and car. The
+// sampled mesh remains bounded by 18cm chords; the moving car no longer
+// differentiates those chords. Three-point Gauss quadrature integrates
+// speed on each small, exactly join-aligned interval.
+function exactTetherArc(curve){
+ const speed=t=>len(curve.derivatives(t).d1);
+ const integrate=(a,b)=>{const m=(a+b)/2,h=(b-a)/2,q=h*Math.sqrt(3/5);return h*(5/9*speed(m-q)+8/9*speed(m)+5/9*speed(m+q));};
+ const cumulative=[0],n=curve.count;
+ for(let i=1;i<=n;i++){
+  const next=cumulative.at(-1)+integrate((i-1)/n,i/n);
+  if(!Number.isFinite(next)||next<=cumulative.at(-1))throw Error('Invalid tether arc interval');
+  cumulative.push(next);
+ }
+ const total=cumulative.at(-1);
+ function atDistance(d){
+  const d0=Math.max(0,Math.min(total,d));
+  if(d0===0||d0===total){const t=d0===0?0:1;return sample(curve.at(t),curve.derivatives(t).d1);}
+  let lo=0,hi=n;while(hi-lo>1){const mid=(lo+hi)>>1;if(cumulative[mid]<=d0)lo=mid;else hi=mid;}
+  const t0=lo/n,t1=hi/n;let l=t0,r=t1,t=t0+(t1-t0)*(d0-cumulative[lo])/(cumulative[hi]-cumulative[lo]);
+  // Bounded bracketed Newton solving to a physical distance tolerance.
+  // A bad inversion fails rather than silently snapping to a chord.
+  for(let i=0;i<6;i++){
+   const error=cumulative[lo]+integrate(t0,t)-d0;
+   if(Math.abs(error)<1e-10)return sample(curve.at(t),curve.derivatives(t).d1);
+   if(error>0)r=t;else l=t;const next=t-error/speed(t);t=next>l&&next<r?next:(l+r)/2;
+  }
+  if(Math.abs(cumulative[lo]+integrate(t0,t)-d0)>1e-9)throw Error('Tether arc inversion did not converge');
+  return sample(curve.at(t),curve.derivatives(t).d1);
+ }
+ return Object.freeze({cumulative:freeze(cumulative),length:total,atDistance});
+}
+function exactRouteArc(curveArc,front,back){
+ const a=Math.max(1,Math.ceil(front/.18)),b=Math.max(1,Math.ceil(back/.18));
+ return freeze([...Array.from({length:a},(_,i)=>front*i/a),...curveArc.cumulative.map(x=>front+x),...Array.from({length:b},(_,i)=>front+curveArc.length+back*(i+1)/b)]);
+}
+const reversedArc=arc=>freeze([...arc].reverse().map(s=>arc.at(-1)-s));
 const sample=(point,tangent)=>Object.freeze({point:freeze([...point]),tangent:freeze(unit(tangent))});
 function lineSamples(a,b,tangent,includeEnd=true){const steps=Math.max(1,Math.ceil(len(sub(b,a))/.18));return Array.from({length:steps+(includeEnd?1:0)},(_,i)=>sample(mix(a,b,i/steps),tangent));}
 function arcTable(samples){const cumulative=[0];for(let i=1;i<samples.length;i++)cumulative.push(cumulative.at(-1)+len(sub(samples[i].point,samples[i-1].point)));return freeze(cumulative);}
@@ -73,13 +123,15 @@ function canonicalRoute(key){
  const sourceDock=portalDock(sourceId,portal.id),targetDock=portalDock(targetId,returnPortal.id),parameters=freeze([...ROUTE_PARAMETERS[key]]),curve=portal.kind==='tether'?tetherGeometry(sourceDock,targetDock):cubicGeometry(sourceDock,targetDock,parameters),start=curve.at(0),end=curve.at(1),reverseOut=mul(targetDock.outward,-1),bend=[];
  for(let i=0;i<=curve.count;i++){const t=i/curve.count;bend.push(sample(curve.at(t),curve.derivatives(t).d1));}
  const pressureSamples=freeze([...lineSamples(sourceDock.axisThreshold,start,sourceDock.outward,false),...bend,...lineSamples(end,targetDock.axisThreshold,reverseOut,true).slice(1)]),travelSamples=freeze([...lineSamples(sourceDock.dockCenter,start,sourceDock.outward,false),...bend,...lineSamples(end,targetDock.dockCenter,reverseOut,true).slice(1)]);
- const pressureArc=arcTable(pressureSamples),arc=arcTable(travelSamples);
+ const tetherArc=portal.kind==='tether'?exactTetherArc(curve):null;
+ const pressureArc=tetherArc?exactRouteArc(tetherArc,curve.sa,curve.sb):arcTable(pressureSamples),arc=tetherArc?exactRouteArc(tetherArc,curve.sa-POD_LENGTH/2,curve.sb-POD_LENGTH/2):arcTable(travelSamples);
+ if(pressureArc.length!==pressureSamples.length||arc.length!==travelSamples.length)throw Error('Route arc/sample mismatch');
  return Object.freeze({key,source:sourceId,target:targetId,sourceId,targetId,portalId:portal.id,targetPortalId:returnPortal.id,sourceName:source.name,targetName:target.name,sourceDeck:source.deck,targetDeck:target.deck,kind:portal.kind,cross:source.deck!==target.deck,arrival:Object.freeze({...portal.arrival}),deckDelta:target.floorY-source.floorY,tetherSeparation:TETHER_SEPARATION,
-  sourceDock,targetDock,parameters,pressureSamples,travelSamples,pressurePoints:freeze(pressureSamples.map(s=>s.point)),points:freeze(travelSamples.map(s=>s.point)),pressureArc,arc,pressureLength:pressureArc.at(-1),length:arc.at(-1),start:sourceDock.dockCenter,end:targetDock.dockCenter,sourceStraight:curve.sa,targetStraight:curve.sb,curveDerivatives:curve.derivatives});
+  sourceDock,targetDock,parameters,...(tetherArc?{tetherArc,tetherReversed:false}:{}),pressureSamples,travelSamples,pressurePoints:freeze(pressureSamples.map(s=>s.point)),points:freeze(travelSamples.map(s=>s.point)),pressureArc,arc,pressureLength:pressureArc.at(-1),length:arc.at(-1),start:sourceDock.dockCenter,end:targetDock.dockCenter,sourceStraight:curve.sa,targetStraight:curve.sb,curveDerivatives:curve.derivatives});
 }
 function invertRoute(route){
- const source=MODULES[route.target],target=MODULES[route.source],portal=source.portals.find(p=>p.id===route.targetPortalId),reverse=samples=>freeze([...samples].reverse().map(s=>sample(s.point,mul(s.tangent,-1)))),pressureSamples=reverse(route.pressureSamples),travelSamples=reverse(route.travelSamples),pressureArc=arcTable(pressureSamples),arc=arcTable(travelSamples);
- return Object.freeze({...route,source:source.id,target:target.id,sourceId:source.id,targetId:target.id,portalId:portal.id,targetPortalId:route.portalId,sourceName:source.name,targetName:target.name,sourceDeck:source.deck,targetDeck:target.deck,arrival:Object.freeze({...portal.arrival}),deckDelta:target.floorY-source.floorY,sourceDock:route.targetDock,targetDock:route.sourceDock,pressureSamples,travelSamples,pressurePoints:freeze(pressureSamples.map(s=>s.point)),points:freeze(travelSamples.map(s=>s.point)),pressureArc,arc,pressureLength:pressureArc.at(-1),length:arc.at(-1),start:route.end,end:route.start,sourceStraight:route.targetStraight,targetStraight:route.sourceStraight,curveDerivatives:t=>{const {d1,d2}=route.curveDerivatives(1-t);return {d1:mul(d1,-1),d2};}});
+ const source=MODULES[route.target],target=MODULES[route.source],portal=source.portals.find(p=>p.id===route.targetPortalId),reverse=samples=>freeze([...samples].reverse().map(s=>sample(s.point,mul(s.tangent,-1)))),pressureSamples=reverse(route.pressureSamples),travelSamples=reverse(route.travelSamples),pressureArc=route.tetherArc?reversedArc(route.pressureArc):arcTable(pressureSamples),arc=route.tetherArc?reversedArc(route.arc):arcTable(travelSamples);
+ return Object.freeze({...route,source:source.id,target:target.id,sourceId:source.id,targetId:target.id,portalId:portal.id,targetPortalId:route.portalId,sourceName:source.name,targetName:target.name,sourceDeck:source.deck,targetDeck:target.deck,arrival:Object.freeze({...portal.arrival}),deckDelta:target.floorY-source.floorY,sourceDock:route.targetDock,targetDock:route.sourceDock,...(route.tetherArc?{tetherReversed:true}:{}),pressureSamples,travelSamples,pressurePoints:freeze(pressureSamples.map(s=>s.point)),points:freeze(travelSamples.map(s=>s.point)),pressureArc,arc,pressureLength:pressureArc.at(-1),length:arc.at(-1),start:route.end,end:route.start,sourceStraight:route.targetStraight,targetStraight:route.sourceStraight,curveDerivatives:t=>{const {d1,d2}=route.curveDerivatives(1-t);return {d1:mul(d1,-1),d2};}});
 }
 const ROUTES=Object.freeze(Object.fromEntries(Object.keys(ROUTE_PARAMETERS).map(key=>[key,canonicalRoute(key)])));
 const REVERSED=Object.freeze(Object.fromEntries(Object.entries(ROUTES).map(([key,r])=>[key,invertRoute(r)])));
@@ -88,15 +140,23 @@ export const uniquePhysicalRoutes=()=>Object.values(ROUTES);
 function atFraction(route,fraction,pressure){
  const f=Number.isFinite(fraction)?Math.max(0,Math.min(1,fraction)):0,samples=pressure?route.pressureSamples:route.travelSamples,arc=pressure?route.pressureArc:route.arc,total=arc.at(-1),distance=total*f;
  if(f===0||f===1){const s=samples[f===0?0:samples.length-1],dock=f===0?route.sourceDock:route.targetDock;return {point:[...s.point],tangent:[...s.tangent],up:[...dock.up],cabinFacing:[...s.tangent],distance};}
- let lo=0,hi=arc.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(arc[mid]<=distance)lo=mid;else hi=mid;}
- const t=(distance-arc[lo])/(arc[hi]-arc[lo]),point=mix(samples[lo].point,samples[hi].point,t),tangent=unit(mix(samples[lo].tangent,samples[hi].tangent,t));
+ let point,tangent;
+ if(route.tetherArc){
+  const front=route.sourceStraight-(pressure?0:POD_LENGTH/2),back=route.targetStraight-(pressure?0:POD_LENGTH/2);
+  if(distance<=front){point=add(samples[0].point,mul(route.sourceDock.outward,distance));tangent=[...route.sourceDock.outward];}
+  else if(distance>=total-back){point=add(samples.at(-1).point,mul(route.targetDock.outward,total-distance));tangent=mul(route.targetDock.outward,-1);}
+  else{const x=distance-front,s=route.tetherArc.atDistance(route.tetherReversed?route.tetherArc.length-x:x);point=[...s.point];tangent=mul(s.tangent,route.tetherReversed?-1:1);}
+ }else{
+  let lo=0,hi=arc.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(arc[mid]<=distance)lo=mid;else hi=mid;}
+  const t=(distance-arc[lo])/(arc[hi]-arc[lo]);point=mix(samples[lo].point,samples[hi].point,t);tangent=unit(mix(samples[lo].tangent,samples[hi].tangent,t));
+ }
  // Respect exact endpoint up vectors and continuously converge to radial-up
  // during motion. Project onto the tangent-normal plane to preserve a rigid
  // pod frame; reversal returns the same up and negated travel tangent.
  let approximate=unit(sub(ROTATION_CENTER,point));const terminalBlend=Math.min(2,route.length/4),d=Math.min(distance,total-distance);
  if(d<terminalBlend){const dock=distance<total/2?route.sourceDock:route.targetDock;approximate=unit(mix(dock.up,approximate,d/terminalBlend));}
  if(route.kind==='tether'){
-  const reverse=route.source!=='habitat',g=reverse?1-f:f,a=reverse?route.targetDock:route.sourceDock,b=reverse?route.sourceDock:route.targetDock,r=Math.max(0,Math.min(1,(g-.28)/.44)),e=r*r*(3-2*r),angle=Math.PI*e,axis=unit(cross(a.up,a.outward));
+  const reverse=route.source!=='habitat',g=reverse?1-f:f,a=reverse?route.targetDock:route.sourceDock,b=reverse?route.sourceDock:route.targetDock,r=Math.max(0,Math.min(1,(g-.28)/.44)),e=r*r*r*(r*(6*r-15)+10),angle=Math.PI*e,axis=unit(cross(a.up,a.outward));
   const rotate=v=>sum(mul(v,Math.cos(angle)),mul(cross(axis,v),Math.sin(angle)),mul(axis,dot(axis,v)*(1-Math.cos(angle))));
   const up=unit(rotate(a.up)),cabinFacing=mul(unit(rotate(a.outward)),reverse?-1:1);return {point,tangent,up,cabinFacing,distance};
  }

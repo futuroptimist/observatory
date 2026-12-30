@@ -3,8 +3,20 @@ import {makePhysicalTransitCabin,podStage,POD,POD_TIMING} from './physical-trans
 import {physicalWalkPath,sampleWalkPath,pathLength} from './physical-hatch.js';
 import {crabPose,neutralState} from './crab-animation.js';
 import {wideFov} from './skylight-camera.js';
+import {tetherMidpointFraction} from './station-physical-layout.js';
 const clamp=t=>Math.max(0,Math.min(1,t));
 export const ease=t=>{t=clamp(t);return t*t*t*(t*(6*t-15)+10)};
+// Keep the authored 18s tether timing and endpoint derivatives. A tiny,
+// symmetric endpoint-flat correction aligns the restrained midpoint with the
+// actual spin-axis crossing, not the approximate half-length of unequal bends.
+export function passengerTravelFraction(route,phase,midpoint){
+ const t=clamp(phase),p=ease(t);
+ if(route.kind!=='tether')return p;
+ const mid=midpoint??tetherMidpointFraction(route);
+ // This bound keeps the corrected derivative positive throughout transit.
+ if(!Number.isFinite(mid)||mid<.45||mid>.55)throw Error('Invalid tether midpoint');
+ return p+(mid-.5)*64*t**3*(1-t)**3;
+}
 const v=p=>new T.Vector3(...p);
 
 export function podQuaternion(tangent,up){
@@ -65,6 +77,7 @@ export function makePhysicalPassengerSequence({route,source,destination,sourceDo
  const sourcePath=physicalWalkPath(source,sourcePosition,sourceApproach),targetPath=physicalWalkPath(destination,targetApproach,route.arrival);
  if(!sourcePath||!targetPath)throw Error('No collision-safe route to physical dock');
  const line=timeline(route.length,pathLength(sourcePath),pathLength(targetPath));
+ const midpoint=route.kind==='tether'?tetherMidpointFraction(route):undefined;
  const cabin=makePhysicalTransitCabin({sealed:route.kind==='tether',guideSide:route.source==='habitat'?-1:1}),camera=new T.PerspectiveCamera(gameCamera.fov,gameCamera.aspect,.06,1250);
  const startPose={position:gameCamera.position.clone(),quaternion:gameCamera.quaternion.clone(),fov:gameCamera.fov};
  const old={avatarPosition:avatar.position.clone(),avatarQuaternion:avatar.quaternion.clone(),avatarVisible:avatar.visible,shadowPosition:floorShadow?.position.clone(),shadowQuaternion:floorShadow?.quaternion.clone(),shadowVisible:floorShadow?.visible,light:lightGroup?.position.clone(),guideVisible:guideMesh?.visible,destinationParent:destinationGroup?.parent,destinationMatrix:destinationGroup?.matrix.clone(),destinationAuto:destinationGroup?.matrixAutoUpdate,destPosition:destinationGroup?.position.clone(),destQuaternion:destinationGroup?.quaternion.clone(),destScale:destinationGroup?.scale.clone()};
@@ -100,7 +113,7 @@ export function makePhysicalPassengerSequence({route,source,destination,sourceDo
  function sample(elapsed,aspect){
   if(disposed)throw Error('Physical passenger sequence disposed');
   const s=timelineSample(line,elapsed),{stage,phase:t}=s;
-  let frame=0;if(stage==='travel')frame=ease(t);else if(['dock','release','walk-out','settle'].includes(stage))frame=1;
+  let frame=0;if(stage==='travel')frame=passengerTravelFraction(route,t,midpoint);else if(['dock','release','walk-out','settle'].includes(stage))frame=1;
   const cab=cabinFrame(frame);let body,cam,pod;
   const cabinActor=(p)=>({...cabPose(p.position,new T.Quaternion(),cab),pose:p.pose});
   if(stage==='approach'){
