@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-31-eva-boost-steering",
+  "date": "2026-12-31",
+  "component": "experimental-eva-boost-controls",
+  "longForm": "outages/2026-12-31-eva-boost-steering.md",
+  "rootCause": "Confirmed source-level movement suppression during powered lift and descent, plus a stale clearance sample while a blocked hold continued. A composed geometry fixture reproduced the mechanism; the exact trigger and location in the reported interactive session remain unproven.",
+  "resolution": "Open. A bounded candidate reassesses lift clearance during a continued hold and permits independent steering only through checked suited footprint and overhead clearance, with controlled descent and blocked-state feedback. The exact local candidate passed 255 ordinary tests, 1,585 strict geometry/depth cases with zero exposed or unresolved candidates, and 95 built Worker routes; actual interactive acceptance is still required. The sampled overhead contract is not a general swept-volume proof. No public demo outage or verified recovery is claimed.",
+  "references": [
+    "docs/techniques/physical-modeling-interactions.md",
+    "docs/techniques/evidence-and-review.md"
+  ]
+}
