@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assertInitialPair,assertScreenshotBracket,assertContinuousBracket,assertActionPoint,assertLiveHitReceipt,assertActionReceipt,assertOrbitSetupChanges,assertSetupState,assertMidPair,assertInput,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact} from '../scripts/skylight-capture-contract.mjs';
+import {CAPTURE_LIMITS,CAPTURE_WARMUP,CAPTURE_PNG_OPTIONS,observeWarmupCadence,assertWarmupCadence,assertInitialPair,assertScreenshotBracket,assertContinuousBracket,assertActionPoint,assertLiveHitReceipt,assertActionReceipt,assertOrbitSetupChanges,assertSetupState,assertMidPair,assertInput,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact} from '../scripts/skylight-capture-contract.mjs';
 const q=t=>[0,Math.sin(t/2),0,Math.cos(t/2)];
 const pose=(over={})=>({time:0,position:[0,7,12],quaternion:q(0),actor:[0,4.7],fov:54,skyAngle:0,orbitTime:0,orbitRate:0,module:'observatory',visited:0,shadow:'off',shadowEffective:false,canvas:{width:1280,height:800,cssWidth:1280,cssHeight:800},drawCalls:1,triangles:2,season:'newyear',seasonPreview:true,skylight:false,transitioning:false,...over});
 test('matched initial camera, view state, epoch, synthetic season and spin required',()=>{
@@ -81,4 +81,61 @@ test('setup state needs actual trusted orbit selection and independent final men
  const state={menuOpen:false,orbitChecked:true,rate:'0',orbitRate:0,orbitTime:0};
  assertSetupState(state,false);assertSetupState({...state,orbitChecked:false},true);
  for(const change of [{menuOpen:true},{orbitChecked:false},{rate:'1'},{orbitRate:1},{orbitTime:1}])assert.throws(()=>assertSetupState({...state,...change},false));
+});
+
+test('warmup independently rejects unstable backing, missing real samples, bad cadence or pose',()=>{
+ assert.deepEqual(CAPTURE_WARMUP,{framesRequired:9,maxGapMs:CAPTURE_LIMITS.maxScreenshotSampleGapMs,timeoutMs:60000});
+ // The actual capture still uses the same full viewport lossless PNG surface.
+ assert.deepEqual(CAPTURE_PNG_OPTIONS,{format:'png',fromSurface:true,captureBeyondViewport:false,optimizeForSpeed:true});
+ const frames=Array.from({length:9},(_,i)=>pose({time:100+i*100,skyAngle:-i*.04}));
+ const receipt={startedAt:90,endedAt:905,observed:20,resizeRestarts:2,gapRestarts:3,stateRestarts:0,maxObservedGapMs:1300,frames};
+ assert.equal(assertWarmupCadence(receipt).maxSampleGapMs,100);
+ const change=(i,patch)=>frames.map((p,j)=>i===j?{...p,...patch}:p);
+ for(const bad of [
+  {...receipt,frames:frames.slice(1)},
+  {...receipt,endedAt:60091},
+  {...receipt,observed:8},
+  {...receipt,maxObservedGapMs:99},
+  {...receipt,frames:change(4,{canvas:{...frames[4].canvas,width:832}})},
+  {...receipt,frames:change(4,{time:frames[3].time})},
+  {...receipt,frames:change(4,{time:frames[3].time-1})},
+  {...receipt,frames:change(4,{drawCalls:0})},
+  {...receipt,frames:change(4,{skylight:true})},
+  {...receipt,frames:change(4,{transitioning:true})},
+  {...receipt,frames:change(4,{orbitRate:1})},
+  {...receipt,frames:change(4,{position:[0,7.2,12]})},
+  {...receipt,endedAt:1500,frames:frames.map((p,i)=>i<4?p:{...p,time:p.time+400})},
+ ])assert.throws(()=>assertWarmupCadence(bad));
+ // Warmup never replaces or broadens the independent screenshot limits.
+ assert.equal(CAPTURE_LIMITS.stableBracketMs,1500);
+ assert.equal(CAPTURE_LIMITS.midBracketMs,450);
+ assert.equal(CAPTURE_LIMITS.fixedInputMs,800);
+ assert.equal(CAPTURE_LIMITS.inputToleranceMs,175);
+});
+test('warmup browser observer restarts on backing resize and fails closed without RAF',async()=>{
+ const oldWindow=globalThis.window,oldRaf=globalThis.requestAnimationFrame,oldPerformance=globalThis.performance;let observed=0,t=0;
+ try{
+  // Synthetic scheduling fixture only: keep fixture timing deterministic,
+  // never adapt to host scheduling. The capture script uses the unmodified
+  // live browser clock and observer, not this fixture.
+  globalThis.performance={now:()=>++t};
+  globalThis.window={__captureEvidence:{observe:()=>{
+   observed++;if(observed===4)t+=500;
+   const p=pose({time:performance.now()});
+   if(observed===1)p.canvas.width=1024;
+   return p;
+  }}};
+  globalThis.requestAnimationFrame=callback=>queueMicrotask(callback);
+  const r=await observeWarmupCadence(CAPTURE_WARMUP);
+  assert.equal(r.resizeRestarts,1);assert.equal(r.gapRestarts,1);assert.equal(r.observed,12);
+  assert.equal(assertWarmupCadence(r).frames,9);
+  globalThis.window.__captureEvidence.observe=()=>{throw Error('fixture observation failed');};
+  await assert.rejects(observeWarmupCadence(CAPTURE_WARMUP),/capture warmup observation failed/);
+  globalThis.requestAnimationFrame=()=>{};
+  await assert.rejects(observeWarmupCadence({...CAPTURE_WARMUP,timeoutMs:30}),/capture renderer cadence unavailable/);
+ }finally{
+  if(oldWindow===undefined)delete globalThis.window;else globalThis.window=oldWindow;
+  if(oldRaf===undefined)delete globalThis.requestAnimationFrame;else globalThis.requestAnimationFrame=oldRaf;
+  globalThis.performance=oldPerformance;
+ }
 });

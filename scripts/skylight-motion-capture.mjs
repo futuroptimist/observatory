@@ -9,7 +9,7 @@ import {mkdir,readFile,writeFile,readdir,rename,rmdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {resolve,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {CAPTURE_LIMITS as limits,assertPose,assertSamePose,assertInitialPair,assertContinuousBracket,assertActionPoint,assertLiveHitReceipt,assertActionReceipt,assertOrbitSetupChanges,assertSetupState,assertMidPair,assertSameCanvas,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact,spinDistance} from './skylight-capture-contract.mjs';
+import {CAPTURE_LIMITS as limits,CAPTURE_WARMUP,CAPTURE_PNG_OPTIONS,observeWarmupCadence,assertWarmupCadence,assertPose,assertSamePose,assertInitialPair,assertContinuousBracket,assertActionPoint,assertLiveHitReceipt,assertActionReceipt,assertOrbitSetupChanges,assertSetupState,assertMidPair,assertSameCanvas,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact,spinDistance} from './skylight-capture-contract.mjs';
 const args=process.argv.slice(2);
 assert.equal(args.length,5,'usage: node scripts/skylight-motion-capture.mjs BASE_DIRECTORY BASE_SHA HEAD_SHA VIEW OUTPUT_DIRECTORY');
 const [baseArg,baseSha,headSha,requestedView,outputArg]=args;
@@ -176,15 +176,21 @@ async function captureOne(root,label,view){
    const p=scope.scopePose({...scope.scopeNeutral(),lens},aspect),camera=new T.PerspectiveCamera(p.fov,aspect,.08,1250);camera.position.set(...p.position);camera.up.set(...p.up);camera.lookAt(...p.target);
    return {...reference,position:p.position,quaternion:camera.quaternion.toArray(),fov:p.fov,skylight:true,transitioning:false};
   };
-  const expectedRoom=await snap();assertPose(expectedRoom);
+  // Allow the real adaptive renderer to finish reducing backing resolution
+  // after GUI setup and prove a usable actual RAF cadence. A slow or changing
+  // backing fails this precondition; the subsequent bracket gates stay exact.
+  const warmup=await page.evaluate(observeWarmupCadence,CAPTURE_WARMUP),warmupSummary=assertWarmupCadence(warmup);
+  console.log('SKYLIGHT_CAPTURE_WARMUP',JSON.stringify({label,view:view.name,summary:warmupSummary,observed:warmup.observed,resizeRestarts:warmup.resizeRestarts,gapRestarts:warmup.gapRestarts,stateRestarts:warmup.stateRestarts,maxObservedGapMs:warmup.maxObservedGapMs}));
+  const expectedRoom=await snap();assertPose(expectedRoom);assertSameCanvas(warmup.frames.at(-1),expectedRoom);assertSamePose(warmup.frames.at(-1),expectedRoom);
   assert.equal(expectedRoom.shadowEffective,false);assert.equal(expectedRoom.skylight,false);assert.equal(expectedRoom.transitioning,false);
   const shots=[],files=[];
   const screenshot=async(name,kind,start,target)=>{
    const path=resolve(dir,name+'.png'),before=await page.evaluate(()=>window.__captureEvidence.beginBracket());
    // The pinned Chromium renderer's actual viewport surface, via the existing
    // Playwright CDPSession. No new context, crop, animation/clock override, or
-   // synthetic image. Avoid the high-level screenshot's pre-capture waits.
-   const {data:encoded}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+   // synthetic image. Faster lossless PNG encoding reduces screenshot
+   // overhead without changing any pixel, extent or evidence requirement.
+   const {data:encoded}=await cdp.send('Page.captureScreenshot',CAPTURE_PNG_OPTIONS);
    const evidence=await page.evaluate(()=>window.__captureEvidence.endBracket()),after=evidence.after;
    assert.equal(evidence.overflow,false);assert.deepEqual(evidence.before,before);
    console.log('SKYLIGHT_CAPTURE_BRACKET',JSON.stringify({label,view:view.name,name,kind,before,after,samples:evidence.frames.length,frameTimes:evidence.frames.map(p=>p.time)}));
@@ -235,7 +241,7 @@ async function captureOne(root,label,view){
   };
   // Record a stable roaming frame and ordinary entry/return with angular
   // phase-matched intermediate screenshot brackets.
-  const initial=await screenshot('initial','stable');assertSamePose(initial.before,expectedRoom);
+  const initial=await screenshot('initial','stable');assertSamePose(initial.before,expectedRoom);assertSameCanvas(initial.before,expectedRoom);
   let e=await clickAligned(0,'skylight-button',false);assertSamePose(e.pose,expectedRoom);
   const neutral=targetPose(e.pose),entryMid=await mid('entry-mid',e.pose,neutral);
   await finish('entry',e,await settle(true,1),neutral,true,entryMid);
@@ -258,7 +264,7 @@ async function captureOne(root,label,view){
   const zoom=await afterDelay('scope-zoom',e,true);
   await finish('retarget',e,await settle(true,.25),targetPose(e.pose,.25),true,null,zoom);
   assert.deepEqual(unexpected,[],'unexpected network/service worker/WebSocket');assert.deepEqual(errors,[],'runtime errors');assert.ok(requests.includes('/'));
-  report={label,viewport:view,viewportReadback,emulatedTouch:view.touch,deviceScaleFactor:1,reducedMotion:false,browser:browserVersion,configuredRendererFlags:['--enable-webgl','--enable-unsafe-swiftshader'],rendererReadback,setupReceipts,orbitChanges,setupState,season:'newyear supported public preview',orbitRate:0,orbitTime:0,initial,shots,files,networkPaths:[...new Set(requests)].sort(),unexpected:0,pageErrors:0};
+  report={label,viewport:view,viewportReadback,emulatedTouch:view.touch,deviceScaleFactor:1,reducedMotion:false,browser:browserVersion,configuredRendererFlags:['--enable-webgl','--enable-unsafe-swiftshader'],rendererReadback,setupReceipts,orbitChanges,setupState,warmup,warmupSummary,screenshotOptions:CAPTURE_PNG_OPTIONS,season:'newyear supported public preview',orbitRate:0,orbitTime:0,initial,shots,files,networkPaths:[...new Set(requests)].sort(),unexpected:0,pageErrors:0};
  }finally{
   // Closing the same browser context also releases its CDP session.
   if(context)await context.close();
