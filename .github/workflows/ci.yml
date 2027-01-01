@@ -67,6 +67,7 @@ jobs:
           if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- \
               src/app.js src/skylight-camera.js \
               scripts/skylight-motion-capture.mjs scripts/skylight-capture-contract.mjs \
+              scripts/skylight-deferred-video.mjs test/skylight-deferred-video.test.mjs \
               test/skylight-capture-contract.test.mjs .github/workflows/ci.yml \
               .github/workflows/skylight-motion-evidence.yml; then
             echo "SKYLIGHT_CAPTURE_NOT_APPLICABLE: exact comparison has no scoped path changes"
@@ -110,7 +111,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          node --test test/skylight-capture-contract.test.mjs
+          node --test test/skylight-capture-contract.test.mjs test/skylight-deferred-video.test.mjs
       - name: Install existing pinned browser
         if: steps.applicability.outputs.required == 'true'
         working-directory: candidate

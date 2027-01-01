@@ -5,11 +5,12 @@ import * as T from 'three';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
-import {mkdir,readFile,writeFile,readdir,rename,rmdir} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,readdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {resolve,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {CAPTURE_LIMITS as limits,CAPTURE_WARMUP,CAPTURE_PNG_OPTIONS,observeWarmupCadence,assertWarmupCadence,assertPose,assertSamePose,assertInitialPair,assertContinuousBracket,assertActionPoint,assertLiveHitReceipt,assertActionReceipt,assertOrbitSetupChanges,assertSetupState,assertMidPair,assertSameCanvas,assertInputTiming,assertInputTimingPair,assertFlightTrace,assertArtifact,spinDistance} from './skylight-capture-contract.mjs';
+import {startDeferredVideo,encodeDeferredVideo} from './skylight-deferred-video.mjs';
 const args=process.argv.slice(2);
 assert.equal(args.length,5,'usage: node scripts/skylight-motion-capture.mjs BASE_DIRECTORY BASE_SHA HEAD_SHA VIEW OUTPUT_DIRECTORY');
 const [baseArg,baseSha,headSha,requestedView,outputArg]=args;
@@ -37,13 +38,12 @@ const receipts=[];
 let browserVersion=browser.version();
 async function captureOne(root,label,view){
  const dir=resolve(output,label+'-'+view.name);await mkdir(dir);
- const videoDir=resolve(dir,'video-temp');await mkdir(videoDir);
  const worker=(await import(pathToFileURL(resolve(root,'dist/server/index.js')).href)).default;
  const scope=await import(pathToFileURL(resolve(root,'src/skylight-camera.js')).href);
  const src=(await readdir(resolve(root,'src'))).map(f=>'/'+f);
  const known=new Set(['/',...src,'/assets/observatory.glb','/assets/crab.glb','/assets/promenade-board-tv.glb',...['orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/expansion/'+n+'.glb'),...['observatory','orchard','fabrication','resource-loop','science-gallery','promenade'].map(n=>'/assets/distant/'+n+'.glb'),...['build/three.module.min.js','build/three.core.min.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/utils/BufferGeometryUtils.js','LICENSE','stats.js/Stats.js','stats.js/LICENSE'].map(n=>'/vendor/'+n),'/api/relay/config']);
  const unexpected=[],errors=[],requests=[];
- let origin,context,page,video,report,cdp;
+ let origin,context,page,video,recording,report,cdp;
  const server=createServer(async(req,res)=>{try{
   const u=new URL(req.url??'/',origin),method=req.method??'GET';
   if(u.origin!==origin||!known.has(u.pathname)||!['GET','HEAD'].includes(method)){unexpected.push('server request outside allowlist');res.writeHead(403);res.end();return;}
@@ -52,13 +52,16 @@ async function captureOne(root,label,view){
  }catch{res.writeHead(500);res.end('public capture fixture failed');}});
  await new Promise((done,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',done)});origin='http://127.0.0.1:'+server.address().port;
  try{
-  context=await browser.newContext({viewport:{width:view.width,height:view.height},deviceScaleFactor:1,hasTouch:view.touch,isMobile:view.touch,serviceWorkers:'block',reducedMotion:'no-preference',recordVideo:{dir:videoDir,size:{width:view.width,height:view.height}}});
+  context=await browser.newContext({viewport:{width:view.width,height:view.height},deviceScaleFactor:1,hasTouch:view.touch,isMobile:view.touch,serviceWorkers:'block',reducedMotion:'no-preference'});
   // Same supported graphics preference as the existing ordinary public smoke.
   // No seeded navigation, actor, camera, clock or progress state.
   await context.addInitScript(()=>localStorage.setItem('kepler-observatory:graphics-v1',JSON.stringify({version:1,shadow:'off',fps:false})));
   await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin||!known.has(u.pathname)||!['GET','HEAD'].includes(route.request().method())){unexpected.push('browser request outside allowlist');await route.abort();return;}await route.continue();});
   await context.routeWebSocket('**/*',ws=>{unexpected.push('websocket');ws.close();});context.on('serviceworker',()=>unexpected.push('serviceworker'));
-  page=await context.newPage();cdp=await context.newCDPSession(page);video=page.video();page.on('pageerror',()=>errors.push('pageerror'));page.on('websocket',()=>unexpected.push('websocket event'));
+  page=await context.newPage();cdp=await context.newCDPSession(page);page.on('pageerror',()=>errors.push('pageerror'));page.on('websocket',()=>unexpected.push('websocket event'));
+  // Start the original-quality actual browser stream before navigation, but
+  // no FFmpeg encoder runs concurrently with the browser's evidence capture.
+  video=await startDeferredVideo(await context.newCDPSession(page),view);
   const wait=p=>page.waitForFunction(p,undefined,{timeout:120000,polling:'raf'});
   await page.goto(origin+'/?season-preview=newyear');await wait(()=>window.keplerSnapshot?.().ready===true);
   const viewportReadback=await page.evaluate(()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,coarse:matchMedia('(pointer:coarse)').matches,touchPoints:navigator.maxTouchPoints}));
@@ -109,14 +112,16 @@ async function captureOne(root,label,view){
    // appropriate coordinate hit receipt; trusted change is checked separately.
    document.addEventListener('pointerdown',e=>{if(e.target.id==='orbit-rate')setupPointerDowns.push(readEvent(e,'orbit-rate'));},true);
    document.addEventListener('change',e=>{if(e.target.id==='orbit-rate')setupChanges.push({id:e.target.id,trusted:e.isTrusted,value:e.target.value,time:performance.now()});},true);
-   window.__captureEvidence={observe,actionPoint,readSetup(){return {events:[...setupEvents],pointerdowns:[...setupPointerDowns],changes:[...setupChanges]};},start(){trace.length=0;events.length=0;overflow=false;active=true;},readEvents(){return {events:[...events],overflow};},read(){return {events:[...events],frames:[...trace],overflow};},stop(){active=false;return this.read();},
+   window.__captureEvidence={observe,actionPoint,readSetup(){return {events:[...setupEvents],pointerdowns:[...setupPointerDowns],changes:[...setupChanges]};},start(){trace.length=0;events.length=0;overflow=false;active=true;return {trace:trace.length,events:events.length,overflow};},readEvents(){return {events:[...events],overflow};},read(){return {events:[...events],frames:[...trace],overflow};},stop(){active=false;return this.read();},
     beginBracket(){if(bracket)throw Error('capture bracket already active');bracket={before:observe(),frames:[],overflow:false};return bracket.before;},
     endBracket(){if(!bracket)throw Error('capture bracket missing');const result={...bracket,after:observe()};bracket=null;return result;}};
 
   });
   const snap=()=>page.evaluate(()=>window.__captureEvidence.observe());
   const readEvents=()=>page.evaluate(()=>window.__captureEvidence.readEvents());
-  const startTrace=()=>page.evaluate(()=>window.__captureEvidence.start());
+  // Each scenario starts from a verified fresh trace AND event list. Event
+  // indices are scenario-local, never cumulative across four flights.
+  const startTrace=async()=>assert.deepEqual(await page.evaluate(()=>window.__captureEvidence.start()),{trace:0,events:0,overflow:false},'scenario-local observer reset');
   const stopTrace=()=>page.evaluate(()=>window.__captureEvidence.stop());
   // One page call observes a real RAF and returns the actionable point.
   // A timeout fails closed. No click occurs inside page JavaScript.
@@ -183,7 +188,7 @@ async function captureOne(root,label,view){
   console.log('SKYLIGHT_CAPTURE_WARMUP',JSON.stringify({label,view:view.name,summary:warmupSummary,observed:warmup.observed,resizeRestarts:warmup.resizeRestarts,gapRestarts:warmup.gapRestarts,stateRestarts:warmup.stateRestarts,maxObservedGapMs:warmup.maxObservedGapMs}));
   const expectedRoom=await snap();assertPose(expectedRoom);assertSameCanvas(warmup.frames.at(-1),expectedRoom);assertSamePose(warmup.frames.at(-1),expectedRoom);
   assert.equal(expectedRoom.shadowEffective,false);assert.equal(expectedRoom.skylight,false);assert.equal(expectedRoom.transitioning,false);
-  const shots=[],files=[];
+  const shots=[],files=[];let videoStart=0;
   const screenshot=async(name,kind,start,target)=>{
    const path=resolve(dir,name+'.png'),before=await page.evaluate(()=>window.__captureEvidence.beginBracket());
    // The pinned Chromium renderer's actual viewport surface, via the existing
@@ -216,7 +221,7 @@ async function captureOne(root,label,view){
    // Resolve ordinary Playwright actionability before the narrow clock window.
    await page.locator('#'+id).click({trial:true});
    if(!view.touch){const p=await page.evaluate(id=>window.__captureEvidence.actionPoint(id),id);assertActionPoint(p,id,view);await page.mouse.move(p.x,p.y);}
-   await startTrace();const point=await awaitPoint({id,mode,transitioning:false,angle:phaseTargets[index]});
+   await startTrace();const point=await awaitPoint({id,mode,transitioning:false,angle:phaseTargets[index]});videoStart=video.count();
    const event=await inputPoint(point,id,0,mode,false);
    assert.ok(spinDistance(event.pose.skyAngle,phaseTargets[index])<=limits.initialSpin,'actual trusted input missed initial spin phase');return event;
   };
@@ -237,7 +242,8 @@ async function captureOne(root,label,view){
    const frames=[event.pose,...evidence.frames.filter(p=>p.time>event.pose.time&&p.time<end.time),end];
    const trace=assertFlightTrace(frames,{start:event.pose,end,mode});
    const stable=await screenshot(name+'-end','stable');assertSamePose(stable.before,end);
-   shots.push({name,event,second,midshot,stable,trace,frames});
+   const videoEnd=video.count();assert.ok(videoEnd>videoStart,'genuine video stream did not advance during scenario');
+   shots.push({name,event,second,midshot,stable,trace,frames,videoFrames:{start:videoStart,end:videoEnd}});
   };
   // Record a stable roaming frame and ordinary entry/return with angular
   // phase-matched intermediate screenshot brackets.
@@ -265,16 +271,21 @@ async function captureOne(root,label,view){
   await finish('retarget',e,await settle(true,.25),targetPose(e.pose,.25),true,null,zoom);
   assert.deepEqual(unexpected,[],'unexpected network/service worker/WebSocket');assert.deepEqual(errors,[],'runtime errors');assert.ok(requests.includes('/'));
   report={label,viewport:view,viewportReadback,emulatedTouch:view.touch,deviceScaleFactor:1,reducedMotion:false,browser:browserVersion,configuredRendererFlags:['--enable-webgl','--enable-unsafe-swiftshader'],rendererReadback,setupReceipts,orbitChanges,setupState,warmup,warmupSummary,screenshotOptions:CAPTURE_PNG_OPTIONS,season:'newyear supported public preview',orbitRate:0,orbitTime:0,initial,shots,files,networkPaths:[...new Set(requests)].sort(),unexpected:0,pageErrors:0};
+  recording=await video.stop();
  }finally{
+  if(video&&!recording)await video.abort().catch(()=>{});
   // Closing the same browser context also releases its CDP session.
   if(context)await context.close();
   await new Promise(done=>server.close(done));
  }
- assert.ok(report&&video,'completed actual video context required');
- const videoPath=resolve(dir,'motion.webm');await rename(await video.path(),videoPath);
+ assert.ok(report&&recording,'completed actual video context required');
+ // Encode only after closing the same browser context. All actual original
+ // JPEG stream frames, their timing and acknowledgement receipts are retained;
+ // no frame from this video is used in the independent direct PNG brackets.
+ const videoPath=resolve(dir,'motion.webm');report.videoCapture=await encodeDeferredVideo(recording,view,videoPath);
  const data=await readFile(videoPath);assert.equal(data.subarray(0,4).toString('hex'),'1a45dfa3','actual WebM header');
  const file={path:relative(output,videoPath),bytes:data.length,sha256:sha(data),configuredWidth:view.width,configuredHeight:view.height};
- assertArtifact(file.path,file,view);report.files.push(file);await rmdir(videoDir);
+ assertArtifact(file.path,file,view);report.files.push(file);
  // All image/code/trace data comes from the public offline demo. Timing traces
  // are page-clock observations; the WebM is an unedited full context record,
  // not a claim of frame-exact timecode mapping to the RAF trace.
@@ -297,6 +308,10 @@ try{
  const manifest={status:'PASS_CAPTURE_EVIDENCE_AWAITS_VISUAL_REVIEW',identities,browser:browserVersion,views,scenarios,
   note:'Original unedited viewport WebM, stable matched camera endpoints and phase-bracketed screenshots; actual input and page-clock RAF observations. Different motion durations may change in-flight sky spin; no simulated time, no physical device or compositor frame-to-trace equivalence claim.',
   receipts:receipts.map(r=>({label:r.label,viewport:r.viewport,files:r.files,receipt:r.label+'-'+r.viewport.name+'/receipt.json'}))};
- assert.equal(receipts.length,2);assert.equal(receipts.flatMap(r=>r.files).length,16);
- await writeFile(resolve(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');console.log('PUBLIC_SKYLIGHT_MATCHED_CAPTURE_PASS',JSON.stringify({baseSha,headSha,views:views.map(v=>v.name),artifacts:16}));
+ // This matrix job accepts one requested view, both roots. Each root has
+ // one initial PNG, two mid PNGs, four end PNGs and one independent WebM.
+ const perRoot=1+2+scenarios.length+1,expectedArtifacts=2*views.length*perRoot;
+ assert.equal(receipts.length,2*views.length);for(const r of receipts)assert.equal(r.files.length,perRoot,'exact per-root/view artifact count');
+ assert.equal(receipts.flatMap(r=>r.files).length,expectedArtifacts);
+ await writeFile(resolve(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');console.log('PUBLIC_SKYLIGHT_MATCHED_CAPTURE_PASS',JSON.stringify({baseSha,headSha,views:views.map(v=>v.name),artifacts:expectedArtifacts}));
 }finally{await browser.close();}
