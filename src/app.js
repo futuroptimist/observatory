@@ -26,7 +26,7 @@ import {makePhysicalSky} from './physical-sky.js';
 import {makeOrbitalLighting,enablePhysicalShadows} from './orbital-lighting.js';
 import {advanceOrbit,DAY,ORBIT_PERIOD} from './orbital-mechanics.js';
 import {makeTetherView} from './tether-view.js';
-import {scopeNeutral,adjustScope,scopePose,wideFov,transitionSample,SCOPE_MIN_LENS,SCOPE_MAX_LENS} from './skylight-camera.js';
+import {scopeNeutral,adjustScope,scopePose,wideFov,startScopeFlight,redirectScopeFlight,rebaseScopeFlight,advanceScopeFlight,SCOPE_MIN_LENS,SCOPE_MAX_LENS} from './skylight-camera.js';
 import {makeSeasonClock,SEASONS,previewSeason} from './season-clock.js';
 import {makeSeasonalDecor} from './seasonal-decor.js';
 import {setupRelayUI} from './relay-ui.js';
@@ -190,7 +190,7 @@ function toggleSkylight(){
   skylight=!skylight;
   if(skylight){scope=scopeNeutral();syncScopeButton();tetherView.visible=true;}
   clearInputs();jumpRequested=false;
-  cameraTransition={start:performance.now(),position:camera.position.toArray(),rotation:camera.quaternion.clone(),fov:camera.fov};
+  cameraTransition=cameraTransition?redirectScopeFlight(cameraTransition):startScopeFlight({position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),fov:camera.fov},performance.now());
   $('game').classList.toggle('skylight-view',skylight);
   $('skylight-button').textContent=skylight?'Return to deck':'Skylight';
   $('skylight-button').setAttribute('aria-pressed',String(skylight));
@@ -209,6 +209,7 @@ window.addEventListener('blur',clearInputs);
 document.addEventListener('visibilitychange',()=>{
  const now=performance.now();
  if(travelCinematic)travelCinematic.playback=rebasePassengerPlayback(travelCinematic.playback,now);
+ if(cameraTransition)cameraTransition=rebaseScopeFlight(cameraTransition,now);
  if(document.hidden){graphicsUI.suspend();clearInputs();}else {last=now;if(!seasonPreview)void seasonClock.sync();}
 });
 function adjustLook(dx,dy){
@@ -656,11 +657,10 @@ function setupView(){
 function updateCamera(now,dt){
   setupView();
   if(cameraTransition){
-    const sample=transitionSample(cameraTransition.position,targetCamera.toArray(),cameraTransition.start,now,reducedMotion.matches);
-    camera.position.set(...sample.position);
-    camera.quaternion.copy(cameraTransition.rotation).slerp(poseCamera.quaternion,sample.blend);
-    camera.fov=THREE.MathUtils.lerp(cameraTransition.fov,targetFov,sample.blend);
-    if(sample.complete){cameraTransition=null;if(!skylight)tetherView.visible=false;}
+    const sample=advanceScopeFlight(cameraTransition,{position:targetCamera.toArray(),quaternion:poseCamera.quaternion.toArray(),fov:targetFov},now,{visible:!document.hidden,reducedMotion:reducedMotion.matches});
+    camera.position.set(...sample.pose.position);camera.quaternion.fromArray(sample.pose.quaternion);camera.fov=sample.pose.fov;
+    cameraTransition=sample.state;
+    if(sample.complete&&!skylight)tetherView.visible=false;
   }else{
     const blend=!cameraInitialized||reducedMotion.matches?1:1-Math.exp(-dt*8.5);
     camera.position.lerp(targetCamera,blend);camera.quaternion.slerp(poseCamera.quaternion,blend);

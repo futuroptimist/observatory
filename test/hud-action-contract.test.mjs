@@ -8,6 +8,7 @@ import {runInNewContext} from 'node:vm';
 import {MODULES,ALL_STATIONS,INITIAL_MODULE} from '../src/station-modules.js';
 import {BOARD_TV} from '../src/board-tv-state.js';
 import {setupHud,HUD_IDS} from '../src/hud-preferences.js';
+import {startScopeFlight,redirectScopeFlight} from '../src/skylight-camera.js';
 const read=name=>readFileSync(new URL('../src/'+name,import.meta.url),'utf8');
 const html=read('index.html'),css=read('styles.css'),app=read('app.js');
 const voidTags=new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
@@ -60,7 +61,7 @@ class Element{
 }
 function fixture(source=app){
  const ids=new Map(),get=id=>{if(!ids.has(id))ids.set(id,new Element());return ids.get(id);};
- const c={$:get,currentModule:MODULES[INITIAL_MODULE],document:{createElement:()=>new Element(),createElementNS:()=>new Element(),createTextNode:s=>s},BOARD_TV,ALL_STATIONS,visited:new Set(),mapPoints:new Map(),svgNS:'svg',walkButton:()=>new Element(),showWalk(){},fitMissionPanel(){},toMap:(x,z)=>({x,y:z}),dialog:false,tetherView:{visible:false},jump:{airborne:false},camera:{position:{toArray:()=>[0,0,0]},quaternion:{clone:()=>[0,0,0,1]},fov:55},skylight:false,scopeNeutral:()=>({lens:1}),syncScopeButton(){},clearInputs(){},jumpRequested:false,performance:{now:()=>1},reducedMotion:{matches:false},updateCamera(){c.instant=(c.instant??0)+1},canvas:{focus(){c.focused=true}}};
+ const c={$:get,currentModule:MODULES[INITIAL_MODULE],document:{createElement:()=>new Element(),createElementNS:()=>new Element(),createTextNode:s=>s},BOARD_TV,ALL_STATIONS,visited:new Set(),mapPoints:new Map(),svgNS:'svg',walkButton:()=>new Element(),showWalk(){},fitMissionPanel(){},toMap:(x,z)=>({x,y:z}),dialog:false,cameraTransition:null,startScopeFlight,redirectScopeFlight,tetherView:{visible:false},jump:{airborne:false},camera:{position:{toArray:()=>[0,0,0]},quaternion:{toArray:()=>[0,0,0,1]},fov:55},skylight:false,scopeNeutral:()=>({lens:1}),syncScopeButton(){},clearInputs(){},jumpRequested:false,performance:{now:()=>1},reducedMotion:{matches:false},updateCamera(){c.instant=(c.instant??0)+1},canvas:{focus(){c.focused=true}}};
  runInNewContext(extract(source,'rebuildModuleUI','function activateModule(')+'\n'+extract(source,'toggleSkylight',"$('scope-zoom')") ,c);
  return {c,get,enter(id){c.currentModule=MODULES[id];c.rebuildModuleUI()},click(){get('skylight-button').fire('click')}};
 }
